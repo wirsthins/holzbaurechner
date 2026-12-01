@@ -182,7 +182,10 @@ const PROJECTS={
       [[tm,tm],[v.L-tm-p,tm],[tm,v.B-tm-p],[v.L-tm-p,v.B-tm-p]].forEach(([x,y])=>it.push({k:'post',x,y,w:p,h:p}));
       for(let i=1;i<=mid;i++){const x=i*v.L/(mid+1)-p/2;
         it.push({k:'post',x,y:tm,w:p,h:p},{k:'post',x,y:v.B-tm-p,w:p,h:p},{k:'hidden',x:x+p/2-.02,y:tm+p,w:.04,h:v.B-2*tm-2*p});}
+      /* Füllmenge: Innenraum zwischen den Brettern; obenauf 25 cm Hochbeeterde, darunter Äste, Laub und Kompost */
+      const fill=Math.round((v.L-2*tm)*(v.B-2*tm)*hAct*1000/10)*10, top=Math.round((v.L-2*tm)*(v.B-2*tm)*Math.min(.25,hAct)*1000/10)*10;
       return {pieces,hw:25+rows*6,hwLabel:'Schrauben und Winkel',
+        summary:[[`${fmt(fill,0)} l`,'Füllmenge'],[`${fmt(top,0)} l`,'davon Hochbeeterde (oberste 25 cm)'],[`${Math.ceil(top/40)}`,'Säcke Erde à 40 l']],
         notes:[`${rows} Bretterlagen à 14,5 cm ergeben ${fmt(hAct)} m Höhe.`,'Noppenfolie, Wühlmausgitter und Befüllung sind nicht enthalten.'],
         plan:{w:v.L,h:v.B,items:it},
         side:(()=>{

@@ -116,6 +116,8 @@ tfoot td{font-weight:600;border-bottom:0}
 /* Preistabelle */
 .pricebox{overflow-x:auto;border-top:2px solid var(--ink);max-width:44rem}
 .pricebox table{min-width:420px}
+.pricebox td.num{white-space:nowrap}
+@media (max-width:480px){.pricebox table{min-width:0;font-size:.9rem}.pricebox th{font-size:.78rem}.pricebox th,.pricebox td{padding-left:.25rem;padding-right:.25rem}}
 
 @media print{
   .site-header,.site-footer,.ad-slot,.partner,.actions,.prose,.faq,.crumbs,.lead{display:none!important}
@@ -246,6 +248,8 @@ tfoot td{font-weight:600;border-bottom:0}
 /* US-Rechner: Tabellenüberschriften */
 .tablebox caption{text-align:left;font-weight:600;padding:.2rem 0 .4rem;color:var(--ink)}
 .shopbox{margin-top:1rem}
+/* Bilder in Ratgeber-Texten (Dez. 2026) */
+.prose figure{margin:1.5rem 0}.prose figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(0,0,0,.08)}.prose figcaption{font-size:.9rem;color:var(--muted);margin-top:.4rem}.stand{font-size:.9rem;color:var(--muted);margin:-1rem 0 1.5rem}
 
 /* ---------- Gartenplaner (/gartenplaner/) ---------- */
 .neu{display:inline-block;vertical-align:middle;font:600 .7rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--timber);border-radius:999px;padding:.25rem .5rem;margin-left:.35rem;position:relative;top:-.15em}
