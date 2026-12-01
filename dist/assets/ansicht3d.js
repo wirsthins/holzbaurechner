@@ -4,14 +4,43 @@
      {parts:[{n:'Pfosten', c:'post', box:[x0,y0,z0,x1,y1,z1]} oder {…, prism:{plane:'yz'|'xz', pts:[[u,v],…], holes, at, t}}],
       hull:'Beschriftung für den Umschalter', person:[x,y], front:'x' (Vorderseite an der Stirnseite)}
    hull:1 = Verkleidung/Eindeckung (abschaltbar), env:1 = Umgebung (Hauswand), nicht in der Legende. */
-import * as T from './vendor/three-0.187.min.js';
+import * as T from './vendor/three-0.187-b.min.js';
+export {T};
 
-const FARBE={post:'#86562A',purlin:'#A96B31',rafter:'#D29E62',brace:'#BC8044',plate:'#C38C4F',
-  board:'#E3C899',osb:'#CFAC72',roof:'#4B504C',glass:'#BCD8E6',wall:'#CDC9BF',person:'#7D8A83'};
-const DUNKEL={roof:'#2F3431',wall:'#56605A',person:'#8E9C94'};
+export const FARBE={post:'#86562A',purlin:'#A96B31',rafter:'#D29E62',brace:'#BC8044',plate:'#C38C4F',
+  board:'#E3C899',osb:'#CFAC72',roof:'#4B504C',glass:'#BCD8E6',wall:'#CDC9BF',person:'#7D8A83',
+  soil:'#5E4632',pad:'#8E9590',house:'#ECE6DA',tile:'#9A5440',window:'#4D5B64',trunk:'#6B4A2F',leaf:'#6F9C56',leaf2:'#5A8748',
+  paving:'#BDB8AD',car:'#6A8BA6',carglass:'#33414B',tire:'#2B2F2E'};
+export const DUNKEL={roof:'#2F3431',wall:'#56605A',person:'#8E9C94',house:'#B9B3A8',paving:'#77736B',leaf:'#5F8A4A',leaf2:'#4E7740'};
 const ANSICHTEN=[['schraeg','Schräg',[.85,.6,1]],['vorne','Vorne',[0,.13,1]],['seite','Seite',[1,.13,0]],['oben','Oben',[0,1,.001]]];
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+export const NOEDGE={glass:1,wall:1,leaf:1,leaf2:1,trunk:1,soil:1,paving:1};
+export const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* Geometrie: Modell (x,y,z mit z oben) → three.js (X=x, Y=z, Z=y). Auch vom Gartenplaner genutzt. */
+function prismGeom(p){
+  const sh=new T.Shape(p.pts.map(([u,v])=>new T.Vector2(u,v)));
+  (p.holes||[]).forEach(h=>sh.holes.push(new T.Path(h.map(([u,v])=>new T.Vector2(u,v)))));
+  const g=new T.ExtrudeGeometry(sh,{depth:p.t,bevelEnabled:false});
+  const ax={x:new T.Vector3(1,0,0),y:new T.Vector3(0,0,1),z:new T.Vector3(0,1,0)};
+  const [a1,a2]=p.plane.split(''), u=ax[a1].clone(), v=ax[a2].clone(), w=new T.Vector3().crossVectors(u,v);
+  const third='xyz'.split('').find(k=>k!==a1&&k!==a2), wd=ax[third];
+  const m=new T.Matrix4().makeBasis(u,v,w.dot(wd)>0?wd.clone():wd.clone().negate());
+  m.setPosition(wd.clone().multiplyScalar(w.dot(wd)>0?p.at:p.at+p.t));
+  g.applyMatrix4(m);
+  return g;
+}
+function boxGeom(b){
+  const [x0,y0,z0,x1,y1,z1]=b, g=new T.BoxGeometry(x1-x0,z1-z0,y1-y0);
+  g.translate((x0+x1)/2,(z0+z1)/2,(y0+y1)/2);
+  return g;
+}
+/* cyl:[x,y,z0,z1,r unten,r oben] (senkrecht), ball:[x,y,z,r,(Höhenfaktor)] */
+function cylGeom(c){const [x,y,z0,z1,r0,r1]=c, g=new T.CylinderGeometry(r1==null?r0:r1,r0,z1-z0,14); g.translate(x,(z0+z1)/2,y); return g;}
+function ballGeom(b){const [x,y,z,r,f]=b, g=new T.IcosahedronGeometry(r,1); if(f) g.scale(1,f,1); g.translate(x,z,y); return g;}
+export function partGeometry(p){
+  return p.box?boxGeom(p.box):p.prism?prismGeom(p.prism):p.cyl?cylGeom(p.cyl):ballGeom(p.ball);
+}
 
 export function create(host,{label='Modell'}={}){
   const stage=host.querySelector('.v3d-stage');
@@ -78,25 +107,6 @@ export function create(host,{label='Modell'}={}){
     fitFog(); render();
   }
 
-  /* Geometrie */
-  function prismGeom(p){
-    const sh=new T.Shape(p.pts.map(([u,v])=>new T.Vector2(u,v)));
-    (p.holes||[]).forEach(h=>sh.holes.push(new T.Path(h.map(([u,v])=>new T.Vector2(u,v)))));
-    const g=new T.ExtrudeGeometry(sh,{depth:p.t,bevelEnabled:false});
-    /* Modell (x,y,z mit z oben) → three.js (X=x, Y=z, Z=y) */
-    const ax={x:new T.Vector3(1,0,0),y:new T.Vector3(0,0,1),z:new T.Vector3(0,1,0)};
-    const [a1,a2]=p.plane.split(''), u=ax[a1].clone(), v=ax[a2].clone(), w=new T.Vector3().crossVectors(u,v);
-    const third='xyz'.split('').find(k=>k!==a1&&k!==a2), wd=ax[third];
-    const m=new T.Matrix4().makeBasis(u,v,w.dot(wd)>0?wd.clone():wd.clone().negate());
-    m.setPosition(wd.clone().multiplyScalar(w.dot(wd)>0?p.at:p.at+p.t));
-    g.applyMatrix4(m);
-    return g;
-  }
-  function boxGeom(b){
-    const [x0,y0,z0,x1,y1,z1]=b, g=new T.BoxGeometry(x1-x0,z1-z0,y1-y0);
-    g.translate((x0+x1)/2,(z0+z1)/2,(y0+y1)/2);
-    return g;
-  }
   function personMesh(){
     const g=new T.Group(), m=mat('person').solid, add=(geo,x,y)=>{const o=new T.Mesh(geo,m); o.position.set(x,y,0); o.castShadow=true; g.add(o);};
     const leg=new T.CapsuleGeometry(.075,.72,4,10);
@@ -113,18 +123,19 @@ export function create(host,{label='Modell'}={}){
     if(group){group.traverse(o=>{if(o.geometry&&o!==ground) o.geometry.dispose();}); scene.remove(group);}
     group=new T.Group(); meshes=[];
     for(const p of md.parts){
-      const geom=p.box?boxGeom(p.box):prismGeom(p.prism), mm=mat(p.c);
+      const geom=partGeometry(p), mm=mat(p.c);
       const mesh=new T.Mesh(geom,mm.solid);
       mesh.userData={n:p.n,c:p.c,hull:!!p.hull,env:!!p.env};
       mesh.castShadow=p.c!=='glass'; mesh.receiveShadow=true;
-      if(p.c!=='glass'&&p.c!=='wall') mesh.add(new T.LineSegments(new T.EdgesGeometry(geom,25),edgeMat));
+      if(!NOEDGE[p.c]) mesh.add(new T.LineSegments(new T.EdgesGeometry(geom,25),edgeMat));
       group.add(mesh); meshes.push(mesh);
     }
-    if(md.person){person=personMesh(); person.position.set(md.person[0],0,md.person[1]); group.add(person);} else person=null;
+    if(md.person){person=personMesh(); person.position.set(md.person[0],md.person[2]||0,md.person[1]); group.add(person);} else person=null;
     scene.add(group);
 
     const bb=new T.Box3();
     meshes.filter(m=>!m.userData.env).forEach(m=>bb.expandByObject(m));
+    if(person) bb.expandByObject(person);   // kleine Modelle (Hochbeet): Person mit ins Bild nehmen
     const oldR=R, oldC=center.clone();
     bb.getCenter(center); R=bb.getSize(new T.Vector3()).length()/2;
 

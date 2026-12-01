@@ -192,7 +192,20 @@ const PROJECTS={
           for(let i=1;i<=mid;i++) xs.push(i*v.L/(mid+1)-p/2);
           xs.forEach(x=>s2.push({k:'hidden',x,z:0,w:p,h:hAct}));
           return {w:v.L,zTop:hAct,items:s2};
-        })()};
+        })(),
+        /* 3D: x = Länge, y = Breite, z = Höhe (m) */
+        model:()=>{
+          const M=[], b=bw/100, B=(n,c,box,more)=>M.push(Object.assign({n,c,box},more||{}));
+          for(let r=0;r<rows;r++){const z0=r*b, z1=(r+1)*b-.004;
+            B('Bretter Längsseite','board',[0,0,z0,v.L,tm,z1]); B('Bretter Längsseite','board',[0,v.B-tm,z0,v.L,v.B,z1]);
+            B('Bretter Stirnseite','plate',[0,tm,z0,tm,v.B-tm,z1]); B('Bretter Stirnseite','plate',[v.L-tm,tm,z0,v.L,v.B-tm,z1]);}
+          [[tm,tm],[v.L-tm-p,tm],[tm,v.B-tm-p],[v.L-tm-p,v.B-tm-p]].forEach(([x,y])=>B('Eckpfosten','post',[x,y,0,x+p,y+p,hAct]));
+          for(let i=1;i<=mid;i++){const x=i*v.L/(mid+1)-p/2;
+            B('Mittelpfosten','post',[x,tm,0,x+p,tm+p,hAct]); B('Mittelpfosten','post',[x,v.B-tm-p,0,x+p,v.B-tm,hAct]);
+            B('Querstreben','brace',[x+p/2-.02,tm,hAct-.07,x+p/2+.02,v.B-tm,hAct-.01]);}
+          B('Erde (nicht in der Liste)','soil',[tm+.002,tm+.002,0,v.L-tm-.002,v.B-tm-.002,hAct-.08],{hull:1});
+          return {parts:M,hull:'Erde zeigen',person:[v.L+.6,v.B/2]};
+        }};
     }
   },
   tisch:{
@@ -259,7 +272,15 @@ const PROJECTS={
         notes:[`${n} Pfosten mit ${fmt(a)} m Achsabstand, ${nl} Latten à ${lb} cm mit ${cm(v.S)} cm Abstand.`,
           `${rows} Querriegel pro Feld${rows===3?' (ab 1,30 m Höhe)':''}. Die Latten enden 5 cm über dem Boden und 5 cm unter dem Pfostenkopf.`,
           'Pfosten auf H-Anker mit Punktfundament gerechnet. Beton für die Fundamente ist nicht enthalten.'],
-        side:{title:'Ansicht',w,x0:-.08,zTop:v.H,items:it,topLabel:f<n-1?`Ausschnitt: ${f} von ${n-1} Feldern à ${fmt(a)} m`:null}};
+        side:{title:'Ansicht',w,x0:-.08,zTop:v.H,items:it,topLabel:f<n-1?`Ausschnitt: ${f} von ${n-1} Feldern à ${fmt(a)} m`:null},
+        /* 3D: Zaun entlang x, Pfostenmitte bei y = 0, Latten auf der Seite y > 0 */
+        model:()=>{
+          const M=[], h=pp/2, B=(n,c,box)=>M.push({n,c,box});
+          for(let i=0;i<n;i++){const x=i*a; B('Pfosten','post',[x-h,-h,0,x+h,h,v.H]);}
+          rz.forEach(z=>{for(let i=0;i<n-1;i++) B('Querriegel','plate',[i*a+h,h,z,(i+1)*a-h,h+.045,z+.07]);});
+          for(let i=0;i<nl;i++){const x=-h+.01+i*(lb/100+gap); if(x+lb/100>v.L+h) break; B('Zaunlatten','board',[x,h+.045,.05,x+lb/100,h+.045+lt/100,.05+lh]);}
+          return {parts:M,person:[Math.min(v.L/2,2.5),1]};
+        }};
     }
   },
   holzterrasse:{
@@ -286,7 +307,15 @@ const PROJECTS={
           v.L>4?'Dielen über 4 m Länge werden gestoßen. Unter jedem Stoß eine doppelte Unterkonstruktion einplanen.':'Dielen quer zur Unterkonstruktion verlegen, Gefälle von 1 bis 2 % vom Haus weg.',
           'Terrassendielen werden meist pro Laufmeter oder m² verkauft. Den Preis kannst du oben anpassen oder auf der Holzpreise-Seite umrechnen.'],
         plan:{w:v.L,h:v.B,items:it},
-        side:uk.side(td)};
+        side:uk.side(td),
+        /* 3D: x = Dielenrichtung, y = quer, z = Höhe (m) */
+        model:()=>{
+          const M=[], z1=.04+.07, B=(n,c,box)=>M.push({n,c,box});
+          uk.padPos.forEach(([x,y])=>B('Stelzlager','pad',[x-.05,y-.05,0,x+.05,y+.05,.04]));
+          uk.xs.forEach(x=>B('Unterkonstruktion','plate',[x-.0225,0,.04,x+.0225,v.B,z1]));
+          for(let i=0;i<nd;i++){const y=i*(v.D+fuge)/100, w=Math.min(v.D/100,v.B-y); B('Terrassendielen','board',[0,y,z1,v.L,y+w,z1+td/100]);}
+          return {parts:M,person:[v.L*.6,v.B*.5,z1+td/100]};
+        }};
     }
   },
   unterkonstruktion:{
@@ -884,6 +913,13 @@ function mount(root){
   if(!p) return;
   const woods=(p.woods||[]).filter(k=>PREISE[k]), hasWood=woods.length>0, copyLabel=p.copyLabel||'Holzliste kopieren';
   const s={vals:Object.fromEntries(p.fields.map(f=>[f.id,f.value])),wood:woods[0],price:hasWood?PREISE[woods[0]].preis:0,waste:10,opt:false};
+  /* Werte aus der Adresse übernehmen (z. B. vom Gartenplaner: ?L=5.6&B=3.4&opt=1&holz=bsh) */
+  try{const u=new URLSearchParams(location.search);
+    p.fields.forEach(f=>{const x=parseFloat(u.get(f.id)); if(!isNaN(x)) s.vals[f.id]=Math.min(f.max,Math.max(f.min,x));});
+    if(u.get('opt')==='1') s.opt=true;
+    const h=u.get('holz'); if(h&&woods.includes(h)){s.wood=h; s.price=PREISE[h].preis;}}catch(e){}
+  /* Rechner, die im Gartenplaner vorkommen (nur deutsche Seiten, dort ist window.GARTENPLANER gesetzt) */
+  const planer=typeof window!=='undefined'&&window.GARTENPLANER&&['carport','terrassendach','holzterrasse','hochbeet','gartenzaun','gluehweinhuette'].includes(key);
   root.innerHTML=`
   <div class="tool">
     <section aria-label="Eingaben">
@@ -903,7 +939,7 @@ function mount(root){
       </table></div>
       <dl class="costlines"></dl>
       <ul class="notes"></ul>
-      <div class="actions"><button class="btn copy" type="button">${copyLabel}</button><button class="btn ghost print" type="button">Drucken oder als PDF speichern</button></div>
+      <div class="actions"><button class="btn copy" type="button">${copyLabel}</button><button class="btn ghost print" type="button">Drucken oder als PDF speichern</button>${planer?'<a class="btn ghost planer-link" href="/gartenplaner/">Im Gartenplaner platzieren</a>':''}</div>
     </section>
   </div>`;
   const q=sel=>root.querySelector(sel), fields=q('.fields');
@@ -925,11 +961,12 @@ function mount(root){
     const pf=numField('price','Holzpreis','€/m³',s.price,100,10000,10,x=>s.price=x);
     fields.appendChild(pf);
     fields.appendChild(numField('waste','Verschnitt','%',s.waste,0,40,1,x=>s.waste=x));
+    w.querySelector('select').value=s.wood;
     w.querySelector('select').addEventListener('change',e=>{s.wood=e.target.value;s.price=PREISE[s.wood].preis;pf.querySelector('input').value=s.price;update();});
   }
   if(p.option){
     const c=document.createElement('label'); c.className='check';
-    c.innerHTML=`<input type="checkbox"> ${p.option}`;
+    c.innerHTML=`<input type="checkbox"${s.opt?' checked':''}> ${p.option}`;
     c.querySelector('input').addEventListener('change',e=>{s.opt=e.target.checked;update();});
     fields.appendChild(c);
   }
@@ -956,6 +993,7 @@ function mount(root){
     const sti=q('.side-title'); sti.hidden=!r.side; sti.textContent=(r.side&&r.side.title)||'Seitenansicht'; sti.classList.toggle('first',!r.plan);
     q('.side-svg').innerHTML=r.side?sideSvg(r.side,p.label):'';
     last={r,volW,total};
+    if(planer){const u=new URLSearchParams({add:key,...s.vals}); if(s.opt) u.set('opt','1'); if(s.wood) u.set('holz',s.wood); q('.planer-link').href='/gartenplaner/?'+u;}
     if(v3&&r.model) v3.update(r.model());
   }
   /* 3D-Ansicht: wird erst nachgeladen, wenn sie in die Nähe des sichtbaren Bereichs kommt */
@@ -993,5 +1031,6 @@ function mount(root){
 }
 
 if(typeof document!=='undefined') document.querySelectorAll('[data-rechner]').forEach(mount);
+if(typeof window!=='undefined') window.HBR={PROJECTS,PREISE,fmt,cm,eur};
 if(typeof module!=='undefined') module.exports={PROJECTS};
 })();

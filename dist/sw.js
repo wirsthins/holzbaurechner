@@ -1,7 +1,7 @@
 /* Service Worker für die Holzbaurechner-App.
    build.js setzt Version und Dateiliste ein und legt die Datei als /sw.js ab.
    Seiten: erst Netz (max. 3 s), sonst gespeicherte Fassung. Dateien unter /assets/: aus dem Speicher. */
-const VERSION = '1094ea6e83';
+const VERSION = '57cd6ddd00';
 const PRECACHE = [
   "/",
   "/adventskalender-rechner/",
@@ -25,6 +25,7 @@ const PRECACHE = [
   "/en/raised-bed-calculator/",
   "/en/table-calculator/",
   "/en/wine-crate-calculator/",
+  "/gartenplaner/",
   "/gartenzaun-rechner/",
   "/gluehweinhuette-rechner/",
   "/hochbeet-rechner/",
@@ -61,17 +62,18 @@ const PRECACHE = [
   "/manifest.webmanifest",
   "/en/manifest.webmanifest",
   "/us/manifest.webmanifest",
-  "/assets/ansicht3d.en.js?v=6c8ed296d2",
-  "/assets/ansicht3d.js?v=9d68000450",
-  "/assets/ansicht3d.us.js?v=ce76a14ab2",
+  "/assets/ansicht3d.en.js?v=20c3c94a05",
+  "/assets/ansicht3d.js?v=72e125669d",
+  "/assets/ansicht3d.us.js?v=4c729841db",
   "/assets/app.en.js?v=89673920e6",
   "/assets/app.js?v=5bbbf6045d",
   "/assets/baugenehmigung.js?v=0fdd6b17fd",
-  "/assets/rechner.en.js?v=1a54f8be69",
-  "/assets/rechner.js?v=b236fccf76",
+  "/assets/gartenplaner.js?v=8b3c06b055",
+  "/assets/rechner.en.js?v=8a6121e973",
+  "/assets/rechner.js?v=b565a3da04",
   "/assets/rechner.us.js?v=4e13f40468",
   "/assets/solarcheck.js?v=54f6074990",
-  "/assets/style.css?v=7d2d3e736e",
+  "/assets/style.css?v=797d0a536f",
   "/assets/umrechner.js?v=e76a54c311",
   "/assets/fonts/barlow-400.woff2",
   "/assets/fonts/barlow-600.woff2",
