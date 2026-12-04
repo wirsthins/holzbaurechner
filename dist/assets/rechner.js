@@ -60,7 +60,8 @@ const PROJECTS={
       const pw=pf[0]/100, pp=post[0]/100;
       it.push({k:'beam',x:0,y:o-pw/2,w:v.L,h:pw},{k:'beam',x:0,y:v.B-o-pw/2,w:v.L,h:pw});
       for(let i=0;i<n;i++){const x=o+i*a-pp/2; it.push({k:'post',x,y:o-pp/2,w:pp,h:pp},{k:'post',x,y:v.B-o-pp/2,w:pp,h:pp});}
-      return {pieces,hw:2*n*30+ns*2*5+nk*3+60,hwLabel:'H-Anker, Sparrenpfettenanker, Schrauben',
+      const durchH=v.H+pf[1]/100, durchB=span-pp;
+      return {pieces,summary:[[`${fmt(v.L*v.B,1)} m²`,'Dachfläche'],[`${fmt(durchB)} m`,'Durchfahrtsbreite'],[`${fmt(durchH)} m`,'Lichte Höhe'],[String(2*n),'Pfosten']],hw:2*n*30+ns*2*5+nk*3+60,hwLabel:'H-Anker, Sparrenpfettenanker, Schrauben',
         notes:[`${2*n} Pfosten mit ${fmt(a)} m Achsabstand, ${ns} Sparren mit rund ${Math.round(sGap*100)} cm Abstand.`,
           snow?'Querschnitte für hohe Schneelast eine Stufe stärker gewählt.':'Im Alpenraum und in höheren Lagen die Option für hohe Schneelast aktivieren.',
           'Dacheindeckung, Fundamente und Regenrinne sind nicht enthalten.'],
@@ -122,7 +123,8 @@ const PROJECTS={
       it.push({k:'beam',x:0,y:0,w:v.W,h:.08},{k:'beam',x:0,y:v.D-o-pw/2,w:v.W,h:pw});
       for(let i=0;i<n;i++) it.push({k:'post',x:o+i*a-pp/2,y:v.D-o-pp/2,w:pp,h:pp});
       const anker=Math.ceil(v.W/.8)+1;
-      return {pieces,hw:n*30+ns*2*5+nk*3+anker*8+60,hwLabel:'Pfostenträger, Wandanker, Sparrenpfettenanker, Schrauben',
+      const wandH=v.H+pf[1]/100+Math.tan(Math.acos(1/slope))*(v.D-o-.08);
+      return {pieces,summary:[[`${fmt(v.W*v.D,1)} m²`,'Dachfläche'],['ca. 8°','Dachneigung'],[`${fmt(wandH)} m`,'Oberkante Wandbalken'],[String(n),'Pfosten']],hw:n*30+ns*2*5+nk*3+anker*8+60,hwLabel:'Pfostenträger, Wandanker, Sparrenpfettenanker, Schrauben',
         notes:[`${n} Pfosten mit ${fmt(a)} m Achsabstand, ${ns} Sparren mit rund ${Math.round(sGap*100)} cm Abstand.`,
           'Sparrenlänge mit etwa 8° Dachneigung gerechnet.',
           snow?'Querschnitte für hohe Schneelast eine Stufe stärker gewählt.':'Im Alpenraum und in höheren Lagen die Option für hohe Schneelast aktivieren.',
@@ -233,7 +235,19 @@ const PROJECTS={
       for(let i=0;i<n;i++) it.push({k:'board',x:0,y:i*bw/100,w:v.L,h:bw/100});
       [[inset,inset],[v.L-inset-leg,inset],[inset,bAct-inset-leg],[v.L-inset-leg,bAct-inset-leg]].forEach(([x,y])=>it.push({k:'hidden',x,y,w:leg,h:leg}));
       it.push({k:'hidden',x:inset+leg,y:inset,w:v.L-2*inset-2*leg,h:.04},{k:'hidden',x:inset+leg,y:bAct-inset-.04,w:v.L-2*inset-2*leg,h:.04});
+      /* Sitzplätze: 60 cm Tischkante pro Person an den Längsseiten, an den Stirnseiten je 1 Platz ab 80 cm Breite */
+      const seats=2*Math.max(1,Math.floor((v.L-.1)/.6))+(bAct>=.8&&v.L>=1.4?2:0);
       return {pieces,hw:20+nq*2,hwLabel:'Schrauben, Dübel, Tischplattenhalter',
+        summary:[[`${cm(v.L*100)} × ${cm(Math.round(bAct*100))} cm`,'Tischplatte'],[`ca. ${seats}`,'Sitzplätze'],[`${cm(t*10)} mm`,'Plattenstärke']],
+        model:()=>{
+          const M=[], tp=t/100, zu=v.H-tp, B=(n,c,box)=>M.push({n,c,box});
+          for(let i=0;i<n;i++) B('Plattenbretter','board',[0,i*bw/100,zu,v.L,(i+1)*bw/100-.002,v.H]);
+          [[inset,inset],[v.L-inset-leg,inset],[inset,bAct-inset-leg],[v.L-inset-leg,bAct-inset-leg]].forEach(([x,y])=>B('Beine','post',[x,y,0,x+leg,y+leg,zu]));
+          B('Zarge lang','purlin',[inset+leg,inset,zu-.1,v.L-inset-leg,inset+.04,zu]); B('Zarge lang','purlin',[inset+leg,bAct-inset-.04,zu-.1,v.L-inset-leg,bAct-inset,zu]);
+          B('Zarge kurz','purlin',[inset,inset+leg,zu-.1,inset+.04,bAct-inset-leg,zu]); B('Zarge kurz','purlin',[v.L-inset-.04,inset+leg,zu-.1,v.L-inset,bAct-inset-leg,zu]);
+          for(let i=0;i<nq;i++){const x=inset+.04+(i+.5)*(v.L-2*inset-.08)/nq-.03; B('Gratleisten','brace',[x,inset+.04,zu-.028,x+.06,bAct-inset-.04,zu]);}
+          return {parts:M,person:[v.L+.55,bAct/2]};
+        },
         notes:[`${n} Bretter à 14 cm ergeben ${fmt(bAct)} m Plattenbreite.`, t===4?'Ab 2 m Länge mit 4 cm starker Platte gerechnet.':'Platte mit 2,8 cm Stärke gerechnet.','Öl, Lack und Leim sind nicht enthalten.'],
         plan:{w:v.L,h:bAct,items:it},
         side:(()=>{
@@ -271,7 +285,7 @@ const PROJECTS={
       const rz=rows===3?[.25,(v.H-.07)/2,v.H-.32]:[.25,v.H-.32];
       rz.forEach(z=>it.push({k:'beam',x:-pp/2,z,w:w+pp,h:.07}));
       for(let x=0;x+lb/100<=w+1e-9;x+=lb/100+gap) it.push({k:'board',x,z:.05,w:lb/100,h:lh});
-      return {pieces,hw:n*22+nl*rows*2*.12+20,hwLabel:'H-Anker, Pfostenkappen, Schrauben',
+      return {pieces,summary:[[String(n),'Pfosten'],[String(n-1),'Felder'],[String(nl),'Zaunlatten'],[`${fmt(v.L*v.H,1)} m²`,'Zaunfläche']],hw:n*22+nl*rows*2*.12+20,hwLabel:'H-Anker, Pfostenkappen, Schrauben',
         notes:[`${n} Pfosten mit ${fmt(a)} m Achsabstand, ${nl} Latten à ${lb} cm mit ${cm(v.S)} cm Abstand.`,
           `${rows} Querriegel pro Feld${rows===3?' (ab 1,30 m Höhe)':''}. Die Latten enden 5 cm über dem Boden und 5 cm unter dem Pfostenkopf.`,
           'Pfosten auf H-Anker mit Punktfundament gerechnet. Beton für die Fundamente ist nicht enthalten.'],
@@ -304,7 +318,7 @@ const PROJECTS={
       for(let i=0;i<nd;i++){const y=i*(v.D+fuge)/100; it.push({k:'board',x:0,y,w:v.L,h:Math.min(v.D/100,v.B-y)});}
       uk.xs.forEach(x=>it.push({k:'hidden',x:x-.0225,y:0,w:.045,h:v.B}));
       const screws=nd*uk.nu*2;
-      return {pieces,hw:screws*.12+uk.pads*3.5+25,hwLabel:'Edelstahlschrauben, Stelzlager, Abstandhalter',
+      return {pieces,summary:[[`${fmt(v.L*v.B,1)} m²`,'Fläche'],[String(nd),'Dielen'],[String(uk.pads),'Stelzlager'],[`ca. ${Math.round(screws/10)*10}`,'Edelstahlschrauben']],hw:screws*.12+uk.pads*3.5+25,hwLabel:'Edelstahlschrauben, Stelzlager, Abstandhalter',
         notes:[`${nd} Dielen mit ${cm(fuge*10)} mm Fuge, ${uk.nu} Hölzer Unterkonstruktion mit ${Math.round(uk.u*100)} cm Achsabstand, ${uk.pads} Stelzlager.`,
           `Rund ${screws} Edelstahlschrauben (2 pro Diele und Auflage).`,
           v.L>4?'Dielen über 4 m Länge werden gestoßen. Unter jedem Stoß eine doppelte Unterkonstruktion einplanen.':'Dielen quer zur Unterkonstruktion verlegen, Gefälle von 1 bis 2 % vom Haus weg.',
@@ -342,8 +356,17 @@ const PROJECTS={
         notes:[`${uk.nu} Hölzer mit ${Math.round(uk.u*100)} cm Achsabstand${kreuz?`, darunter ${uk.ys.length} Grundhölzer`:''}, ${uk.pads} Stelzlager.`,
           'Für Holzdielen mit 2,5 bis 2,8 cm Stärke sind 50 cm Achsabstand üblich. Bei WPC- oder dünnen Dielen gilt meist 40 cm, maßgeblich ist die Herstellerangabe.',
           kreuz?'Die Grundhölzer liegen auf Stelzlagern im Abstand von 1 m, die Hölzer darüber spannen zwischen den Grundhölzern.':'Hölzer nie direkt auf Erde legen. Darunter Unkrautvlies und Splitt, Gefälle von 1 bis 2 % vom Haus weg.'],
+        summary:[[`${fmt(v.L*v.B,1)} m²`,'Fläche'],[String(uk.nu),'Hölzer'],[String(uk.pads),'Stelzlager'],[`${Math.round(uk.u*100)} cm`,'Achsabstand']],
         plan:{w:v.L,h:v.B,items:it},
-        side:uk.side(0)};
+        side:uk.side(0),
+        /* 3D: x = Dielenrichtung, y = quer, z = Höhe (m) */
+        model:()=>{
+          const M=[], gh=kreuz?.07:0, z1=.04+gh, B=(n,c,box)=>M.push({n,c,box});
+          uk.padPos.forEach(([x,y])=>B('Stelzlager','pad',[x-.05,y-.05,0,x+.05,y+.05,.04]));
+          if(kreuz) uk.ys.forEach(y=>B('Grundhölzer','plate',[0,y-.035,.04,v.L,y+.035,z1]));
+          uk.xs.forEach(x=>B('Unterkonstruktion','board',[x-.0225,0,z1,x+.0225,v.B,z1+.07]));
+          return {parts:M,person:[v.L+.6,v.B/2]};
+        }};
     }
   }
   ,
@@ -434,6 +457,7 @@ const PROJECTS={
         {k:'beam',x:v.T/4-.05,z:v.H+a*v.T/4,w:v.T/2+.1,h:.1},
         {k:'board',x:v.T-.12,z:zT-.04,w:.3,h:.04}];
       return {pieces,extras,hw:np*6+ns*2*3+100+(boden?15:0),hwLabel:'Winkel, Schrauben, Scharniere, Klappenstützen',
+        summary:[[`${fmt(v.L*v.T,1)} m²`,'Grundfläche'],[`${fmt(first+sv)} m`,'Firsthöhe außen'],[`${cm(Math.round(Lo*100))} × ${cm(Math.round(ho*100))} cm`,'Verkaufsöffnung'],[String(np),'Pfosten']],
         notes:[`${np} Pfosten, ${ns} Sparrenpaare mit rund ${Math.round(sa*100)} cm Abstand, ${v.N}° Dachneigung. Firsthöhe außen ${fmt(first+sv)} m.`,
           `Verkaufsöffnung ${cm(Math.round(Lo*100))} × ${cm(Math.round(ho*100))} cm ohne Mittelpfosten, Klappe nach oben, Theke auf 1,00 m Höhe. Darüber trägt ein Rähm mit ${pf[0]} × ${pf[1]} cm.`,
           'Eine Tür in der Rückwand baust du aus den Profilbrettern. Fenster, Strom und Beleuchtung sind nicht enthalten.',
@@ -668,6 +692,23 @@ const PROJECTS={
           `Liegehöhe mit einer 20 cm hohen Matratze etwa ${Math.round((H+.2)*100)} cm. Für einen LED-Streifen rund um den Unterbau brauchst du ${fmt(2*(FW+FL),1)} m.`,
           'Nur Paletten mit HT-Stempel (hitzebehandelt) nehmen, keine mit MB. Vor dem Einbau gründlich reinigen, trocknen lassen und abschleifen.'],
         plan:{w:FW,h:FL,top:kopf?-PH-.02:0,items:it},
+        /* 3D: x = Bettbreite, y = Bettlänge (Kopfende bei y = 0), z = Höhe (m). Europalette 120 × 80 × 14,4 cm */
+        model:()=>{
+          const M=[];
+          /* Palette in eigenen Koordinaten: a entlang 1,20 m, b entlang 0,80 m, c Höhe; put() legt sie in die Welt */
+          const pal=(put)=>{
+            [0,.4-.0725,.8-.145].forEach(b=>put('Bodenbretter','plate',0,1.2,b,b+.145,0,.022));
+            [0,.4-.0725,.8-.145].forEach(b=>[0,.6-.0725,1.2-.145].forEach(a=>put('Klötze','post',a,a+.145,b,b+.145,.022,.1)));
+            [0,.6-.0725,1.2-.145].forEach(a=>put('Querbretter','plate',a,a+.145,0,.8,.1,.122));
+            DB.forEach(([b,w])=>put('Deckbretter','board',0,1.2,b,b+w,.122,.144));
+          };
+          for(let k=0;k<lag;k++) for(let i=0;i<o.nW;i++) for(let j=0;j<o.nL;j++){const x0=i*o.pw, y0=j*o.pl, z0=k*PH;
+            pal((n,c,a0,a1,b0,b1,c0,c1)=>M.push({n:'Europaletten',c,box:o.pl===1.2?[x0+b0,y0+a0,z0+c0,x0+b1,y0+a1,z0+c1]:[x0+a0,y0+b0,z0+c0,x0+a1,y0+b1,z0+c1]}));}
+          if(kopf) for(let i=0;i<nk;i++){const x0=i*.8;
+            pal((n,c,a0,a1,b0,b1,c0,c1)=>M.push({n:'Kopfteil',c,box:[x0+b0,-c1,a0,x0+b1,-c0,a1]}));}
+          M.push({n:'Matratze (nicht in der Liste)',c:'mattress',hull:1,box:[sw,sk,H,sw+W,sk+L,H+.2]});
+          return {parts:M,hull:'Matratze zeigen',person:[FW+.6,FL/2]};
+        },
         side:{w:FL,x0:kopf?-PH-.03:0,dimW:FL,zTop:kopf?1.2:H+.2,items:s2,right:H}};
     }
   }

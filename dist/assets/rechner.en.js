@@ -62,7 +62,8 @@ const PROJECTS={
       const pw=pf[0]/100, pp=post[0]/100;
       it.push({k:'beam',x:0,y:o-pw/2,w:v.L,h:pw},{k:'beam',x:0,y:v.B-o-pw/2,w:v.L,h:pw});
       for(let i=0;i<n;i++){const x=o+i*a-pp/2; it.push({k:'post',x,y:o-pp/2,w:pp,h:pp},{k:'post',x,y:v.B-o-pp/2,w:pp,h:pp});}
-      return {pieces,hw:2*n*30+ns*2*5+nk*3+60,hwLabel:'Post anchors, rafter ties, screws',
+      const durchH=v.H+pf[1]/100, durchB=span-pp;
+      return {pieces,summary:[[`${fmt(v.L*v.B,1)} m²`,'Roof area'],[`${fmt(durchB)} m`,'Clear width'],[`${fmt(durchH)} m`,'Clear height'],[String(2*n),'Posts']],hw:2*n*30+ns*2*5+nk*3+60,hwLabel:'Post anchors, rafter ties, screws',
         notes:[`${2*n} posts at ${fmt(a)} m centres, ${ns} rafters at about ${Math.round(sGap*1000)} mm centres.`,
           snow?'Sections chosen one size larger for high snow load.':'In upland areas and places with heavy snowfall, tick the high snow load option.',
           'Roof covering, footings and guttering are not included.'],
@@ -124,7 +125,8 @@ const PROJECTS={
       it.push({k:'beam',x:0,y:0,w:v.W,h:.08},{k:'beam',x:0,y:v.D-o-pw/2,w:v.W,h:pw});
       for(let i=0;i<n;i++) it.push({k:'post',x:o+i*a-pp/2,y:v.D-o-pp/2,w:pp,h:pp});
       const anker=Math.ceil(v.W/.8)+1;
-      return {pieces,hw:n*30+ns*2*5+nk*3+anker*8+60,hwLabel:'Post bases, wall anchors, rafter ties, screws',
+      const wandH=v.H+pf[1]/100+Math.tan(Math.acos(1/slope))*(v.D-o-.08);
+      return {pieces,summary:[[`${fmt(v.W*v.D,1)} m²`,'Roof area'],['approx. 8°','Roof pitch'],[`${fmt(wandH)} m`,'Top of wall beam'],[String(n),'Posts']],hw:n*30+ns*2*5+nk*3+anker*8+60,hwLabel:'Post bases, wall anchors, rafter ties, screws',
         notes:[`${n} posts at ${fmt(a)} m centres, ${ns} rafters at about ${Math.round(sGap*1000)} mm centres.`,
           'Rafter length based on a roof pitch of about 8°.',
           snow?'Sections chosen one size larger for high snow load.':'In upland areas and places with heavy snowfall, tick the high snow load option.',
@@ -235,7 +237,19 @@ const PROJECTS={
       for(let i=0;i<n;i++) it.push({k:'board',x:0,y:i*bw/100,w:v.L,h:bw/100});
       [[inset,inset],[v.L-inset-leg,inset],[inset,bAct-inset-leg],[v.L-inset-leg,bAct-inset-leg]].forEach(([x,y])=>it.push({k:'hidden',x,y,w:leg,h:leg}));
       it.push({k:'hidden',x:inset+leg,y:inset,w:v.L-2*inset-2*leg,h:.04},{k:'hidden',x:inset+leg,y:bAct-inset-.04,w:v.L-2*inset-2*leg,h:.04});
+      /* Sitzplätze: 60 cm Tischkante pro Person an den Längsseiten, an den Stirnseiten je 1 Platz ab 80 cm Breite */
+      const seats=2*Math.max(1,Math.floor((v.L-.1)/.6))+(bAct>=.8&&v.L>=1.4?2:0);
       return {pieces,hw:20+nq*2,hwLabel:'Screws, dowels, tabletop fasteners',
+        summary:[[`${cm(v.L*100)} × ${cm(Math.round(bAct*100))} cm`,'Tabletop'],[`approx. ${seats}`,'Seats'],[`${cm(t*10)} mm`,'Top thickness']],
+        model:()=>{
+          const M=[], tp=t/100, zu=v.H-tp, B=(n,c,box)=>M.push({n,c,box});
+          for(let i=0;i<n;i++) B('Tabletop boards','board',[0,i*bw/100,zu,v.L,(i+1)*bw/100-.002,v.H]);
+          [[inset,inset],[v.L-inset-leg,inset],[inset,bAct-inset-leg],[v.L-inset-leg,bAct-inset-leg]].forEach(([x,y])=>B('Legs','post',[x,y,0,x+leg,y+leg,zu]));
+          B('Long aprons','purlin',[inset+leg,inset,zu-.1,v.L-inset-leg,inset+.04,zu]); B('Long aprons','purlin',[inset+leg,bAct-inset-.04,zu-.1,v.L-inset-leg,bAct-inset,zu]);
+          B('Short aprons','purlin',[inset,inset+leg,zu-.1,inset+.04,bAct-inset-leg,zu]); B('Short aprons','purlin',[v.L-inset-.04,inset+leg,zu-.1,v.L-inset,bAct-inset-leg,zu]);
+          for(let i=0;i<nq;i++){const x=inset+.04+(i+.5)*(v.L-2*inset-.08)/nq-.03; B('Battens under the top','brace',[x,inset+.04,zu-.028,x+.06,bAct-inset-.04,zu]);}
+          return {parts:M,person:[v.L+.55,bAct/2]};
+        },
         notes:[`${n} boards of 140 mm give a tabletop width of ${fmt(bAct)} m.`, t===4?'From 2 m long the top is calculated at 40 mm thick.':'Top calculated at 28 mm thick.','Oil, varnish and glue are not included.'],
         plan:{w:v.L,h:bAct,items:it},
         side:(()=>{
@@ -273,7 +287,7 @@ const PROJECTS={
       const rz=rows===3?[.25,(v.H-.07)/2,v.H-.32]:[.25,v.H-.32];
       rz.forEach(z=>it.push({k:'beam',x:-pp/2,z,w:w+pp,h:.07}));
       for(let x=0;x+lb/100<=w+1e-9;x+=lb/100+gap) it.push({k:'board',x,z:.05,w:lb/100,h:lh});
-      return {pieces,hw:n*22+nl*rows*2*.12+20,hwLabel:'Post anchors, post caps, screws',
+      return {pieces,summary:[[String(n),'Posts'],[String(n-1),'Panels'],[String(nl),'Pales'],[`${fmt(v.L*v.H,1)} m²`,'Fence area']],hw:n*22+nl*rows*2*.12+20,hwLabel:'Post anchors, post caps, screws',
         notes:[`${n} posts at ${fmt(a)} m centres, ${nl} pales ${lb*10} mm wide with ${cm(v.S)} cm gaps.`,
           `${rows} rails per bay${rows===3?' (from 1.30 m high)':''}. The pales stop 50 mm above the ground and 50 mm below the top of the posts.`,
           'Posts calculated on post anchors set in concrete pad footings. Concrete for the footings is not included.'],
@@ -306,7 +320,7 @@ const PROJECTS={
       for(let i=0;i<nd;i++){const y=i*(v.D+fuge)/100; it.push({k:'board',x:0,y,w:v.L,h:Math.min(v.D/100,v.B-y)});}
       uk.xs.forEach(x=>it.push({k:'hidden',x:x-.0225,y:0,w:.045,h:v.B}));
       const screws=nd*uk.nu*2;
-      return {pieces,hw:screws*.12+uk.pads*3.5+25,hwLabel:'Stainless steel screws, deck pedestals, spacers',
+      return {pieces,summary:[[`${fmt(v.L*v.B,1)} m²`,'Area'],[String(nd),'Deck boards'],[String(uk.pads),'Deck pedestals'],[`approx. ${Math.round(screws/10)*10}`,'Stainless steel screws']],hw:screws*.12+uk.pads*3.5+25,hwLabel:'Stainless steel screws, deck pedestals, spacers',
         notes:[`${nd} boards with ${cm(fuge*10)} mm gaps, ${uk.nu} joists at ${Math.round(uk.u*1000)} mm centres, ${uk.pads} deck pedestals.`,
           `About ${screws} stainless steel screws (2 per board at every joist).`,
           v.L>4?'Boards longer than 4 m have to be joined. Plan a double joist under every joint.':'Lay the boards across the joists with a fall of 1 to 2 % away from the house.',
@@ -344,8 +358,17 @@ const PROJECTS={
         notes:[`${uk.nu} joists at ${Math.round(uk.u*1000)} mm centres${kreuz?` on ${uk.ys.length} bearers`:''}, ${uk.pads} deck pedestals.`,
           'For timber deck boards 25 to 28 mm thick, 500 mm joist centres are usual. Composite or thinner boards usually need 400 mm. Always follow the board manufacturer.',
           kreuz?'The bearers sit on deck pedestals 1 m apart, and the joists above span between the bearers.':'Never lay joists directly on soil. Put weed membrane and gravel underneath, with a fall of 1 to 2 % away from the house.'],
+        summary:[[`${fmt(v.L*v.B,1)} m²`,'Area'],[String(uk.nu),'Joists'],[String(uk.pads),'Deck pedestals'],[`${Math.round(uk.u*100)} cm`,'Joist spacing']],
         plan:{w:v.L,h:v.B,items:it},
-        side:uk.side(0)};
+        side:uk.side(0),
+        /* 3D: x = Dielenrichtung, y = quer, z = Höhe (m) */
+        model:()=>{
+          const M=[], gh=kreuz?.07:0, z1=.04+gh, B=(n,c,box)=>M.push({n,c,box});
+          uk.padPos.forEach(([x,y])=>B('Deck pedestals','pad',[x-.05,y-.05,0,x+.05,y+.05,.04]));
+          if(kreuz) uk.ys.forEach(y=>B('Bearers','plate',[0,y-.035,.04,v.L,y+.035,z1]));
+          uk.xs.forEach(x=>B('Joists','board',[x-.0225,0,z1,x+.0225,v.B,z1+.07]));
+          return {parts:M,person:[v.L+.6,v.B/2]};
+        }};
     }
   }
   ,
@@ -390,7 +413,7 @@ const PROJECTS={
       {id:'L',label:'Breite (Front)',unit:'m',min:1.5,max:5,step:.1,value:3},
       {id:'T',label:'Tiefe',unit:'m',min:1.2,max:3,step:.1,value:2},
       {id:'H',label:'Wandhöhe',unit:'m',min:1.9,max:2.6,step:.05,value:2.2},
-      {id:'N',label:'Dachneigung',unit:'°',min:15,max:45,step:1,value:25}
+      {id:'N',label:'Roof pitch',unit:'°',min:15,max:45,step:1,value:25}
     ],
     woods:['kvh','douglasie','laerche','kdi'],
     option:'Mit Holzboden (OSB auf Lagerhölzern)',
@@ -436,6 +459,7 @@ const PROJECTS={
         {k:'beam',x:v.T/4-.05,z:v.H+a*v.T/4,w:v.T/2+.1,h:.1},
         {k:'board',x:v.T-.12,z:zT-.04,w:.3,h:.04}];
       return {pieces,extras,hw:np*6+ns*2*3+100+(boden?15:0),hwLabel:'Winkel, Schrauben, Scharniere, Klappenstützen',
+        summary:[[`${fmt(v.L*v.T,1)} m²`,'Floor area'],[`${fmt(first+sv)} m`,'Ridge height (outside)'],[`${cm(Math.round(Lo*100))} × ${cm(Math.round(ho*100))} cm`,'Serving opening'],[String(np),'Posts']],
         notes:[`${np} Pfosten, ${ns} Sparrenpaare mit rund ${Math.round(sa*100)} cm Abstand, ${v.N}° Dachneigung. Firsthöhe außen ${fmt(first+sv)} m.`,
           `Verkaufsöffnung ${cm(Math.round(Lo*100))} × ${cm(Math.round(ho*100))} cm ohne Mittelpfosten, Klappe nach oben, Theke auf 1,00 m Höhe. Darüber trägt ein Rähm mit ${pf[0]} × ${pf[1]} cm.`,
           'Eine Tür in der Rückwand baust du aus den Profilbrettern. Fenster, Strom und Beleuchtung sind nicht enthalten.',
@@ -485,7 +509,7 @@ const PROJECTS={
       {id:'B',label:'Width',unit:'cm',min:25,max:150,step:1,value:50},
       {id:'T',label:'Tiefe',unit:'cm',min:15,max:80,step:1,value:30},
       {id:'H',label:'Wandhöhe',unit:'cm',min:15,max:80,step:1,value:25},
-      {id:'N',label:'Dachneigung',unit:'°',min:20,max:50,step:1,value:35}
+      {id:'N',label:'Roof pitch',unit:'°',min:20,max:50,step:1,value:35}
     ],
     woods:['fichte','laerche','eiche'],
     option:'Mit Heuboden (Zwischenboden hinten)',
@@ -670,6 +694,23 @@ const PROJECTS={
           `With a 20 cm mattress the bed is about ${Math.round((H+.2)*100)} cm high. An LED strip round the base needs ${fmt(2*(FW+FL),1)} m.`,
           'Only use pallets stamped HT (heat treated), never MB. Clean them thoroughly, let them dry and sand them before use.'],
         plan:{w:FW,h:FL,top:kopf?-PH-.02:0,items:it},
+        /* 3D: x = Bettbreite, y = Bettlänge (Kopfende bei y = 0), z = Höhe (m). Europalette 120 × 80 × 14,4 cm */
+        model:()=>{
+          const M=[];
+          /* Palette in eigenen Koordinaten: a entlang 1,20 m, b entlang 0,80 m, c Höhe; put() legt sie in die Welt */
+          const pal=(put)=>{
+            [0,.4-.0725,.8-.145].forEach(b=>put('Bottom boards','plate',0,1.2,b,b+.145,0,.022));
+            [0,.4-.0725,.8-.145].forEach(b=>[0,.6-.0725,1.2-.145].forEach(a=>put('Blocks','post',a,a+.145,b,b+.145,.022,.1)));
+            [0,.6-.0725,1.2-.145].forEach(a=>put('Stringer boards','plate',a,a+.145,0,.8,.1,.122));
+            DB.forEach(([b,w])=>put('Deck boards','board',0,1.2,b,b+w,.122,.144));
+          };
+          for(let k=0;k<lag;k++) for(let i=0;i<o.nW;i++) for(let j=0;j<o.nL;j++){const x0=i*o.pw, y0=j*o.pl, z0=k*PH;
+            pal((n,c,a0,a1,b0,b1,c0,c1)=>M.push({n:'Euro pallets',c,box:o.pl===1.2?[x0+b0,y0+a0,z0+c0,x0+b1,y0+a1,z0+c1]:[x0+a0,y0+b0,z0+c0,x0+a1,y0+b1,z0+c1]}));}
+          if(kopf) for(let i=0;i<nk;i++){const x0=i*.8;
+            pal((n,c,a0,a1,b0,b1,c0,c1)=>M.push({n:'Headboard',c,box:[x0+b0,-c1,a0,x0+b1,-c0,a1]}));}
+          M.push({n:'Mattress (not in the list)',c:'mattress',hull:1,box:[sw,sk,H,sw+W,sk+L,H+.2]});
+          return {parts:M,hull:'Show mattress',person:[FW+.6,FL/2]};
+        },
         side:{w:FL,x0:kopf?-PH-.03:0,dimW:FL,zTop:kopf?1.2:H+.2,items:s2,right:H}};
     }
   }

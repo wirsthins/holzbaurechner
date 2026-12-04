@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 500" width="660" height="500" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Terrassenüberdachung aus Holz im Schnitt</title>
+  <desc id="d">Seitenschnitt einer Terrassenüberdachung mit 3 m Tiefe: Wandbalken 8 × 16 cm an der Hauswand, Oberkante 2,83 m, Sparren 8 × 18 cm mit etwa 8 Grad Gefälle nach vorne, Pfette 12 × 16 cm auf Pfosten 12 × 12 cm mit 2,30 m Höhe, 30 cm Dachüberstand und Regenrinne vorne.</desc>
+  <rect width="660" height="500" fill="#F3F2EC"/>
+  <text x="28" y="42" font-size="27" font-weight="700" fill="#1F2A24">Terrassendach im Schnitt</text>
+  <text x="28" y="70" font-size="18" fill="#55605A">Standardmaß aus dem Rechner: 4 × 3 m, Maßstab 1 : 100</text>
+  <!-- Hauswand -->
+  <rect x="40" y="96" width="30" height="344" fill="#CDC9BF"/>
+  <!-- Gelände -->
+  <line x1="20" y1="440" x2="400" y2="440" stroke="#55605A" stroke-width="2"/>
+  <rect x="320" y="440" width="32" height="40" fill="#BDB8AD"/>
+  <!-- Pfosten, Pfette -->
+  <rect x="330" y="210" width="12" height="230" fill="#86562A"/>
+  <rect x="330" y="194" width="12" height="16" fill="#A96B31"/>
+  <!-- Wandbalken -->
+  <rect x="70" y="157" width="8" height="16" fill="#A96B31"/>
+  <g fill="#55605A"><circle cx="74" cy="161" r="1.6"/><circle cx="74" cy="169" r="1.6"/></g>
+  <!-- Sparren mit Eindeckung -->
+  <polygon points="70,157 370,199 370,181 70,139" fill="#D29E62" stroke="#A96B31" stroke-width="1"/>
+  <polygon points="70,139 372,181 372,177 70,135" fill="#BCD8E6"/>
+  <!-- Rinne -->
+  <path d="M368 184 a9 9 0 0 0 18 0 z" fill="#7D8A83"/>
+  <!-- Maße -->
+  <g stroke="#55605A" stroke-width="1.2">
+    <line x1="24" y1="157" x2="24" y2="440"/><line x1="18" y1="157" x2="36" y2="157"/><line x1="18" y1="440" x2="30" y2="440"/>
+    <line x1="70" y1="466" x2="370" y2="466"/><line x1="70" y1="460" x2="70" y2="472"/><line x1="370" y1="460" x2="370" y2="472"/>
+    <line x1="336" y1="232" x2="370" y2="232"/><line x1="370" y1="203" x2="370" y2="238"/>
+  </g>
+  <text x="16" y="300" font-size="17" fill="#1F2A24" transform="rotate(-90 16 300)" text-anchor="middle">2,83 m Oberkante Wandbalken</text>
+  <text x="220" y="489" font-size="17" fill="#1F2A24" text-anchor="middle">3,00 m Tiefe (Ausladung)</text>
+  <text x="345" y="226" font-size="13" fill="#55605A">30 cm</text>
+  <!-- Beschriftung -->
+  <g stroke="#55605A" stroke-width="1.5" fill="none">
+    <polyline points="78,166 110,120 122,120"/>
+    <polyline points="250,182 300,150 400,150"/>
+    <polyline points="386,186 400,214"/>
+    <polyline points="342,202 400,276"/>
+    <polyline points="342,340 400,340"/>
+  </g>
+  <g font-size="20" fill="#1F2A24">
+    <text x="128" y="114" font-weight="700">Wandbalken 8 × 16 cm</text><text x="128" y="134" font-size="16" fill="#55605A">Anker passend zum Mauerwerk</text>
+    <text x="408" y="148" font-weight="700">Sparren 8 × 18 cm</text><text x="408" y="170" font-size="17" fill="#55605A">ca. 8° Gefälle nach vorne</text>
+    <text x="408" y="216" font-weight="700">Regenrinne vorne</text><text x="408" y="238" font-size="17" fill="#55605A">Eindeckung nicht im Rechner</text>
+    <text x="408" y="280" font-weight="700">Pfette 12 × 16 cm</text><text x="408" y="302" font-size="17" fill="#55605A">trägt die Sparren vorne</text>
+    <text x="408" y="344" font-weight="700">Pfosten 12 × 12 cm</text><text x="408" y="366" font-size="17" fill="#55605A">2,30 m, auf H-Anker</text>
+  </g>
+</svg>

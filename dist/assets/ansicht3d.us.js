@@ -10,7 +10,7 @@ export {T};
 export const FARBE={post:'#86562A',purlin:'#A96B31',rafter:'#D29E62',brace:'#BC8044',plate:'#C38C4F',
   board:'#E3C899',osb:'#CFAC72',roof:'#4B504C',glass:'#BCD8E6',wall:'#CDC9BF',person:'#7D8A83',
   soil:'#5E4632',pad:'#8E9590',house:'#ECE6DA',tile:'#9A5440',window:'#4D5B64',trunk:'#6B4A2F',leaf:'#6F9C56',leaf2:'#5A8748',
-  paving:'#BDB8AD',car:'#6A8BA6',carglass:'#33414B',tire:'#2B2F2E'};
+  paving:'#BDB8AD',car:'#6A8BA6',carglass:'#33414B',tire:'#2B2F2E',mattress:'#E7E4DA'};
 export const DUNKEL={roof:'#2F3431',wall:'#56605A',person:'#8E9C94',house:'#B9B3A8',paving:'#77736B',leaf:'#5F8A4A',leaf2:'#4E7740'};
 const ANSICHTEN=[['schraeg','Angled',[.85,.6,1]],['vorne','Front',[0,.13,1]],['seite','Side',[1,.13,0]],['oben','Top',[0,1,.001]]];
 export const NOEDGE={glass:1,wall:1,leaf:1,leaf2:1,trunk:1,soil:1,paving:1};
