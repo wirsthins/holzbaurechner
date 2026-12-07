@@ -847,6 +847,74 @@ const PROJECTS={
         }};
     }
   }
+  ,
+  /* Lehmputz: kein Holz, nur Materialmengen. Kennwerte nach Herstellerdatenblättern (Claytec, Conluto) und DIN 18947,
+     Preise Online-Handel Dezember 2026 inkl. MwSt. */
+  lehmputz:{
+    label:'Lehmputz', postLabel:null, round:5, copyLabel:'Copy material list',
+    legend:[['background:var(--rule)','Wand (Untergrund)'],['background:#B98A5E','Lehmunterputz'],['background:#DCC19E','Lehmoberputz'],['background:#F1E6D4;border:1px solid #C9AE8A','Lehmfarbe oder Designputz'],['border-top:2px dashed #6E5A44;height:0','Armierungsgewebe']],
+    fields:[
+      {id:'WL',label:'Wandlänge (alle Wände zusammen)',unit:'m',min:.5,max:300,step:.1,value:14},
+      {id:'WH',label:'Wandhöhe',unit:'m',min:.5,max:8,step:.05,value:2.5},
+      {id:'OF',label:'Fenster und Türen abziehen',unit:'m²',min:0,max:300,step:.1,value:4},
+      {id:'ZF',label:'Dazu: Decke, Laibungen',unit:'m²',min:0,max:300,step:.1,value:0},
+      {id:'UP',label:'Lehmunterputz',unit:'mm',min:0,max:40,step:1,value:15},
+      {id:'OP',label:'Lehmoberputz (Feinputz)',unit:'mm',min:0,max:10,step:1,value:3},
+      {id:'EN',label:'Oberfläche',options:[[0,'Oberputz sichtbar'],[1,'Lehmfarbe, 2×'],[2,'Designputz 2 mm']],value:1},
+      {id:'LF',label:'Unterputz liefern als',options:[[0,'Sack 25 kg'],[1,'Big Bag erdfeucht']],value:0},
+      {id:'ZU',label:'Zuschlag für unebene Wände',unit:'%',min:0,max:30,step:1,value:10},
+      {id:'LO',label:'Handwerker, nur Lohn (0 = selbst)',unit:'€/m²',min:0,max:150,step:1,value:0}
+    ],
+    option:'Armierungsgewebe vollflächig einbetten',
+    calc(v,gewebe){
+      const A=Math.max(0,v.WL*v.WH-v.OF+v.ZF), z=1+v.ZU/100, up=v.UP, op=v.OP, en=v.EN, bb=v.LF===1&&up>0;
+      const KG=1.5, KG_FEUCHT=1.67, KG_DESIGN=1.67;               // kg pro m² und mm Schichtdicke
+      const P={sack:16, feucht:180, fracht:240, ober:21, design:70, farbe:11, gewebe:2};
+      const mUP=A*up*(bb?KG_FEUCHT:KG)*z, mOP=A*op*KG*z, mD=en===2?A*2*KG_DESIGN*z:0, kgF=en===1?A*2*.12:0;
+      const nS=Math.ceil(mUP/25-1e-9), nBB=Math.ceil(mUP/1000-1e-9), nOP=Math.ceil(mOP/25-1e-9), nD=Math.ceil(mD/20-1e-9);
+      const lagen=up>20?2:up>0?1:0, ds=en===2?2:0, tot=up+op+ds;
+      const tage=up+op+ds+(en===1?2:0), wasser=(up+op+ds)*A*.2, mG=gewebe?A*1.11:0;
+      const extras=[];
+      if(up>0){
+        if(bb) extras.push(extra('Lehmunterputz erdfeucht',`${fmt(mUP/1000,2)} t, ${nBB} Big Bag à 1 t, ca. ${P.feucht} €`,nBB*P.feucht,false),
+          extra('Fracht für Big Bag',`Spedition mit Hebebühne, ca. ${P.fracht} €`,P.fracht));
+        else extras.push(extra('Lehmunterputz trocken',`${Math.round(mUP)} kg, ${nS} Sack à 25 kg, ca. ${P.sack} €`,nS*P.sack,false));
+      }
+      if(op>0) extras.push(extra('Lehmoberputz fein',`${Math.round(mOP)} kg, ${nOP} Sack à 25 kg, ca. ${P.ober} €`,nOP*P.ober,false));
+      if(en===2) extras.push(extra('Lehm-Designputz',`${Math.round(mD)} kg, ${nD} Eimer à 20 kg, ca. ${P.design} €`,nD*P.design,false));
+      if(en===1) extras.push(extra('Lehmfarbe als Pulver',`${fmt(kgF,1)} kg für 2 Anstriche, ca. ${P.farbe} €/kg`,kgF*P.farbe,false));
+      if(gewebe) extras.push(extra('Armierungsgewebe',`${Math.ceil(mG)} m² mit 10 cm Überlappung, ${Math.ceil(mG/50-1e-9)} Rolle${Math.ceil(mG/50-1e-9)>1?'n':''} à 50 m²`,mG*P.gewebe));
+      if(v.LO>0) extras.push(extra('Handwerker (Lohn)',`${fmt(A,1)} m² à ${v.LO} €`,A*v.LO));
+      const kg=mUP+mOP+mD;
+      /* Big Bag oder Sack: was wäre günstiger? */
+      const sackKosten=Math.ceil(A*up*KG*z/25-1e-9)*P.sack, bbKosten=Math.ceil(A*up*KG_FEUCHT*z/1000-1e-9)*P.feucht+P.fracht;
+      const notes=[];
+      if(up>0) notes.push(`Unterputz in ${lagen===2?`zwei Lagen zu je etwa ${Math.round(up/2)} mm`:`einer Lage`} auftragen. Jede Lage muss ganz durchtrocknen, bevor die nächste kommt: Der Lehm wechselt dann gleichmäßig von dunkelbraun zu hellbeige.`);
+      if(gewebe) notes.push('Das Gewebe kommt ins obere Drittel der letzten Unterputzlage, die Bahnen überlappen 10 cm. Unverzichtbar ist es an Plattenstößen, Materialwechseln, Ecken von Fenstern und Türen und über einer Wandheizung.');
+      else if(up>0||op>0) notes.push('Auf Lehmbauplatten, Holzfaserplatten, an Materialwechseln und über einer Wandheizung gehört ein Armierungsgewebe in den Putz. Dafür das Häkchen oben setzen.');
+      if(tot<10&&tot>0) notes.push(`Mit ${tot} mm Lehm bleibt die Feuchtepufferung gering. Spürbar wird sie ab etwa 10 bis 15 mm Lehm, darüber bringt mehr Dicke für das Raumklima kaum noch etwas.`);
+      else if(tot>0) notes.push(`${tot} mm Lehm reichen für eine gute Feuchtepufferung. Bei den täglichen Schwankungen arbeiten vor allem die oberen 1,5 bis 2 cm. Wichtig ist eine offene Oberfläche: Dispersions- oder Latexfarbe würde die Wirkung weitgehend aufheben.`);
+      if(up+op+ds>0) notes.push(`Aus dem frischen Putz verdunsten rund ${Math.round(wasser/10)*10} Liter Wasser. Querlüften, im Winter heizen und lüften, aber nicht mit dem Heizlüfter direkt auf die Wand blasen. Zu langsame Trocknung führt zu Schimmelflecken, zu schnelle zu Rissen.${up>=15?' Ab 15 mm Schichtdicke empfehlen die Hersteller, täglich Temperatur, Luftfeuchte und Lüftung zu notieren.':''}`);
+      if(up>0&&A>0) notes.push(bb?(bbKosten<sackKosten?`Erdfeuchte Ware im Big Bag spart hier gegenüber Sackware rund ${eur(sackKosten-bbKosten,5)}. Sie muss innerhalb weniger Monate verarbeitet werden und wird meist mit einer Mörtelpumpe oder einem Zwangsmischer angemacht.`:`Sackware wäre bei dieser Menge mit rund ${eur(sackKosten,5)} günstiger als der Big Bag mit Fracht. Erdfeucht lohnt sich ungefähr ab 25 bis 40 m² Wand.`)
+        :(bbKosten<sackKosten?`Bei dieser Menge wäre erdfeuchter Unterputz im Big Bag mit rund ${eur(bbKosten,5)} inklusive Fracht günstiger als ${eur(sackKosten,5)} für Säcke. Er muss aber zügig verarbeitet werden.`:'Sackware ist bei dieser Menge die günstigere Wahl. Erdfeuchter Lehm im Big Bag lohnt sich wegen der Fracht erst ab etwa 25 bis 40 m² Wand.'));
+      const nL=lagen+(op>0?1:0)+(en===2?1:0);
+      if(v.LO===0&&nL&&A>0) notes.push(`Arbeitszeit beim Selbermachen: Einsteiger brauchen grob eine Stunde pro m² und Lage, hier also rund ${Math.round(A*nL)} Stunden ohne Vorbereitung und Trocknungspausen. Ein Fachbetrieb schafft etwa 20 Minuten pro m² und Lage.`);
+      notes.push('Nicht eingerechnet: Grundierung oder Putzträger für glatte, stark saugende oder hölzerne Untergründe. Lege vorab eine Probefläche an, um Haftung und Verbrauch zu prüfen. Die Preise sind Beispielpreise aus dem Online-Handel, Stand Dezember 2026.');
+      /* Wandaufbau im Schnitt, Schichten maßstäblich */
+      const it=[], W0=.02, mm=.001, H=.03; let x=W0;
+      it.push({k:'wall',x:0,z:0,w:W0,h:H});
+      if(up>0){it.push({k:'clay',x,z:0,w:up*mm,h:H}); if(gewebe) it.push({k:'mesh',x:x+up*mm*.7,z:0,w:.0004,h:H}); x+=up*mm;}
+      else if(gewebe&&op>0) it.push({k:'mesh',x:x+op*mm*.5,z:0,w:.0004,h:H});
+      if(op>0){it.push({k:'fine',x,z:0,w:op*mm,h:H}); x+=op*mm;}
+      if(en===2){it.push({k:'paint',x,z:0,w:2*mm,h:H}); x+=2*mm;}
+      if(en===1){it.push({k:'paint',x,z:0,w:.0006,h:H}); x+=.0006;}
+      return {pieces:[],extras,hw:0,
+        sub:`${fmt(A,1)} m² Putzfläche, ${fmt(kg,0)} kg Lehmputz${en===1?` und ${fmt(kgF,1)} kg Lehmfarbe`:''}.`,
+        summary:[[`${fmt(A,1)} m²`,'Putzfläche'],[`${tot} mm`,'Lehm gesamt'],[`${fmt(kg,0)} kg`,'Lehmputz'],[`ca. ${tage} Tage`,'Trocknungszeit']],
+        notes,
+        side:{title:'Wandaufbau im Schnitt',w:x+.008,zTop:H,noGround:1,noLeft:1,topLabel:tot?`${tot} mm Lehm`:'kein Putz',dimW:x,x0:0,items:it}};
+    }
+  }
 };
 
 /* Kopfband unter 45°: am Pfosten senkrecht, an der Pfette waagrecht abgeschnitten, damit beide Enden bündig anliegen.
@@ -927,11 +995,13 @@ function sideSvg(v,label){
   const X=x=>r(padL+(x-x0)*s), Y=z=>r(padT+(zt-z)*s);
   const st={beam:'fill="var(--timber-soft)" stroke="var(--timber)" stroke-width=".8"',
     post:'fill="var(--plan)"', hidden:'fill="none" stroke="var(--muted)" stroke-dasharray="3 2"',
-    wall:'fill="var(--rule)"', mattress:'fill="var(--plan)" fill-opacity=".14" stroke="var(--plan)" stroke-width="1.5" stroke-dasharray="5 3"'};
+    wall:'fill="var(--rule)"', clay:'fill="#B98A5E"', fine:'fill="#DCC19E"', paint:'fill="#F1E6D4" stroke="#C9AE8A" stroke-width=".6"',
+    mesh:'fill="none" stroke="#6E5A44" stroke-width="1.4" stroke-dasharray="3 2"', mattress:'fill="var(--plan)" fill-opacity=".14" stroke="var(--plan)" stroke-width="1.5" stroke-dasharray="5 3"'};
   st.board=st.beam;
   let g='';
   for(const i of v.items){
     if(i.pts) g+=`<polygon points="${i.pts.map(([x,z])=>X(x)+','+Y(z)).join(' ')}" ${st[i.k]} stroke-linejoin="round"/>`;
+    else if(i.k==='mesh') g+=`<path d="M${X(i.x)} ${Y(i.z+i.h)}V${Y(i.z)}" ${st.mesh}/>`;
     else g+=`<rect x="${X(i.x)}" y="${Y(i.z+i.h)}" width="${r(Math.max(i.w*s,1.2))}" height="${r(Math.max(i.h*s,1.2))}" ${st[i.k]}/>`;
   }
   if(v.wallLabel){const wx=r(X(x0)+(X(0)-X(x0))/2+4), wy=r((Y(0)+Y(zt))/2);
@@ -945,9 +1015,9 @@ function sideSvg(v,label){
   /* Bemaßung: Breite oben, Gesamthöhe links, optional Pfostenhöhe rechts */
   const t='font-size="12" fill="var(--ink)" font-family="Barlow, system-ui, sans-serif"';
   const xa=X(0), xb=X(v.dimW||x1), zl=v.left||zt, ya=Y(zl);
-  g+=`<path d="M${xa} 14H${xb}M${xa} 9V19M${xb} 9V19M18 ${ya}V${gy}M13 ${ya}H23M13 ${gy}H23" stroke="var(--muted)"/>`;
+  g+=`<path d="M${xa} 14H${xb}M${xa} 9V19M${xb} 9V19${v.noLeft?'':`M18 ${ya}V${gy}M13 ${ya}H23M13 ${gy}H23`}" stroke="var(--muted)"/>`;
   g+=`<text x="${r((xa+xb)/2)}" y="10" text-anchor="middle" ${t}>${v.topLabel||dim(v.dimW||x1,v.unit)}</text>`;
-  g+=`<text x="12" y="${r((ya+gy)/2)}" text-anchor="middle" ${t} transform="rotate(-90 12 ${r((ya+gy)/2)})">${dim(zl,v.unit)}</text>`;
+  if(!v.noLeft) g+=`<text x="12" y="${r((ya+gy)/2)}" text-anchor="middle" ${t} transform="rotate(-90 12 ${r((ya+gy)/2)})">${dim(zl,v.unit)}</text>`;
   if(v.right){const xr=W-24, yr=Y(v.right), ym=r((yr+gy)/2);
     g+=`<path d="M${xr} ${yr}V${gy}M${xr-5} ${yr}H${xr+5}M${xr-5} ${gy}H${xr+5}" stroke="var(--muted)"/>`;
     g+=`<text x="${W-6}" y="${ym}" text-anchor="middle" ${t} transform="rotate(-90 ${W-6} ${ym})">${dim(v.right,v.unit)}</text>`;}
@@ -961,7 +1031,8 @@ function mount(root){
   const s={vals:Object.fromEntries(p.fields.map(f=>[f.id,f.value])),wood:woods[0],price:hasWood?PREISE[woods[0]].preis:0,waste:10,opt:false};
   /* Werte aus der Adresse übernehmen (z. B. vom Gartenplaner: ?L=5.6&B=3.4&opt=1&holz=bsh) */
   try{const u=new URLSearchParams(location.search);
-    p.fields.forEach(f=>{const x=parseFloat(u.get(f.id)); if(!isNaN(x)) s.vals[f.id]=Math.min(f.max,Math.max(f.min,x));});
+    p.fields.forEach(f=>{const x=parseFloat(u.get(f.id)); if(isNaN(x)) return;
+      if(f.options){ if(f.options.some(o=>o[0]===x)) s.vals[f.id]=x; } else s.vals[f.id]=Math.min(f.max,Math.max(f.min,x));});
     if(u.get('opt')==='1') s.opt=true;
     const h=u.get('holz'); if(h&&woods.includes(h)){s.wood=h; s.price=PREISE[h].preis;}}catch(e){}
   /* Rechner, die im Gartenplaner vorkommen (nur deutsche Seiten, dort ist window.GARTENPLANER gesetzt) */
@@ -973,7 +1044,7 @@ function mount(root){
       <div class="fields"></div>
       <div class="plan"><h2 class="plan-title">Plan view</h2><div class="plan-svg"></div>
         <h2 class="side-title">Side view</h2><div class="side-svg"></div>
-        <div class="legend">${p.postLabel===null?'':`<span><i class="sw" style="background:var(--plan)"></i>${p.postLabel||'Posts'}</span>`}<span><i class="sw" style="background:var(--timber-soft);border:1px solid var(--timber)"></i>Beams, boards</span><span><i class="sw" style="border:1px dashed var(--muted)"></i>Hidden or outline</span>${p.mattress?'<span><i class="sw" style="background:color-mix(in srgb,var(--plan) 14%,transparent);border:1.5px dashed var(--plan)"></i>Mattress</span>':''}</div>
+        <div class="legend">${p.legend?p.legend.map(([st,l])=>`<span><i class="sw" style="${st}"></i>${l}</span>`).join(''):`${p.postLabel===null?'':`<span><i class="sw" style="background:var(--plan)"></i>${p.postLabel||'Posts'}</span>`}<span><i class="sw" style="background:var(--timber-soft);border:1px solid var(--timber)"></i>Beams, boards</span><span><i class="sw" style="border:1px dashed var(--muted)"></i>Hidden or outline</span>${p.mattress?'<span><i class="sw" style="background:color-mix(in srgb,var(--plan) 14%,transparent);border:1.5px dashed var(--plan)"></i>Mattress</span>':''}`}</div>
       </div>
     </section>
     <section aria-label="Result" aria-live="polite">
@@ -999,7 +1070,14 @@ function mount(root){
     inp.addEventListener('change',()=>{let x=parseFloat(inp.value); if(isNaN(x)) x=min; x=Math.min(max,Math.max(min,x)); inp.value=x; set(x); update();});
     return d;
   }
-  p.fields.forEach(f=>fields.appendChild(numField(f.id,f.label,f.unit,s.vals[f.id],f.min,f.max,f.step,x=>s.vals[f.id]=x)));
+  function selField(f){
+    const d=document.createElement('div'); d.className='field'; const fid=`${key}_${f.id}`;
+    d.innerHTML=`<label for="${fid}">${f.label}</label><div class="inputbox"><select id="${fid}">${f.options.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>`;
+    const sel=d.querySelector('select'); sel.value=String(s.vals[f.id]);
+    sel.addEventListener('change',()=>{s.vals[f.id]=parseFloat(sel.value);update();});
+    return d;
+  }
+  p.fields.forEach(f=>fields.appendChild(f.options?selField(f):numField(f.id,f.label,f.unit,s.vals[f.id],f.min,f.max,f.step,x=>s.vals[f.id]=x)));
   if(hasWood){
     const w=document.createElement('div'); w.className='field wide';
     w.innerHTML=`<label for="${key}_wood">Timber</label><div class="inputbox"><select id="${key}_wood">${woods.map(k=>`<option value="${k}">${PREISE[k].label}</option>`).join('')}</select></div>`;
@@ -1031,7 +1109,7 @@ function mount(root){
     q('.vol').textContent=fmt(vol,3);
     q('.costlines').innerHTML=(hasWood&&vol?`<dt>Timber (${fmt(volW,3)} m³ × ${CUR}${s.price.toLocaleString('en-GB')})</dt><dd>${E(wood)}</dd>`:'')+
       ex.map(x=>`<dt>${x.label}: ${x.menge}${x.est===false?'':' (estimate)'}</dt><dd>${E(x.cost)}</dd>`).join('')+
-      `<dt>${r.hwLabel} (estimate)</dt><dd>${E(r.hw)}</dd>`;
+      (r.hwLabel?`<dt>${r.hwLabel} (estimate)</dt><dd>${E(r.hw)}</dd>`:'');
     q('.notes').innerHTML=r.notes.map(n=>`<li>${n}</li>`).join('');
     q('.plan-title').hidden=q('.plan-svg').hidden=!r.plan;
     if(r.plan) q('.plan-title').textContent=r.plan.title||'Plan view';

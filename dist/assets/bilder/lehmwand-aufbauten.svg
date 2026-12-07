@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" width="780" height="560" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Drei typische Wandaufbauten mit Lehm</title>
+  <desc id="d">Drei Schnitte, Raumseite jeweils rechts. Massivwand im Altbau: Mauerwerk, 15 mm Lehmunterputz, 3 mm Lehmoberputz, Lehmfarbe. Holzständerwand: Ständer mit Dämmung, 22 mm Lehmbauplatte, 3 mm Armierungsmörtel mit Gewebe, 2 bis 3 mm Feinputz. Innendämmung: Außenwand, Ausgleichsputz aus Lehm, 40 bis 60 mm Holzfaserplatte in Lehmmörtel geklebt, rund 12 mm Lehmunterputz mit Gewebe, Feinputz.</desc>
+  <rect width="780" height="560" fill="#F3F2EC"/>
+  <text x="28" y="42" font-size="27" font-weight="700" fill="#1F2A24">Drei typische Lehmwände</text>
+  <text x="28" y="70" font-size="18" fill="#55605A">Schnitte, Raumseite jeweils rechts, Lehmschichten vergrößert</text>
+  <defs>
+    <pattern id="z" width="30" height="20" patternUnits="userSpaceOnUse"><rect width="30" height="20" fill="#C98F6B"/><path d="M0 10H30M0 20H30M15 0V10M0 10V20M30 10V20" stroke="#A9714E" stroke-width="1.6"/></pattern>
+    <pattern id="s" width="16" height="14" patternUnits="userSpaceOnUse"><rect width="16" height="14" fill="#B98A5E"/><path d="M2 3l7 2M8 10l6-3" stroke="#D8B77E" stroke-width="1.4"/></pattern>
+    <pattern id="hf" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C9B07E"/><path d="M0 10L10 0" stroke="#AD945F" stroke-width="1"/></pattern>
+    <pattern id="dm" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#E9E1C8"/><path d="M0 7q3.5-6 7 0t7 0" stroke="#C9BC93" fill="none" stroke-width="1.2"/></pattern>
+  </defs>
+  <g font-size="19" font-weight="700" fill="#1F2A24"><text x="40" y="112">Massivwand (Altbau)</text><text x="300" y="112">Holzständerwand</text><text x="550" y="112">Innendämmung</text></g>
+  <!-- 1 Massivwand -->
+  <rect x="40" y="128" width="120" height="200" fill="url(#z)"/>
+  <rect x="160" y="128" width="45" height="200" fill="url(#s)"/>
+  <rect x="205" y="128" width="12" height="200" fill="#DCC19E"/>
+  <rect x="217" y="128" width="4" height="200" fill="#F7EFE2" stroke="#C9AE8A" stroke-width=".8"/>
+  <!-- 2 Holzständer -->
+  <rect x="300" y="128" width="90" height="200" fill="url(#dm)"/>
+  <rect x="300" y="128" width="90" height="34" fill="#C38C4F" stroke="#86562A"/>
+  <rect x="300" y="294" width="90" height="34" fill="#C38C4F" stroke="#86562A"/>
+  <rect x="390" y="128" width="44" height="200" fill="#A77F57"/>
+  <rect x="434" y="128" width="9" height="200" fill="#C9A47A"/>
+  <line x1="440" y1="128" x2="440" y2="328" stroke="#4E3E2E" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="443" y="128" width="9" height="200" fill="#DCC19E"/>
+  <!-- 3 Innendämmung -->
+  <rect x="550" y="128" width="90" height="200" fill="url(#z)"/>
+  <rect x="640" y="128" width="14" height="200" fill="#B98A5E"/>
+  <rect x="654" y="128" width="58" height="200" fill="url(#hf)"/>
+  <rect x="712" y="128" width="30" height="200" fill="url(#s)"/>
+  <line x1="734" y1="128" x2="734" y2="328" stroke="#4E3E2E" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="742" y="128" width="10" height="200" fill="#DCC19E"/>
+  <!-- Listen -->
+  <g font-size="16" fill="#1F2A24">
+    <text x="40" y="366">1  Mauerwerk</text><text x="40" y="392">2  Lehmunterputz 10–20 mm</text><text x="40" y="418">3  Lehmoberputz 3–5 mm</text><text x="40" y="444">4  Lehmfarbe</text>
+    <text x="300" y="366">1  Ständer mit Dämmung</text><text x="300" y="392">2  Lehmbauplatte 22 mm</text><text x="300" y="418">3  Armierungsmörtel 3 mm</text><text x="318" y="444">mit Gewebe</text><text x="300" y="470">4  Feinputz 2–3 mm</text>
+    <text x="550" y="366">1  Außenwand</text><text x="550" y="392">2  Ausgleichsputz Lehm</text><text x="550" y="418">3  Holzfaser 40–60 mm,</text><text x="568" y="444">in Lehmmörtel geklebt</text><text x="550" y="470">4  Unterputz ca. 12 mm</text><text x="568" y="496">mit Gewebe</text><text x="550" y="522">5  Feinputz 3 mm</text>
+  </g>
+  <g font-size="13" fill="#55605A"><text x="40" y="346">Untergrund vornässen</text><text x="300" y="346">Raster 62,5 cm</text><text x="550" y="346">ohne Dampfbremse</text></g>
+</svg>

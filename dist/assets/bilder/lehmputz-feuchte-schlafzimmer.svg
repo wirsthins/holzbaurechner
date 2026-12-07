@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Feuchte in einem Schlafzimmer über eine Nacht</title>
+  <desc id="d">Balkenvergleich für ein Schlafzimmer mit 14 m² Grundfläche und 35 m³ Luft: Eine schlafende Person gibt in acht Stunden 300 bis 500 g Wasserdampf ab. Die Raumluft kann zwischen 50 und 80 Prozent relativer Feuchte bei 20 Grad nur rund 180 g zusätzlich aufnehmen. 31 m² Lehmputz der Klasse WS III nehmen im Normtest mindestens 1.860 g in 12 Stunden auf.</desc>
+  <rect width="720" height="440" fill="#F3F2EC"/>
+  <text x="28" y="42" font-size="27" font-weight="700" fill="#1F2A24">Eine Nacht im Schlafzimmer</text>
+  <text x="28" y="70" font-size="18" fill="#55605A">14 m² Grundfläche, 35 m³ Luft, 20 °C, eine Person</text>
+  <!-- Skala: 0,18 px je g, Balken ab x=40 -->
+  <g font-size="19" fill="#1F2A24">
+    <text x="40" y="118" font-weight="700">Wasserdampf von einer schlafenden Person</text>
+    <text x="40" y="226" font-weight="700">Was die Raumluft zusätzlich aufnehmen kann</text>
+    <text x="40" y="334" font-weight="700">Was 31 m² Lehmputz (WS III) im Normtest aufnehmen</text>
+  </g>
+  <rect x="40" y="132" width="54" height="40" fill="#7D8A83"/>
+  <rect x="94" y="132" width="36" height="40" fill="#7D8A83" fill-opacity=".45"/>
+  <text x="142" y="159" font-size="19" fill="#1F2A24">300 bis 500 g in 8 Stunden</text>
+  <rect x="40" y="240" width="32" height="40" fill="#9FB6C3"/>
+  <text x="84" y="267" font-size="19" fill="#1F2A24">rund 180 g (von 50 auf 80 % Luftfeuchte)</text>
+  <rect x="40" y="348" width="335" height="40" fill="#B98A5E"/>
+  <text x="387" y="375" font-size="19" fill="#1F2A24">mindestens 1.860 g in 12 Stunden</text>
+  <text x="40" y="412" font-size="15" fill="#55605A">Normtest nach DIN 18947: 15 mm Putz, Luftfeuchte springt von 50 auf 80 %.</text><text x="40" y="432" font-size="15" fill="#55605A">Im Alltag sind die Schwankungen kleiner, die Aufnahme auch.</text>
+</svg>
