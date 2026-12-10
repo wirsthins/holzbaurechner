@@ -1,12 +1,13 @@
 /* Service Worker für die Holzbaurechner-App.
    build.js setzt Version und Dateiliste ein und legt die Datei als /sw.js ab.
    Seiten: erst Netz (max. 3 s), sonst gespeicherte Fassung. Dateien unter /assets/: aus dem Speicher. */
-const VERSION = '548f80d175';
+const VERSION = '3aa9db402e';
 const PRECACHE = [
   "/",
   "/adventskalender-rechner/",
   "/balkonkraftwerk-aufstaenderung-rechner/",
   "/baugenehmigung/",
+  "/betonbeschichtung/",
   "/carport-rechner/",
   "/datenschutz/",
   "/en/",
@@ -71,13 +72,16 @@ const PRECACHE = [
   "/assets/app.en.js?v=89673920e6",
   "/assets/app.js?v=5bbbf6045d",
   "/assets/baugenehmigung.js?v=0fdd6b17fd",
+  "/assets/betonbeschichtung.js?v=3020f38f56",
   "/assets/gartenplaner.js?v=8b3c06b055",
+  "/assets/hero.js?v=bc2d544cec",
   "/assets/rechner.en.js?v=eedf36b100",
   "/assets/rechner.js?v=4fb5c6b46d",
   "/assets/rechner.us.js?v=4e13f40468",
   "/assets/solarcheck.js?v=54f6074990",
-  "/assets/style.css?v=983d1e30e8",
+  "/assets/style.css?v=efb23113de",
   "/assets/umrechner.js?v=e76a54c311",
+  "/assets/fonts/barlow-300.woff2",
   "/assets/fonts/barlow-400.woff2",
   "/assets/fonts/barlow-600.woff2",
   "/assets/fonts/barlow-condensed-600.woff2",

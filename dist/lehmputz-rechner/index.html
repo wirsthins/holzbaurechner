@@ -25,21 +25,21 @@
 <!-- App (PWA) -->
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
-<meta name="theme-color" content="#F2F3EE" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121A16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#01451E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A2414" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Holzbaurechner">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=983d1e30e8">
+<link rel="stylesheet" href="/assets/style.css?v=efb23113de">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Holzbaurechner","item":"https://www.holzbaurechner.de/"},{"@type":"ListItem","position":2,"name":"Lehmputz","item":"https://www.holzbaurechner.de/lehmputz-rechner/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Lehmputz: Verbrauch und Kosten berechnen","inLanguage":"de","url":"https://www.holzbaurechner.de/lehmputz-rechner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Alle","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"image":"https://www.holzbaurechner.de/assets/bilder/lehmputz-og.jpg"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Wie viel Lehmputz brauche ich pro m²?","acceptedAnswer":{"@type":"Answer","text":"Pro Millimeter Schichtdicke rund 1,5 kg trockenen Lehmputz pro m². 15 mm Unterputz sind also gut 22 kg pro m², fast ein 25-kg-Sack. Für 3 mm Oberputz kommen 4,5 kg dazu. Plane für unebene Wände 10 bis 20 % mehr ein."}},{"@type":"Question","name":"Wie lange trocknet Lehmputz?","acceptedAnswer":{"@type":"Answer","text":"Als Faustregel einen Tag pro Millimeter, je nach Lüftung und Jahreszeit auch nur einen halben oder bis zu zwei Tage. 15 mm Unterputz brauchen bei guter Lüftung zwei bis vier Wochen, dünne Lagen mit 2 bis 3 mm ein bis zwei Tage. Die nächste Schicht kommt erst, wenn die vorige ganz durchgetrocknet ist."}},{"@type":"Question","name":"Kann ich Lehmputz auf Gipsputz oder Rigips auftragen?","acceptedAnswer":{"@type":"Answer","text":"Ja, wenn der Untergrund fest ist. Gipskartonplatten werden nach Angabe des Plattenherstellers grundiert, darauf kommen 3 mm Lehmklebe- und Armierungsmörtel mit Glasgewebe und dann der Feinputz. Auf Gipsputz hilft eine grobkörnige Lehmgrundierung. Leg in beiden Fällen eine Probefläche an."}},{"@type":"Question","name":"Kann ich Lehmputz im Bad verwenden?","acceptedAnswer":{"@type":"Answer","text":"Ja, aber nicht in der Dusche und nicht direkt an der Wanne. Lehm ist nicht wasserfest, Spritzwasser weicht die Oberfläche auf. Im Spritzbereich gehören Fliesen oder Kalkputz an die Wand, auf den übrigen Flächen kann Lehm die Feuchte nach dem Duschen aufnehmen."}},{"@type":"Question","name":"Was tun gegen Risse im Lehmputz?","acceptedAnswer":{"@type":"Answer","text":"Feine Schwindrisse im Unterputz sind normal, der Oberputz schließt sie. Größere Risse annässen und mit demselben Putz nachreiben. Breite Risse entstehen meist durch zu dicke Lagen, zu schnelles Trocknen oder fehlendes Gewebe an Plattenstößen."}},{"@type":"Question","name":"Warum bildet sich Schimmel auf frischem Lehmputz?","acceptedAnswer":{"@type":"Answer","text":"Fast immer, weil der Putz zu langsam trocknet, etwa im ungeheizten Raum im Winter. Gut lüften und heizen, die Flecken nach dem Trocknen abbürsten oder mit einem Sauger mit H-Filter absaugen. Ist der Lehm einmal trocken, bietet er Schimmel kaum noch Nahrung."}},{"@type":"Question","name":"Kann ich Lehmputz selber machen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Fertiger Lehmputz aus dem Sack wird nur mit Wasser angemischt und lässt sich gut von Hand verarbeiten. Lehm aus der eigenen Grube geht auch, braucht aber Proben für das richtige Verhältnis von Ton und Sand. Einsteiger brauchen grob eine Stunde pro m² und Lage."}},{"@type":"Question","name":"Was kostet Lehmputz pro m²?","acceptedAnswer":{"@type":"Answer","text":"Das Material kostet je nach Aufbau etwa 6 bis 26 € pro m², beim Standardaufbau mit 15 mm Unterputz, 3 mm Oberputz und Lehmfarbe gut 23 €. Ein Fachbetrieb verlangt laut Kostenportalen 20 bis 50 € pro m² inklusive Material, in gehobener Ausführung 40 bis 80 €."}}]}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7731198570876743" crossorigin="anonymous"></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6bd2368c-21c9-455e-84ca-35943eec0512" data-domains="www.holzbaurechner.de" data-do-not-track="true"></script>
 </head>
-<body>
+<body class="fb">
 <!-- Weihnachts-Countdown: erscheint automatisch vom 1. November bis 26. Dezember. Testen mit ?countdown-test=2026-11-20 -->
 <div class="xmas-bar" id="xmas-bar" hidden>
   <a class="wrap xmas-inner" href="/weihnachtsprojekte/">
@@ -71,6 +71,7 @@
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/"><svg class="brand-logo" viewBox="3 3 26 26" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="4" fill="#A8661F"/><circle cx="16" cy="16" r="8" fill="none" stroke="#EBDABF" stroke-width="2"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="#EBDABF" stroke-width="2"/></svg>Holzbaurechner</a>
+    <a class="fb-logo fb-logo-kopf" href="http://formbau-lippe.de" rel="noopener" aria-label="Formbau Bauen &amp; Sanieren, Meisterbetrieb aus Lippe" data-umami-event="formbau-logo"></a>
     <nav aria-label="Hauptnavigation">
       <a href="/#rechner">Rechner</a>
       <a href="/gartenplaner/">Gartenplaner</a>
@@ -138,6 +139,20 @@
   </table></div>
   <p>Die Werte stammen aus Kostenportalen und schwanken stark nach Region, Untergrund und Fläche. Hol dir mehrere Angebote und trag den Lohn im Rechner ein. Lehmputz ist vor allem wegen der Trocknungszeiten zwischen den Lagen teurer als Gipsputz.</p>
 
+  <aside class="formbau" aria-labelledby="formbau-lehm">
+  <p class="formbau-eigen">Anzeige</p>
+  <div class="formbau-in">
+    <div class="formbau-marke"><span class="fb-logo fb-logo-gross" role="img" aria-label="Formbau Bauen &amp; Sanieren"></span></div>
+    <div class="formbau-text">
+      <h2 id="formbau-lehm">Lehmputz vom Meisterbetrieb</h2>
+      <p>Lieber machen lassen? Formbau ist ein Meisterbetrieb für Bauen und Sanieren aus Lippe, seit zehn Jahren am Bau. Lehmbau gehört zu unseren Schwerpunkten: Lehmputz auf Mauerwerk und Trockenbau, Lehmbauplatten und Innendämmung im Altbau.</p>
+      <ul><li>Unter- und Oberputz aus Lehm, auch auf Wandheizung</li><li>Lehmbauplatten und Innendämmung mit Holzfaser</li><li>Altbau und Fachwerk: Bestand prüfen, Aufbau planen</li></ul>
+      <p class="formbau-kontakt"><a class="btn" href="tel:+4917642945150" data-umami-event="formbau-anruf" data-umami-event-thema="lehm">Anrufen: +49 176 42945150</a> <a class="btn ghost" href="mailto:moin@formbau-lippe.de?subject=Anfrage%20%C3%BCber%20holzbaurechner.de%3A%20Lehmputz" data-umami-event="formbau-mail" data-umami-event-thema="lehm">E-Mail schreiben</a></p>
+      <p class="formbau-adresse">Formbau | Bauen &amp; Sanieren, Meisterbetrieb aus Lippe<br><a href="mailto:moin@formbau-lippe.de" data-umami-event="formbau-mail" data-umami-event-thema="lehm">moin@formbau-lippe.de</a><br><a href="http://formbau-lippe.de" rel="noopener" data-umami-event="formbau-web" data-umami-event-thema="lehm">formbau-lippe.de</a></p>
+    </div>
+  </div>
+</aside>
+
   <h2 id="anleitung">Lehmputz auftragen: Schritt für Schritt</h2>
   <ol>
     <li><strong>Untergrund prüfen:</strong> Lehm haftet nur mechanisch. Die Wand muss fest, sauber, rau und trocken sein, ohne Salze, Tapete und dichte Anstriche. Leg eine Probefläche an.</li>
@@ -185,6 +200,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p>Alle Querschnitte sind unverbindliche Richtwerte und ersetzen keine statische Berechnung. Für Carports und Überdachungen sind je nach Region eine Statik und eine Baubewilligung nötig.</p>
+    <p class="fb-hinweis">Anzeige: Lehmputz und Betonbeschichtung vom Meisterbetrieb <a href="http://formbau-lippe.de" rel="noopener" data-umami-event="formbau-fusszeile">Formbau | Bauen &amp; Sanieren</a> aus Lippe.</p>
     <p class="affiliate-note">Mit „Anzeige“ gekennzeichnete Links sind Affiliate-Links. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
     <p class="install" hidden><span class="install-text">Holzbaurechner als App: liegt auf dem Startbildschirm und rechnet auch ohne Netz.</span> <button class="btn ghost install-btn" type="button" hidden>App installieren</button></p>
     <p><a href="/baugenehmigung/">Baugenehmigung nach Bundesland</a> <a href="/ueber/">Über</a> <a href="/kontakt/">Kontakt</a> <a href="/werben/">Werben</a> <a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a> <a href="#cookie-einstellungen" class="cookie-settings" hidden>Cookie-Einstellungen</a> <span>© 2026 Holzbaurechner</span></p>
