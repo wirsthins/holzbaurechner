@@ -386,6 +386,14 @@ body.fb h1{color:var(--accent)}
   .gp{width:auto;margin:0;display:block}
   .gp-stage{height:12cm;border:0}
 }
+/* Kurzantwort unter dem Einstieg */
+.kurz{max-width:44rem;margin:-.5rem 0 1.5rem;padding:.8rem 1rem;background:var(--surface);border-left:4px solid var(--accent);border-radius:4px}
+/* Anleitung drucken: Knopf mit data-druck="anleitung" (app.js) */
+@media print{
+  body.druck-anleitung .prose{display:block!important}
+  body.druck-anleitung .prose figure,body.druck-anleitung .pin-merken,body.druck-anleitung .passt,body.druck-anleitung .druck-knopf,body.druck-anleitung .faq{display:none!important}
+  body.druck-anleitung .prose h2{break-after:avoid}
+}
 /* Passt dazu (Karten am Seitenende, aus build.js) */
 .passt{margin:3rem 0 1rem;border-top:2px solid var(--ink);padding-top:1rem}
 .passt h2{font:700 1.75rem/1.1 var(--cond);margin:0 0 1rem}

@@ -6,6 +6,13 @@
     });
   }
 
+  // Anleitung drucken: Rechner und Anleitungstext zusammen (CSS: body.druck-anleitung)
+  document.querySelectorAll('[data-druck="anleitung"]').forEach(b => b.addEventListener('click', () => {
+    document.body.classList.add('druck-anleitung');
+    window.addEventListener('afterprint', () => document.body.classList.remove('druck-anleitung'), { once: true });
+    window.print();
+  }));
+
   const box = document.querySelector('.install');
   if (!box) return;
   const installiert = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
