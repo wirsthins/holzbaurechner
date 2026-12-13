@@ -493,3 +493,35 @@ body.fb .fb-logo-kopf{background:var(--on-deep)}
 :root[data-theme="dark"] body.fb .fb-logo-kopf{background:var(--on-deep)}
 @media (max-width:640px){.fb-logo-kopf{height:1.8rem}.brand{font-size:1.5rem;padding-right:.75rem}}
 @media print{.fb-logo-kopf{display:none}}
+/* Holzliste (/holzliste/, holzliste.js) */
+.hl-kopf,.hl-zeile{display:grid;grid-template-columns:minmax(8rem,2fr) repeat(4,minmax(4.5rem,1fr)) minmax(8rem,1.6fr) 2.2rem;gap:.5rem;align-items:end}
+.hl-kopf{font-size:.85rem;font-weight:600;color:var(--muted);padding:0 0 .3rem;border-bottom:2px solid var(--ink)}
+.hl-zeile{padding:.45rem 0;border-bottom:1px solid var(--rule)}
+.hl-l{display:none}
+.hl-f .inputbox input,.hl-f .inputbox select{padding:.45rem .5rem;font-size:.98rem}
+.hl-weg{border:1px solid var(--rule);background:var(--surface);color:var(--muted);border-radius:6px;height:2.3rem;font-size:1.2rem;cursor:pointer}
+.hl-weg:hover{color:var(--ink);border-color:var(--ink)}
+.hl-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0 2rem}
+.hl-verschnitt{display:flex;align-items:center;gap:.5rem;margin-left:auto;font-size:.95rem}
+.hl-verschnitt .inputbox{width:6rem;flex:none}
+.hl-modus{display:grid;gap:.4rem;margin:0 0 .8rem}
+.hl-handel{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.95rem}
+.hl-len{display:inline-flex;gap:.35rem;align-items:center}
+.hl-gruppe h3{margin:1.4rem 0 .3rem}
+.hl-stange{display:grid;grid-template-columns:2.6rem 1fr 5.5rem;gap:.5rem;align-items:center;margin:.35rem 0}
+.hl-stange svg{width:100%;height:30px;display:block}
+.hl-anz{font-weight:600;text-align:right}
+.hl-restcm{font-size:.85rem;color:var(--muted)}
+.hl-teil{fill:var(--surface);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.hl-stange text{font:600 13px var(--sans);fill:var(--ink)}
+.hl-rest{fill:var(--rule)}
+.hl-warn{color:var(--accent);font-weight:600}
+@media (max-width:700px){
+  .hl-kopf{display:none}
+  .hl-zeile{grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .5rem;padding:.8rem 0}
+  .hl-f-name{grid-column:1/-1}.hl-f-holz{grid-column:1/4}
+  .hl-l{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:.15rem}
+  .hl-verschnitt{margin-left:0}
+  .hl-stange{grid-template-columns:2.2rem 1fr 4.6rem}
+}
+@media print{.hl-knoepfe,.hl-aktionen,.hl-meldung,.hl-weg,.hl-handel{display:none!important}}
