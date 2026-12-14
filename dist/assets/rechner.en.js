@@ -851,55 +851,55 @@ const PROJECTS={
   /* Lehmputz: kein Holz, nur Materialmengen. Kennwerte nach Herstellerdatenblättern (Claytec, Conluto) und DIN 18947,
      Preise Online-Handel Dezember 2026 inkl. MwSt. */
   lehmputz:{
-    label:'Lehmputz', postLabel:null, round:5, copyLabel:'Copy material list',
-    legend:[['background:var(--rule)','Wand (Untergrund)'],['background:#B98A5E','Lehmunterputz'],['background:#DCC19E','Lehmoberputz'],['background:#F1E6D4;border:1px solid #C9AE8A','Lehmfarbe oder Designputz'],['border-top:2px dashed #6E5A44;height:0','Armierungsgewebe']],
+    label:'Clay plaster', postLabel:null, round:5, copyLabel:'Copy materials list',
+    legend:[['background:var(--rule)','Wall (background)'],['background:#B98A5E','Clay base coat'],['background:#DCC19E','Clay finish coat'],['background:#F1E6D4;border:1px solid #C9AE8A','Clay paint or decorative finish'],['border-top:2px dashed #6E5A44;height:0','Reinforcing mesh']],
     fields:[
-      {id:'WL',label:'Wandlänge (alle Wände zusammen)',unit:'m',min:.5,max:300,step:.1,value:14},
-      {id:'WH',label:'Wandhöhe',unit:'m',min:.5,max:8,step:.05,value:2.5},
-      {id:'OF',label:'Fenster und Türen abziehen',unit:'m²',min:0,max:300,step:.1,value:4},
-      {id:'ZF',label:'Dazu: Decke, Laibungen',unit:'m²',min:0,max:300,step:.1,value:0},
-      {id:'UP',label:'Lehmunterputz',unit:'mm',min:0,max:40,step:1,value:15},
-      {id:'OP',label:'Lehmoberputz (Feinputz)',unit:'mm',min:0,max:10,step:1,value:3},
-      {id:'EN',label:'Oberfläche',options:[[0,'Oberputz sichtbar'],[1,'Lehmfarbe, 2×'],[2,'Designputz 2 mm']],value:1},
-      {id:'LF',label:'Unterputz liefern als',options:[[0,'Sack 25 kg'],[1,'Big Bag erdfeucht']],value:0},
-      {id:'ZU',label:'Zuschlag für unebene Wände',unit:'%',min:0,max:30,step:1,value:10},
-      {id:'LO',label:'Handwerker, nur Lohn (0 = selbst)',unit:'€/m²',min:0,max:150,step:1,value:0}
+      {id:'WL',label:'Wall length (all walls together)',unit:'m',min:.5,max:300,step:.1,value:14},
+      {id:'WH',label:'Wall height',unit:'m',min:.5,max:8,step:.05,value:2.5},
+      {id:'OF',label:'Deduct windows and doors',unit:'m²',min:0,max:300,step:.1,value:4},
+      {id:'ZF',label:'Add: ceiling, reveals',unit:'m²',min:0,max:300,step:.1,value:0},
+      {id:'UP',label:'Clay base coat',unit:'mm',min:0,max:40,step:1,value:15},
+      {id:'OP',label:'Clay finish coat',unit:'mm',min:0,max:10,step:1,value:3},
+      {id:'EN',label:'Surface',options:[[0,'Finish coat left bare'],[1,'Clay paint, 2 coats'],[2,'Decorative clay finish 2 mm']],value:1},
+      {id:'LF',label:'Base coat delivered as',options:[[0,'25 kg bags'],[1,'Ready-mixed, 1 t bulk bag']],value:0},
+      {id:'ZU',label:'Extra for uneven walls',unit:'%',min:0,max:30,step:1,value:10},
+      {id:'LO',label:'Plasterer, labour only (0 = DIY)',unit:CUR+'/m²',min:0,max:150,step:1,value:0}
     ],
-    option:'Armierungsgewebe vollflächig einbetten',
+    option:'Embed reinforcing mesh over the whole wall',
     calc(v,gewebe){
       const A=Math.max(0,v.WL*v.WH-v.OF+v.ZF), z=1+v.ZU/100, up=v.UP, op=v.OP, en=v.EN, bb=v.LF===1&&up>0;
       const KG=1.5, KG_FEUCHT=1.67, KG_DESIGN=1.67;               // kg pro m² und mm Schichtdicke
-      const P={sack:16, feucht:180, fracht:240, ober:21, design:70, farbe:11, gewebe:2};
+      const P=Object.assign({sack:31, feucht:400, fracht:150, ober:52, design:70, farbe:22, gewebe:2},REGION.lehm||{});
       const mUP=A*up*(bb?KG_FEUCHT:KG)*z, mOP=A*op*KG*z, mD=en===2?A*2*KG_DESIGN*z:0, kgF=en===1?A*2*.12:0;
       const nS=Math.ceil(mUP/25-1e-9), nBB=Math.ceil(mUP/1000-1e-9), nOP=Math.ceil(mOP/25-1e-9), nD=Math.ceil(mD/20-1e-9);
       const lagen=up>20?2:up>0?1:0, ds=en===2?2:0, tot=up+op+ds;
       const tage=up+op+ds+(en===1?2:0), wasser=(up+op+ds)*A*.2, mG=gewebe?A*1.11:0;
       const extras=[];
       if(up>0){
-        if(bb) extras.push(extra('Lehmunterputz erdfeucht',`${fmt(mUP/1000,2)} t, ${nBB} Big Bag à 1 t, ca. ${P.feucht} €`,nBB*P.feucht,false),
-          extra('Fracht für Big Bag',`Spedition mit Hebebühne, ca. ${P.fracht} €`,P.fracht));
-        else extras.push(extra('Lehmunterputz trocken',`${Math.round(mUP)} kg, ${nS} Sack à 25 kg, ca. ${P.sack} €`,nS*P.sack,false));
+        if(bb) extras.push(extra('Clay base coat, ready-mixed',`${fmt(mUP/1000,2)} t, ${nBB} bulk bag${nBB>1?'s':''} of 1 t, approx. ${CUR}${P.feucht} each`,nBB*P.feucht,false),
+          extra('Delivery of the bulk bag','pallet delivery with tail lift, approx. '+CUR+P.fracht,P.fracht,false));
+        else extras.push(extra('Clay base coat, dry',`${Math.round(mUP)} kg, ${nS} bag${nS>1?'s':''} of 25 kg, approx. ${CUR}${P.sack} each`,nS*P.sack,false));
       }
-      if(op>0) extras.push(extra('Lehmoberputz fein',`${Math.round(mOP)} kg, ${nOP} Sack à 25 kg, ca. ${P.ober} €`,nOP*P.ober,false));
-      if(en===2) extras.push(extra('Lehm-Designputz',`${Math.round(mD)} kg, ${nD} Eimer à 20 kg, ca. ${P.design} €`,nD*P.design,false));
-      if(en===1) extras.push(extra('Lehmfarbe als Pulver',`${fmt(kgF,1)} kg für 2 Anstriche, ca. ${P.farbe} €/kg`,kgF*P.farbe,false));
-      if(gewebe) extras.push(extra('Armierungsgewebe',`${Math.ceil(mG)} m² mit 10 cm Überlappung, ${Math.ceil(mG/50-1e-9)} Rolle${Math.ceil(mG/50-1e-9)>1?'n':''} à 50 m²`,mG*P.gewebe));
-      if(v.LO>0) extras.push(extra('Handwerker (Lohn)',`${fmt(A,1)} m² à ${v.LO} €`,A*v.LO));
+      if(op>0) extras.push(extra('Clay finish coat, fine',`${Math.round(mOP)} kg, ${nOP} bag${nOP>1?'s':''} of 25 kg, approx. ${CUR}${P.ober} each`,nOP*P.ober,false));
+      if(en===2) extras.push(extra('Decorative clay finish',`${Math.round(mD)} kg, ${nD} tub${nD>1?'s':''} of 20 kg, approx. ${CUR}${P.design} each`,nD*P.design,false));
+      if(en===1) extras.push(extra('Clay paint',`${fmt(kgF/1.2,1)} litres for 2 coats, approx. ${CUR}${P.farbe} per litre`,kgF/1.2*P.farbe,false));
+      if(gewebe) extras.push(extra('Reinforcing mesh',`${Math.ceil(mG)} m² with 10 cm overlaps, ${Math.ceil(mG/50-1e-9)} roll${Math.ceil(mG/50-1e-9)>1?'s':''} of 50 m²`,mG*P.gewebe,false));
+      if(v.LO>0) extras.push(extra('Plasterer (labour)',`${fmt(A,1)} m² at ${CUR}${v.LO}`,A*v.LO,false));
       const kg=mUP+mOP+mD;
       /* Big Bag oder Sack: was wäre günstiger? */
       const sackKosten=Math.ceil(A*up*KG*z/25-1e-9)*P.sack, bbKosten=Math.ceil(A*up*KG_FEUCHT*z/1000-1e-9)*P.feucht+P.fracht;
       const notes=[];
-      if(up>0) notes.push(`Unterputz in ${lagen===2?`zwei Lagen zu je etwa ${Math.round(up/2)} mm`:`einer Lage`} auftragen. Jede Lage muss ganz durchtrocknen, bevor die nächste kommt: Der Lehm wechselt dann gleichmäßig von dunkelbraun zu hellbeige.`);
-      if(gewebe) notes.push('Das Gewebe kommt ins obere Drittel der letzten Unterputzlage, die Bahnen überlappen 10 cm. Unverzichtbar ist es an Plattenstößen, Materialwechseln, Ecken von Fenstern und Türen und über einer Wandheizung.');
-      else if(up>0||op>0) notes.push('Auf Lehmbauplatten, Holzfaserplatten, an Materialwechseln und über einer Wandheizung gehört ein Armierungsgewebe in den Putz. Dafür das Häkchen oben setzen.');
-      if(tot<10&&tot>0) notes.push(`Mit ${tot} mm Lehm bleibt die Feuchtepufferung gering. Spürbar wird sie ab etwa 10 bis 15 mm Lehm, darüber bringt mehr Dicke für das Raumklima kaum noch etwas.`);
-      else if(tot>0) notes.push(`${tot} mm Lehm reichen für eine gute Feuchtepufferung. Bei den täglichen Schwankungen arbeiten vor allem die oberen 1,5 bis 2 cm. Wichtig ist eine offene Oberfläche: Dispersions- oder Latexfarbe würde die Wirkung weitgehend aufheben.`);
-      if(up+op+ds>0) notes.push(`Aus dem frischen Putz verdunsten rund ${Math.round(wasser/10)*10} Liter Wasser. Querlüften, im Winter heizen und lüften, aber nicht mit dem Heizlüfter direkt auf die Wand blasen. Zu langsame Trocknung führt zu Schimmelflecken, zu schnelle zu Rissen.${up>=15?' Ab 15 mm Schichtdicke empfehlen die Hersteller, täglich Temperatur, Luftfeuchte und Lüftung zu notieren.':''}`);
-      if(up>0&&A>0) notes.push(bb?(bbKosten<sackKosten?`Erdfeuchte Ware im Big Bag spart hier gegenüber Sackware rund ${eur(sackKosten-bbKosten,5)}. Sie muss innerhalb weniger Monate verarbeitet werden und wird meist mit einer Mörtelpumpe oder einem Zwangsmischer angemacht.`:`Sackware wäre bei dieser Menge mit rund ${eur(sackKosten,5)} günstiger als der Big Bag mit Fracht. Erdfeucht lohnt sich ungefähr ab 25 bis 40 m² Wand.`)
-        :(bbKosten<sackKosten?`Bei dieser Menge wäre erdfeuchter Unterputz im Big Bag mit rund ${eur(bbKosten,5)} inklusive Fracht günstiger als ${eur(sackKosten,5)} für Säcke. Er muss aber zügig verarbeitet werden.`:'Sackware ist bei dieser Menge die günstigere Wahl. Erdfeuchter Lehm im Big Bag lohnt sich wegen der Fracht erst ab etwa 25 bis 40 m² Wand.'));
+      if(up>0) notes.push(`Apply the base coat in ${lagen===2?`two coats of about ${Math.round(up/2)} mm each`:`one coat`}. Each coat must dry right through before the next goes on: the clay turns evenly from dark brown to pale beige.`);
+      if(gewebe) notes.push('The mesh goes into the outer third of the last base coat, with 10 cm overlaps. It is essential over board joints, changes of material, the corners of windows and doors and over wall heating.');
+      else if(up>0||op>0) notes.push('On clay boards, wood fibre boards, at changes of material and over wall heating the plaster needs a reinforcing mesh. Tick the box above to add it.');
+      if(tot<10&&tot>0) notes.push(`With ${tot} mm of clay the humidity buffering stays small. It becomes noticeable from about 10 to 15 mm of clay; beyond that, extra thickness adds little for the indoor climate.`);
+      else if(tot>0) notes.push(`${tot} mm of clay is enough for good humidity buffering. For day-to-day swings it is mainly the outer 1.5 to 2 cm that work. Keep the surface open: emulsion or vinyl paint would largely cancel the effect.`);
+      if(up+op+ds>0) notes.push(`About ${Math.round(wasser/10)*10} litres of water evaporate from the fresh plaster. Ventilate across the room, heat and ventilate in winter, but don't blow a fan heater straight at the wall. Drying too slowly causes mould spots, too fast causes cracks.${up>=15?' From 15 mm thickness manufacturers recommend logging temperature, humidity and ventilation every day.':''}`);
+      if(up>0&&A>0) notes.push(bb?(bbKosten<sackKosten?`Ready-mixed clay in a bulk bag saves about ${eur(sackKosten-bbKosten,5)} here compared with bags. It must be used within a few months and is usually mixed with a plaster pump or a forced-action mixer.`:`Bags would be cheaper at this quantity, at about ${eur(sackKosten,5)}, than the bulk bag with delivery. Ready-mixed clay pays off from roughly 25 to 40 m² of wall.`)
+        :(bbKosten<sackKosten?`At this quantity ready-mixed base coat in a bulk bag would cost about ${eur(bbKosten,5)} including delivery, less than ${eur(sackKosten,5)} for bags. It has to be used fairly quickly, though.`:'Bags are the cheaper choice at this quantity. Ready-mixed clay in a bulk bag only pays off from about 25 to 40 m² of wall because of the delivery cost.'));
       const nL=lagen+(op>0?1:0)+(en===2?1:0);
-      if(v.LO===0&&nL&&A>0) notes.push(`Arbeitszeit beim Selbermachen: Einsteiger brauchen grob eine Stunde pro m² und Lage, hier also rund ${Math.round(A*nL)} Stunden ohne Vorbereitung und Trocknungspausen. Ein Fachbetrieb schafft etwa 20 Minuten pro m² und Lage.`);
-      notes.push('Nicht eingerechnet: Grundierung oder Putzträger für glatte, stark saugende oder hölzerne Untergründe. Lege vorab eine Probefläche an, um Haftung und Verbrauch zu prüfen. Die Preise sind Beispielpreise aus dem Online-Handel, Stand Dezember 2026.');
+      if(v.LO===0&&nL&&A>0) notes.push(`DIY working time: beginners need roughly one hour per m² and coat, so about ${Math.round(A*nL)} hours here, not counting preparation and drying breaks. A professional manages about 20 minutes per m² and coat.`);
+      notes.push('Not included: primer or plaster lath for smooth, very absorbent or timber backgrounds. Do a test patch first to check adhesion and coverage. Prices are example retail prices, December 2026; set your region at the bottom of the page.');
       /* Wandaufbau im Schnitt, Schichten maßstäblich */
       const it=[], W0=.02, mm=.001, H=.03; let x=W0;
       it.push({k:'wall',x:0,z:0,w:W0,h:H});
@@ -909,10 +909,10 @@ const PROJECTS={
       if(en===2){it.push({k:'paint',x,z:0,w:2*mm,h:H}); x+=2*mm;}
       if(en===1){it.push({k:'paint',x,z:0,w:.0006,h:H}); x+=.0006;}
       return {pieces:[],extras,hw:0,
-        sub:`${fmt(A,1)} m² Putzfläche, ${fmt(kg,0)} kg Lehmputz${en===1?` und ${fmt(kgF,1)} kg Lehmfarbe`:''}.`,
-        summary:[[`${fmt(A,1)} m²`,'Putzfläche'],[`${tot} mm`,'Lehm gesamt'],[`${fmt(kg,0)} kg`,'Lehmputz'],[`ca. ${tage} Tage`,'Trocknungszeit']],
+        sub:`${fmt(A,1)} m² of wall to plaster, ${fmt(kg,0)} kg of clay plaster${en===1?` and ${fmt(kgF/1.2,1)} litres of clay paint`:''}.`,
+        summary:[[`${fmt(A,1)} m²`,'Plaster area'],[`${tot} mm`,'Clay in total'],[`${fmt(kg,0)} kg`,'Clay plaster'],[`approx. ${tage} days`,'Drying time']],
         notes,
-        side:{title:'Wandaufbau im Schnitt',w:x+.008,zTop:H,noGround:1,noLeft:1,topLabel:tot?`${tot} mm Lehm`:'kein Putz',dimW:x,x0:0,items:it}};
+        side:{title:'Wall build-up in section',w:x+.008,zTop:H,noGround:1,noLeft:1,topLabel:tot?`${tot} mm of clay`:'no plaster',dimW:x,x0:0,items:it}};
     }
   }
 };

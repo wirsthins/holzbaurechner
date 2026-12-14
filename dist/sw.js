@@ -1,7 +1,7 @@
 /* Service Worker für die Holzbaurechner-App.
    build.js setzt Version und Dateiliste ein und legt die Datei als /sw.js ab.
    Seiten: erst Netz (max. 3 s), sonst gespeicherte Fassung. Dateien unter /assets/: aus dem Speicher. */
-const VERSION = 'f232d7cab7';
+const VERSION = 'dc982fc7ea';
 const PRECACHE = [
   "/",
   "/adventskalender-rechner/",
@@ -12,11 +12,15 @@ const PRECACHE = [
   "/datenschutz/",
   "/en/",
   "/en/about/",
+  "/en/building-with-clay/",
   "/en/carport-calculator/",
+  "/en/clay-plaster-calculator/",
   "/en/contact/",
   "/en/deck-joist-calculator/",
   "/en/decking-calculator/",
   "/en/fence-calculator/",
+  "/en/garage-floor-coating/",
+  "/en/is-clay-plaster-worth-it/",
   "/en/legal-notice/",
   "/en/pallet-bed-calculator/",
   "/en/patio-cover-calculator/",
@@ -54,6 +58,7 @@ const PRECACHE = [
   "/us/deck-joist-span-calculator/",
   "/us/deck-stair-calculator/",
   "/us/fence-calculator/",
+  "/us/garage-floor-epoxy-calculator/",
   "/us/lumber-prices/",
   "/us/pallet-bed-calculator/",
   "/us/patio-cover-calculator/",
@@ -73,11 +78,11 @@ const PRECACHE = [
   "/assets/app.en.js?v=a42e7175ec",
   "/assets/app.js?v=60338edf56",
   "/assets/baugenehmigung.js?v=0fdd6b17fd",
-  "/assets/betonbeschichtung.js?v=3020f38f56",
+  "/assets/betonbeschichtung.js?v=81d868f72e",
   "/assets/gartenplaner.js?v=8b3c06b055",
   "/assets/hero.js?v=bc2d544cec",
   "/assets/holzliste.js?v=9fc38b11d1",
-  "/assets/rechner.en.js?v=eedf36b100",
+  "/assets/rechner.en.js?v=a66e4ab031",
   "/assets/rechner.js?v=4fb5c6b46d",
   "/assets/rechner.us.js?v=4e13f40468",
   "/assets/solarcheck.js?v=54f6074990",
