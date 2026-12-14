@@ -482,8 +482,8 @@ body{overflow-x:clip}
 /* Formbau-Logo (vom Briefpapier) als Maske, damit es je nach Hintergrund die Farbe wechseln kann */
 .fb-logo{display:block;flex:none;background:#08584A;-webkit-mask:url(/assets/formbau-logo.svg) center/contain no-repeat;mask:url(/assets/formbau-logo.svg) center/contain no-repeat;aspect-ratio:94/40.6}
 .fb-logo-kopf{height:2.15rem;margin-right:auto}
-.brand{padding-right:1rem;border-right:1px solid var(--rule)}
-body.fb .brand{border-right-color:rgba(255,255,255,.28)}
+.brand:has(+ .fb-logo-kopf){padding-right:1rem;border-right:1px solid var(--rule)}
+body.fb .brand:has(+ .fb-logo-kopf){border-right-color:rgba(255,255,255,.28)}
 body.fb .fb-logo-kopf,.formbau .fb-logo{background:var(--accent)}
 body.fb .fb-logo-kopf{background:var(--on-deep)}
 .fb-logo-kopf:hover{opacity:.8}
@@ -491,7 +491,7 @@ body.fb .fb-logo-kopf{background:var(--on-deep)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fb-logo{background:#7CC596}:root:not([data-theme="light"]) body.fb .fb-logo-kopf{background:var(--on-deep)}}
 :root[data-theme="dark"] .fb-logo{background:#7CC596}
 :root[data-theme="dark"] body.fb .fb-logo-kopf{background:var(--on-deep)}
-@media (max-width:640px){.fb-logo-kopf{height:1.8rem}.brand{font-size:1.5rem;padding-right:.75rem}}
+@media (max-width:640px){.fb-logo-kopf{height:1.8rem}.brand{font-size:1.5rem}.brand:has(+ .fb-logo-kopf){padding-right:.75rem}}
 @media print{.fb-logo-kopf{display:none}}
 /* Holzliste (/holzliste/, holzliste.js) */
 .hl-kopf,.hl-zeile{display:grid;grid-template-columns:minmax(8rem,2fr) repeat(4,minmax(4.5rem,1fr)) minmax(8rem,1.6fr) 2.2rem;gap:.5rem;align-items:end}
