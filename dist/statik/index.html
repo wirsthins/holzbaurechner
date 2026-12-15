@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statik im Holzbau verständlich: Wie Holz trägt, wo du sparen kannst und wo nicht</title>
+<meta name="description" content="Statik im Holzbau für Selbstbauer: Sicherheitskonzept nach Eurocode 5, Lasten aus Schnee und Wind, Tragwerke, Aussteifung, Verbindungen, typische Fehler und wo man Holz sparen kann. Mit Trägerlabor und 3D-Ansichten.">
+<meta name="google-site-verification" content="q3nmyFGAMjP9E9qpX0r6z7J99PNcLP3t9Ao8IGy-Ck4">
+<meta name="google-adsense-account" content="ca-pub-7731198570876743">
+<meta name="p:domain_verify" content="180385e73c96d646fb5050b4cc7c44bf">
+<link rel="canonical" href="https://www.holzbaurechner.de/statik/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Statik im Holzbau verständlich: Wie Holz trägt, wo du sparen kannst und wo nicht">
+<meta property="og:description" content="Statik im Holzbau für Selbstbauer: Sicherheitskonzept nach Eurocode 5, Lasten aus Schnee und Wind, Tragwerke, Aussteifung, Verbindungen, typische Fehler und wo man Holz sparen kann. Mit Trägerlabor und 3D-Ansichten.">
+<meta property="og:url" content="https://www.holzbaurechner.de/statik/">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Holzbaurechner">
+<meta property="og:image" content="https://www.holzbaurechner.de/assets/bilder/statik-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D-Ansicht eines Carport-Tragwerks mit Kopfbändern unter Windlast">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<!-- App (PWA) -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
+<meta name="theme-color" content="#F2F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121A16" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Holzbaurechner">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=0ad0f4d584">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Holzbaurechner","item":"https://www.holzbaurechner.de/"},{"@type":"ListItem","position":2,"name":"Statik","item":"https://www.holzbaurechner.de/statik/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann ich die Statik für meinen Carport selbst rechnen?","acceptedAnswer":{"@type":"Answer","text":"Einzelne Bauteile wie Sparren und Pfetten lassen sich mit den Formeln auf dieser Seite nachvollziehen. Ein Standsicherheitsnachweis umfasst aber das ganze Tragwerk: Lasten, Aussteifung, Verbindungen, Verankerung und Fundament. Für die Baubehörde und im Schadensfall zählt der Nachweis einer fachkundigen Person."}},{"@type":"Question","name":"Welche Schneelast muss ich ansetzen?","acceptedAnswer":{"@type":"Answer","text":"In Deutschland ergibt sie sich aus Schneelastzone und Geländehöhe nach DIN EN 1991-1-3 mit Nationalem Anhang. Die Zone deiner Gemeinde steht in der Liste des DIBt. In Österreich wird der Wert standortgenau über HORA abgefragt. Auf dem Dach wirken bis 30° Neigung 80 % der Bodenschneelast, an höheren Wänden kommt der Schneesack dazu."}},{"@type":"Question","name":"Ist Lärche stärker als Fichte?","acceptedAnswer":{"@type":"Answer","text":"Rechnerisch nicht. Lärche und Douglasie werden nach denselben Regeln sortiert wie Fichte, Sortierklasse S10 entspricht C24. Die höhere Dichte macht sie im Außenbereich dauerhafter und verbessert die Lochleibung bei Verbindungen."}},{"@type":"Question","name":"Warum biegt sich mein Balken mit der Zeit immer weiter durch?","acceptedAnswer":{"@type":"Answer","text":"Holz kriecht unter Dauerlast. Die Endverformung ist bei Innenbauteilen um 60 %, bei überdachten um 80 % und bei bewitterten um 200 % größer als die Sofortverformung, jeweils für den ständigen Lastanteil. Bei wechselnder Feuchte ist das Kriechen stärker."}},{"@type":"Question","name":"Reichen Pfostenträger als Einspannung für Carport-Pfosten?","acceptedAnswer":{"@type":"Answer","text":"Nein. H-Anker und U-Pfostenträger sind statisch Gelenke. Ein Carport auf Pfostenträgern braucht Kopfbänder, Diagonalen oder einen Wandanschluss in Längs- und Querrichtung."}},{"@type":"Question","name":"Gilt das auch nach dem neuen Eurocode?","acceptedAnswer":{"@type":"Answer","text":"Die zweite Generation des Eurocode 5 (EN 1995-1-1:2025) ist erschienen. Die nationalen Ausgaben werden bis 2027 eingeführt, die bisherige Fassung soll bis 2028 zurückgezogen werden. Die Grundprinzipien auf dieser Seite bleiben gleich, einzelne Regeln, vor allem für Verbindungen, ändern sich."}}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7731198570876743" crossorigin="anonymous"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="6bd2368c-21c9-455e-84ca-35943eec0512" data-domains="www.holzbaurechner.de" data-do-not-track="true"></script>
+</head>
+<body>
+<!-- Weihnachts-Countdown: erscheint automatisch vom 1. November bis 26. Dezember. Testen mit ?countdown-test=2026-11-20 -->
+<div class="xmas-bar" id="xmas-bar" hidden>
+  <a class="wrap xmas-inner" href="/weihnachtsprojekte/">
+    <span class="xmas-count"></span>
+    <span class="xmas-link"><span class="xl-long">Weihnachtsprojekte aus Holz</span><span class="xl-short">Projekte</span> <span aria-hidden="true">→</span></span>
+  </a>
+</div>
+<script>
+(function(){
+  var bar=document.getElementById('xmas-bar'), out=bar.querySelector('.xmas-count');
+  var test=(location.search.match(/[?&]countdown-test=(\d{4}-\d{2}-\d{2})/)||[])[1];
+  var offset=test?new Date(test+'T12:00:00')-new Date():0;
+  var p=function(n){return (n<10?'0':'')+n;};
+  function tick(){
+    var now=new Date(Date.now()+offset), y=now.getFullYear();
+    var start=new Date(y,10,1), eve=new Date(y,11,24), end=new Date(y,11,27);
+    if(now<start||now>=end){bar.hidden=true;return false;}
+    bar.hidden=false;
+    if(now>=eve){out.innerHTML='Frohe Weihnachten! <span class="xmas-star" aria-hidden="true">★</span>';return false;}
+    var s=Math.floor((eve-now)/1000), d=Math.floor(s/86400); s-=d*86400;
+    var h=Math.floor(s/3600), m=Math.floor(s%3600/60), sec=s%60;
+    out.innerHTML=d===0?'Heiligabend ist morgen! Noch <b class="xmas-clock">'+p(h)+':'+p(m)+':'+p(sec)+'</b>'
+      :'Noch <b>'+d+'</b> '+(d===1?'Tag':'Tage')+' <b class="xmas-clock">'+p(h)+':'+p(m)+':'+p(sec)+'</b> bis Heiligabend';
+    return true;
+  }
+  if(tick()) setInterval(tick,1000);
+})();
+</script>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/"><svg class="brand-logo" viewBox="3 3 26 26" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="4" fill="#A8661F"/><circle cx="16" cy="16" r="8" fill="none" stroke="#EBDABF" stroke-width="2"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="#EBDABF" stroke-width="2"/></svg>Holzbaurechner</a>
+    <a class="fb-logo fb-logo-kopf" href="http://formbau-lippe.de" rel="noopener" aria-label="Formbau Bauen &amp; Sanieren, Meisterbetrieb aus Lippe" data-umami-event="formbau-logo"></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/#rechner">Rechner</a>
+      <a href="/statik/">Statik</a>
+      <a href="/gartenplaner/">Gartenplaner</a>
+      <a href="/holzpreise/">Holzpreise</a>
+      <a class="nav-xmas" href="/weihnachtsprojekte/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.6 6.1 6.6.5-5 4.3 1.6 6.4L12 16.4l-5.7 3.4 1.6-6.4-5-4.3 6.6-.5z"/></svg>Weihnachtsprojekte</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<p class="crumbs"><a href="/">Holzbaurechner</a> / Statik</p>
+<h1>Statik im Holzbau: Wie Holz trägt, wo du sparen kannst und wo nicht</h1>
+<p class="lead">Ein sorgfältig bemessener Holzbalken bricht fast nie in der Mitte. Holztragwerke von Selbstbauern versagen an vier anderen Stellen: an den Verbindungen, an fehlender Aussteifung und Verankerung, an Feuchte und an unterschätzten Lasten, vor allem Schnee an der Hauswand. Diese Seite erklärt nach Eurocode 5, warum das so ist, wo Material eingespart werden kann und wo jede Einsparung gefährlich wird.</p>
+<p class="stand">Zuletzt aktualisiert: Dezember 2026 · Grundlage: DIN EN 1995-1-1 mit deutschem Nationalem Anhang, Hinweise für Österreich</p>
+
+<nav class="st-toc" aria-label="Inhalt dieser Seite">
+  <a href="#sicherheit">Sicherheitskonzept</a>
+  <a href="#holz">Der Werkstoff</a>
+  <a href="#lasten">Lasten</a>
+  <a href="#traeger">Trägerlabor</a>
+  <a href="#aussteifung">Aussteifung</a>
+  <a href="#stuetzen">Stützen</a>
+  <a href="#verbindungen">Verbindungen</a>
+  <a href="#fehler">Typische Fehler</a>
+  <a href="#sparen">Holz sparen</a>
+  <a href="#feuchte">Feuchte und Zeit</a>
+  <a href="#recht">Wann ein Statiker</a>
+</nav>
+
+<div class="prose st-prose">
+  <p class="st-legend-q">Jede Zahl auf dieser Seite ist gekennzeichnet: <span class="q q-n">Norm</span> steht für einen Wert aus DIN, ÖNORM oder EN, <span class="q q-f">Fachregel</span> für einen Wert aus Fachliteratur oder Regelwerken der Verbände, <span class="q q-h">Hersteller</span> für Angaben aus Zulassungen und Datenblättern, <span class="q q-r">gerechnet</span> für eigene Beispielrechnungen nach Norm.</p>
+
+  <h2 id="sicherheit">Wie sicher ist „sicher“? Das Sicherheitskonzept</h2>
+  <p>Der Eurocode rechnet nicht mit dem Durchschnittsholz, sondern mit dem schwächsten Holz, das noch zugelassen ist. Der <strong>charakteristische Wert</strong> ist das 5-%-Fraktil: Nur 5 von 100 Balken einer Festigkeitsklasse sind schwächer. Für C24 liegt die Biegefestigkeit bei 24 N/mm² <span class="q q-n">DIN EN 338</span>. Dieser Wert wird weiter abgemindert, die Lasten werden erhöht.</p>
+  <figure class="st-fig">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Sicherheitstreppe: Von der mittleren Festigkeit des Bauholzes über das 5-Prozent-Fraktil zum Bemessungswert, gegenübergestellt der erhöhten Last">
+      <g class="st-ax"><line x1="70" y1="250" x2="690" y2="250"/><line x1="70" y1="30" x2="70" y2="250"/></g>
+      <g class="st-tick" font-size="12">
+        <text x="62" y="254" text-anchor="end">0</text><text x="62" y="194" text-anchor="end">10</text><text x="62" y="134" text-anchor="end">20</text><text x="62" y="74" text-anchor="end">30</text><text x="62" y="14" text-anchor="end">N/mm²</text>
+        <line x1="66" y1="190" x2="690" y2="190" class="st-grid"/><line x1="66" y1="130" x2="690" y2="130" class="st-grid"/><line x1="66" y1="70" x2="690" y2="70" class="st-grid"/>
+      </g>
+      <rect x="95" y="34" width="90" height="216" class="st-b1"/>
+      <rect x="215" y="106" width="90" height="144" class="st-b2"/>
+      <rect x="335" y="150.4" width="90" height="99.6" class="st-b3"/>
+      <rect x="485" y="150.4" width="90" height="99.6" class="st-b4"/>
+      <rect x="595" y="179" width="90" height="71" class="st-b5"/>
+      <g font-size="13" text-anchor="middle" class="st-lab">
+        <text x="140" y="26">≈ 36–40</text><text x="260" y="98">24</text><text x="380" y="142">16,6</text><text x="530" y="142">16,6</text><text x="640" y="171">≈ 11,9</text>
+      </g>
+      <g font-size="12" text-anchor="middle" class="st-tick">
+        <text x="140" y="268">Mittelwert</text><text x="140" y="283">Bauholz S10</text>
+        <text x="260" y="268">5-%-Fraktil</text><text x="260" y="283">f<tspan baseline-shift="sub" font-size="75%">m,k</tspan> C24</text>
+        <text x="380" y="268">Bemessungs-</text><text x="380" y="283">festigkeit</text>
+        <text x="530" y="268">Spannung aus</text><text x="530" y="283">Bemessungslast</text>
+        <text x="640" y="268">Spannung aus</text><text x="640" y="283">echter Last</text>
+      </g>
+      <path d="M190 120 C 200 110, 205 110, 212 112" class="st-arr"/><text x="200" y="102" font-size="11" text-anchor="middle" class="st-tick">Streuung</text>
+      <path d="M310 160 C 318 155, 324 155, 331 158" class="st-arr"/>
+      <line x1="455" y1="40" x2="455" y2="255" class="st-sep"/>
+      <text x="590" y="50" font-size="12" text-anchor="middle" class="st-tick">Last-Seite: charakteristische Last ×</text><text x="590" y="66" font-size="12" text-anchor="middle" class="st-tick">1,35 (Eigengewicht) bzw. 1,5 (Schnee, Wind)</text>
+    </svg>
+    <figcaption>Beispiel C24, überdacht, Schnee: Die Bemessungsfestigkeit ist k<sub>mod</sub> · f<sub>m,k</sub> / γ<sub>M</sub> = 0,9 · 24 / 1,3 = 16,6 N/mm². Bei voll ausgenutztem Querschnitt liegt die tatsächliche Spannung unter Gebrauchslast um den Lastfaktor (≈ 1,4) darunter. Mittelwert nach Versuchsdaten für Fichte S10 <span class="q q-f">TU Graz</span>.</figcaption>
+  </figure>
+  <p>Daraus ergibt sich gegenüber dem schwächsten zugelassenen Holz eine Gesamtreserve von rund <strong>1,3 · 1,4 / 0,8 ≈ 2,3</strong> <span class="q q-r">gerechnet</span>. Gegenüber dem durchschnittlichen Balken ist sie noch deutlich größer. Diese Reserve fängt Streuungen des Holzes, Rechenvereinfachungen und kleine Ausführungstoleranzen ab.</p>
+  <div class="st-callout"><strong>Was die Reserve nicht abdeckt:</strong> eine falsch angesetzte Schneelast, ein fehlender Verband gegen Wind, eine Verbindung ohne Zulassung oder ein Pfosten, der von innen fault. Gegen grobe Fehler hilft kein Sicherheitsbeiwert. Genau deshalb stehen diese Punkte im Mittelpunkt dieser Seite.</div>
+
+  <h3>Die Stellschrauben im Eurocode 5</h3>
+  <p>Die Bemessungsfestigkeit lautet X<sub>d</sub> = k<sub>mod</sub> · X<sub>k</sub> / γ<sub>M</sub> <span class="q q-n">DIN EN 1995-1-1</span>.</p>
+  <ul>
+    <li><strong>γ<sub>M</sub></strong> ist der Materialbeiwert. In Deutschland gilt 1,3 für alle Holzbaustoffe. In Österreich gilt 1,3 für Vollholz, aber 1,25 für Brettschicht- und Brettsperrholz und 1,2 für Sperrholz und OSB <span class="q q-n">ÖNORM B 1995-1-1</span>.</li>
+    <li><strong>k<sub>mod</sub></strong> berücksichtigt, wie lange eine Last wirkt und wie feucht das Holz ist. Holz trägt eine Last für Sekunden deutlich besser als für Jahre.</li>
+    <li><strong>Nutzungsklasse (NKL):</strong> NKL 1 für beheizte Innenräume, NKL 2 für überdacht und offen (Carport, Gartenhaus), NKL 3 für frei bewittert (Terrassen-Unterkonstruktion, Zaun, Pergola ohne Dach).</li>
+  </ul>
+  <div class="pricebox"><table>
+    <thead><tr><th>Lastdauer</th><th>Beispiel</th><th>NKL 1</th><th>NKL 2</th><th>NKL 3</th></tr></thead>
+    <tbody>
+      <tr><td>ständig</td><td>Eigengewicht</td><td>0,60</td><td>0,60</td><td>0,50</td></tr>
+      <tr><td>lang</td><td>Lagergut</td><td>0,70</td><td>0,70</td><td>0,55</td></tr>
+      <tr><td>mittel</td><td>Nutzlast Decke, Terrasse</td><td>0,80</td><td>0,80</td><td>0,65</td></tr>
+      <tr><td>kurz</td><td>Schnee (bis 1000 m)</td><td>0,90</td><td>0,90</td><td>0,70</td></tr>
+      <tr><td>sehr kurz</td><td>Windböe, Anprall</td><td>1,10</td><td>1,10</td><td>0,90</td></tr>
+    </tbody>
+  </table></div>
+  <p class="st-src">k<sub>mod</sub> für Vollholz und Brettschichtholz <span class="q q-n">DIN EN 1995-1-1, Tab. 3.1</span>. In einer Lastkombination zählt die kürzeste beteiligte Last.</p>
+
+  <h2 id="holz">Der Werkstoff: Holz ist ein Bündel aus Fasern</h2>
+  <p>Holz besteht aus langen Zellfasern, die in Stammrichtung liegen. Längs zur Faser ist es erstaunlich stark, quer zur Faser erstaunlich schwach. Diese <strong>Anisotropie</strong> erklärt die meisten Schäden im Holzbau: Jede Konstruktion, die das Holz quer zur Faser auseinanderzieht, greift seine schwächste Eigenschaft an.</p>
+  <figure class="st-fig">
+    <svg viewBox="0 0 720 230" role="img" aria-label="Festigkeit von C24 längs und quer zur Faser im Vergleich">
+      <g font-size="13" class="st-tick">
+        <text x="10" y="48">Zug</text><text x="10" y="118">Druck</text><text x="10" y="188">Steifigkeit</text>
+      </g>
+      <rect x="110" y="28" width="500" height="18" class="st-b2"/><rect x="110" y="50" width="13.8" height="18" class="st-b5"/>
+      <rect x="110" y="98" width="500" height="18" class="st-b2"/><rect x="110" y="120" width="59.5" height="18" class="st-b5"/>
+      <rect x="110" y="168" width="500" height="18" class="st-b2"/><rect x="110" y="190" width="16.8" height="18" class="st-b5"/>
+      <g font-size="12" class="st-lab">
+        <text x="618" y="42">14,5 N/mm²</text><text x="131" y="64">0,4 N/mm²  ·  36-mal schwächer</text>
+        <text x="618" y="112">21 N/mm²</text><text x="177" y="134">2,5 N/mm²  ·  8-mal schwächer</text>
+        <text x="618" y="182">11.000 N/mm²</text><text x="134" y="204">370 N/mm²  ·  30-mal weicher</text>
+      </g>
+      <g font-size="11" class="st-tick"><rect x="110" y="6" width="12" height="10" class="st-b2"/><text x="128" y="15">längs zur Faser</text><rect x="230" y="6" width="12" height="10" class="st-b5"/><text x="248" y="15">quer zur Faser</text></g>
+    </svg>
+    <figcaption>Charakteristische Werte für C24 <span class="q q-n">DIN EN 338:2016</span>. Querzug von 0,4 N/mm² entspricht 4 kg auf einem Quadratzentimeter.</figcaption>
+  </figure>
+
+  <h3>Festigkeitsklassen im Überblick</h3>
+  <div class="pricebox"><table>
+    <thead><tr><th>Kennwert in N/mm²</th><th>C24</th><th>C30</th><th>GL24h</th><th>GL28h</th></tr></thead>
+    <tbody>
+      <tr><td>Biegung f<sub>m,k</sub></td><td>24</td><td>30</td><td>24</td><td>28</td></tr>
+      <tr><td>Zug längs f<sub>t,0,k</sub></td><td>14,5</td><td>19</td><td>19,2</td><td>22,3</td></tr>
+      <tr><td>Zug quer f<sub>t,90,k</sub></td><td>0,4</td><td>0,4</td><td>0,5</td><td>0,5</td></tr>
+      <tr><td>Druck längs f<sub>c,0,k</sub></td><td>21</td><td>24</td><td>24</td><td>28</td></tr>
+      <tr><td>Druck quer f<sub>c,90,k</sub></td><td>2,5</td><td>2,7</td><td>2,5</td><td>2,5</td></tr>
+      <tr><td>Schub, rechnerisch in DE</td><td>2,0</td><td>2,0</td><td>2,5</td><td>2,5</td></tr>
+      <tr><td>E-Modul Mittelwert</td><td>11.000</td><td>12.000</td><td>11.500</td><td>12.600</td></tr>
+      <tr><td>E-Modul 5-%-Fraktil</td><td>7.400</td><td>8.000</td><td>9.600</td><td>10.500</td></tr>
+      <tr><td>Rohdichte ρ<sub>k</sub> in kg/m³</td><td>350</td><td>380</td><td>385</td><td>425</td></tr>
+    </tbody>
+  </table></div>
+  <p class="st-src"><span class="q q-n">DIN EN 338:2016</span> <span class="q q-n">DIN EN 14080</span> Ältere Tabellen nach EN 338:2009 nennen für C24 einen Zugwert von 14 N/mm². Den Schubwert senkt der deutsche Nationale Anhang über den Rissbeiwert k<sub>cr</sub>.</p>
+  <ul>
+    <li><strong>KVH</strong> (Konstruktionsvollholz) ist in der Regel C24, technisch getrocknet und maßhaltig <span class="q q-f">KVH-Vereinbarung</span>.</li>
+    <li><strong>Lärche und Douglasie</strong> werden nach denselben Regeln sortiert wie Fichte. Sortierklasse S10 entspricht auch hier C24 <span class="q q-f">Informationsdienst Holz</span>. Die höhere Dichte macht sie dauerhafter, aber nicht rechnerisch tragfähiger.</li>
+    <li><strong>Brettschichtholz</strong> (BSH, GL24h) ist aus verleimten Lamellen aufgebaut. Fehler wie Äste verteilen sich. Deshalb ist es steifer im unteren Bereich der Streuung (E<sub>0,05</sub> 9.600 statt 7.400) und günstiger bei schlanken Stützen.</li>
+    <li><strong>OSB</strong> hat nur rund 45 % der Steifigkeit von C24 <span class="q q-n">DIN EN 12369-1</span>. Ein OSB-Regalboden biegt sich deshalb sichtbar stärker durch als ein gleich dicker Massivholzboden. Birken-Multiplex ist rund doppelt so biegefest wie OSB.</li>
+  </ul>
+
+  <h2 id="lasten">Lasten: Was auf das Holz wirkt</h2>
+  <p>Ein Querschnitt kann nur so gut sein wie die Last, für die er gerechnet wurde. Die Lasten sind in Deutschland in DIN EN 1991 mit Nationalem Anhang geregelt, in Österreich in den ÖNORMEN B 1991.</p>
+  <h3>Schnee: in Mittelgebirge und Alpen die größte Last</h3>
+  <p>Die Bodenschneelast s<sub>k</sub> hängt in Deutschland von der Schneelastzone und der Geländehöhe ab. Die Zone deiner Gemeinde steht in der Tabelle „Schneelastzonen nach Verwaltungsgrenzen“ des DIBt. Auf dem Dach wirken bei bis zu 30° Neigung 80 % davon <span class="q q-n">DIN EN 1991-1-3/NA</span>.</p>
+</div>
+<div data-statik="schnee"><noscript>Für den Schneelast-Rechner wird JavaScript benötigt.</noscript></div>
+<div class="prose st-prose">
+  <p><strong>Österreich:</strong> Seit der ÖNORM B 1991-1-3:2022 gibt es keine festen Zonen mehr. Die Schneelast wird standortgenau aus einem 50-m-Raster über HORA abgefragt. Die Werte liegen in vielen Orten deutlich über deutschen Flachlandwerten, in Salzburg auf 436 m zum Beispiel bei 1,76 kN/m² <span class="q q-h">Herstellerkatalog</span>.</p>
+
+  <h3>Der Schneesack: die unterschätzte Last an der Hauswand</h3>
+  <p>Eine Terrassenüberdachung unter einem höheren Hausdach bekommt zweimal Zusatzschnee: Wind lagert Schnee im Windschatten der Wand ab, und vom Hausdach rutscht Schnee herunter. Direkt an der Wand kann die Last ein Mehrfaches der Regelschneelast erreichen <span class="q q-n">DIN EN 1991-1-3, 5.3.6 und 6.2</span>. Ein Bausatz, der mit 0,85 kN/m² beworben wird, kann an einer Traufwand im Mittelgebirge um den Faktor 2 bis 4 zu schwach sein <span class="q q-r">gerechnet</span>.</p>
+</div>
+<div data-statik="schneesack"></div>
+<div class="prose st-prose">
+  <h3>Wind: bei leichten Dächern vor allem Sog</h3>
+  <p>Bei Carports und freistehenden Überdachungen zieht der Wind das Dach eher nach oben, als dass er es herunterdrückt. Ein Stegplattendach wiegt mit Sparren und Pfetten nur rund 0,3 kN/m². Das ist weniger als der Windsog.</p>
+  <details class="st-calc"><summary>Rechenbeispiel: Wie stark zieht der Wind an einem Carport?</summary><div>
+    <p>Carport 3 × 5 m = 15 m², Windzone 2 im Binnenland. Böengeschwindigkeitsdruck q = 0,65 kN/m² <span class="q q-n">DIN EN 1991-1-4/NA</span>, Sogbeiwert für ein leeres, flach geneigtes freistehendes Dach rund 0,7.</p>
+    <ol>
+      <li>Windsog: w = 0,7 · 0,65 = 0,46 kN/m² nach oben.</li>
+      <li>Bemessung: Der Sog wird mit 1,5 erhöht, das Eigengewicht hilft nur mit dem Faktor 1,0: 1,5 · 0,46 − 1,0 · 0,30 = 0,39 kN/m².</li>
+      <li>Auf 15 m²: 5,9 kN, je Pfosten rund 1,5 kN, also rund 150 kg Zug nach oben <span class="q q-r">gerechnet</span>.</li>
+    </ol>
+    <p>Diese Kraft muss lückenlos von den Sparren über Sparrenpfettenanker, Pfette, Pfosten und Pfostenträger ins Fundament laufen. Ein Kubikmeter Beton wiegt rund 24 kN und hält damit dagegen.</p>
+  </div></details>
+
+  <h3>Nutzlasten</h3>
+  <div class="pricebox"><table>
+    <thead><tr><th>Nutzung</th><th>Flächenlast</th><th>Einzellast</th></tr></thead>
+    <tbody>
+      <tr><td>Wohnräume</td><td>1,5 bis 2,0 kN/m²</td><td>1,0 kN</td></tr>
+      <tr><td>Balkone, Dachterrassen, erhöhte Holzterrassen</td><td>4,0 kN/m² (≈ 408 kg/m²)</td><td>2,0 kN</td></tr>
+      <tr><td>Geländer privat, horizontal am Handlauf</td><td>0,5 kN/m</td><td>–</td></tr>
+      <tr><td>Geländer in Versammlungsstätten</td><td>1,0 bis 2,0 kN/m</td><td>–</td></tr>
+    </tbody>
+  </table></div>
+  <p class="st-src"><span class="q q-n">DIN EN 1991-1-1/NA, Tab. 6.1DE</span> Für Möbel gibt es keine Bauordnungslast. Wer sich auf einen Tisch oder eine Bank stützt, bringt 1,0 bis 1,5 kN als Einzellast <span class="q q-f">Faustwert</span>.</p>
+
+  <h2 id="traeger">Trägerlabor: Was im Balken passiert</h2>
+  <p>Ein Balken unter Last wird oben gestaucht und unten gezogen. Das Biegemoment M sagt, wie stark. Die Spannung im Holz ist σ = M/W, mit dem Widerstandsmoment W = b · h²/6. Die Durchbiegung hängt vom Flächenträgheitsmoment I = b · h³/12 ab. Probiere es aus: Wähle ein Beispiel und drehe den Querschnitt.</p>
+</div>
+<div data-statik="traeger" id="labor"><noscript>Für das Trägerlabor wird JavaScript benötigt.</noscript></div>
+<div class="prose st-prose">
+  <p class="st-fine">Das Trägerlabor rechnet nach DIN EN 1995-1-1 mit deutschem NA (Biegung, Schub, Durchbiegung mit Kriechen). Es prüft keine Auflager, Verbindungen, Kippen oder Aussteifung und ersetzt keinen Standsicherheitsnachweis.</p>
+
+  <h3>Höhe schlägt Breite</h3>
+  <figure class="st-fig st-fig-s">
+    <svg viewBox="0 0 640 220" role="img" aria-label="Gleicher Balken 45 mal 70 hochkant und flach im Vergleich">
+      <rect x="90" y="40" width="45" height="70" class="st-cs"/><rect x="330" y="72" width="70" height="45" class="st-cs"/>
+      <g font-size="13" text-anchor="middle" class="st-lab"><text x="112" y="132">hochkant</text><text x="365" y="132">flach</text></g>
+      <g font-size="12" class="st-tick">
+        <text x="150" y="62">Tragfähigkeit 1,56×</text><text x="150" y="80">Steifigkeit 2,42×</text>
+        <text x="412" y="88">Tragfähigkeit 1×</text><text x="412" y="106">Steifigkeit 1×</text>
+      </g>
+      <g font-size="12" class="st-tick"><text x="40" y="180">Doppelte Breite: Tragfähigkeit und Steifigkeit verdoppeln sich.</text><text x="40" y="200">Doppelte Höhe: Tragfähigkeit ×4, Steifigkeit ×8.</text></g>
+    </svg>
+    <figcaption>Terrassen-Lagerholz 45 × 70: Hochkant verlegt ist es 56 % tragfähiger und 142 % steifer als flach <span class="q q-r">gerechnet</span>. Derselbe Balken, kein Euro mehr.</figcaption>
+  </figure>
+
+  <h3>Einfeldträger, Durchlaufträger, Kragarm</h3>
+  <ul>
+    <li><strong>Einfeldträger</strong> liegt auf zwei Auflagern. Maximales Moment q·l²/8 in der Mitte, Durchbiegung 5·q·l⁴/(384·E·I). Die Durchbiegung wächst mit der vierten Potenz der Spannweite: 20 % mehr Spannweite bedeuten mehr als doppelt so viel Durchbiegung.</li>
+    <li><strong>Durchlaufträger</strong> läuft über drei oder mehr Auflager durch. Beim Zweifeldträger sinkt die Durchbiegung um rund 58 %. Das größte Moment sitzt dafür über der Mittelstütze und ist so groß wie beim Einfeldträger. Die Mittelstütze bekommt 25 % mehr Last.</li>
+    <li><strong>Kragarm</strong> ist nur an einem Ende eingespannt. Bei gleicher Länge entsteht das vierfache Moment des Einfeldträgers (q·l²/2). Für die Durchbiegung gilt die doppelte Länge als Bezug, also l/150 statt l/300 <span class="q q-n">DIN EN 1995-1-1/NA, Tab. NA.13</span>.</li>
+    <li><strong>Gerberträger</strong> ist ein Durchlaufträger mit Gelenkstößen an den Stellen, an denen das Moment fast null ist, rund 15 bis 20 % der Feldlänge neben der Stütze <span class="q q-f">Faustwert</span>. Ein Stoß mitten im Feld macht dagegen aus dem Balken ein Gelenk.</li>
+  </ul>
+
+  <h3>Ausklinkungen: der spröde Bruch ohne Vorwarnung</h3>
+  <figure class="st-fig st-fig-s">
+    <svg viewBox="0 0 640 230" role="img" aria-label="Ausklinkung unten am Auflager mit Riss, Ausklinkung oben ohne Riss">
+      <path d="M30 40 H290 V120 H100 V80 H30 Z" class="st-wood"/><rect x="30" y="80" width="60" height="16" class="st-sup2"/>
+      <path d="M100 80 L150 64 L210 58" class="st-crack"/><circle cx="100" cy="80" r="10" class="st-hot"/>
+      <path d="M350 80 H420 V40 H610 V120 H350 Z" class="st-wood"/><rect x="350" y="120" width="60" height="16" class="st-sup2"/>
+      <g font-size="13" class="st-lab"><text x="30" y="160">unten am Auflager</text><text x="350" y="160">oben am Auflager</text></g>
+      <g font-size="12" class="st-tick"><text x="30" y="180">Querzug und Schub in der Ecke: Tragfähigkeit</text><text x="30" y="196">fällt auf rund 45 %, Riss läuft längs</text><text x="350" y="180">unkritisch für Querzug,</text><text x="350" y="196">nur Restquerschnitt nachweisen</text></g>
+    </svg>
+    <figcaption>Liegt die Ausklinkung unten, entstehen in der Ecke Querzugspitzen. Bei halber Resthöhe sinkt der Abminderungsbeiwert k<sub>v</sub> auf rund 0,45 <span class="q q-n">DIN EN 1995-1-1, 6.5</span>. In Versuchen riss der Balken ab einer Ausklinkung über die halbe Höhe ohne Vorankündigung durch <span class="q q-f">Versuchsbericht IRB</span>.</figcaption>
+  </figure>
+  <p>Wenn eine Ausklinkung unten nicht vermeidbar ist: flach auslaufend statt rechtwinklig schneiden und mit Vollgewindeschrauben quer zur Faser sichern. Für Kerven an Sparren gilt: Mindestens die halbe Sparrenhöhe muss stehen bleiben, ab 5 cm Einschnitttiefe wird eine Querzugsicherung empfohlen <span class="q q-f">Informationsdienst Holz</span>.</p>
+
+  <h2 id="aussteifung">Aussteifung: warum ein Rechteck nicht steht</h2>
+  <p>Ein Rahmen aus Pfosten und Riegel mit gelenkigen Anschlüssen hat keinen Widerstand gegen Seitenkräfte. Er klappt weg wie ein Parallelogramm. Ein Pfostenträger aus Stahl ist ein Gelenk, kein Einspannpunkt. Stabil wird das Tragwerk nur durch Dreiecke, Scheiben oder biegesteife Ecken, und zwar <strong>in beiden Richtungen</strong>. Stelle in der 3D-Ansicht die Aussteifung um und lass den Wind wehen.</p>
+</div>
+<div data-statik="aussteifung"></div>
+<div class="prose st-prose">
+  <p>Drei Wege führen zu einem stabilen Tragwerk:</p>
+  <ol>
+    <li><strong>Dreiecke:</strong> Kopfbänder, Streben, Andreaskreuze oder gekreuzte Windrispenbänder aus Stahl. Ein Stahlband wirkt nur auf Zug, deshalb immer paarweise.</li>
+    <li><strong>Scheiben:</strong> eine eng genagelte Beplankung aus OSB oder Sperrholz. Ihre Wirkung hängt fast vollständig von Zahl und Abstand der Nägel oder Klammern ab.</li>
+    <li><strong>Biegesteife Ecken oder eingespannte Stützen:</strong> aufwendig in Holz, weil die Ecke große Momente übertragen muss.</li>
+  </ol>
+  <p>Kopfbänder haben einen Haken: Sie erzeugen Biegemomente in Pfosten und Pfette, und Bolzenanschlüsse mit Lochspiel lassen erst einen Weg zu, bevor sie tragen. Schlupfarme Stabdübel oder Holzbauschrauben steifen besser aus.</p>
+  <p><strong>Möbel:</strong> Ein Regal aus Seiten und Böden ist ebenfalls ein Parallelogramm. Eine verleimte oder alle 10 bis 15 cm verschraubte Rückwand aus 8 mm Sperrholz macht es steif. Eine lose in eine Nut geschobene Rückwand wirkt kaum <span class="q q-f">Faustwert</span>.</p>
+
+  <h2 id="stuetzen">Stützen: Knicken entscheidet, nicht Druck</h2>
+  <figure class="st-fig st-fig-s">
+    <svg viewBox="0 0 640 260" role="img" aria-label="Knickfigur einer Pendelstütze und einer unten eingespannten Kragstütze">
+      <line x1="40" y1="230" x2="600" y2="230" class="st-gnd"/>
+      <path d="M140 230 Q 175 130 140 30" class="st-buck"/><line x1="140" y1="230" x2="140" y2="30" class="st-ghost"/>
+      <path d="M130 238 l10 -8 l10 8z" class="st-sup"/><path d="M130 22 l10 8 l10 -8z" class="st-sup"/>
+      <path d="M420 230 Q 420 130 470 30" class="st-buck"/><line x1="420" y1="230" x2="420" y2="30" class="st-ghost"/>
+      <rect x="400" y="230" width="40" height="10" class="st-wall"/>
+      <g font-size="13" class="st-lab"><text x="190" y="110">Pendelstütze</text><text x="490" y="110">Kragstütze</text></g>
+      <g font-size="12" class="st-tick">
+        <text x="190" y="130">gelenkig oben und unten</text><text x="190" y="148">Knicklänge 2,5 m</text><text x="190" y="166">k<tspan baseline-shift="sub" font-size="75%">c</tspan> ≈ 0,53</text>
+        <text x="490" y="130">unten eingespannt, oben frei</text><text x="490" y="148">Knicklänge 5,0 m</text><text x="490" y="166">k<tspan baseline-shift="sub" font-size="75%">c</tspan> ≈ 0,15</text>
+      </g>
+    </svg>
+    <figcaption>Pfosten 12 × 12 cm, C24, 2,5 m hoch: Die oben freie, unten eingespannte Stütze trägt nur rund 30 % der Last einer Pendelstütze, weil ihre Knicklänge doppelt so groß ist <span class="q q-r">gerechnet nach DIN EN 1995-1-1, 6.3.2</span>.</figcaption>
+  </figure>
+  <p>Ein Pfosten bricht unter Druck praktisch nie durch Zerquetschen, sondern weicht seitlich aus. Maßgebend ist die Schlankheit, also Knicklänge geteilt durch Querschnittsdicke. Für Stabilitätsnachweise rechnet der Eurocode mit dem unteren E-Modul E<sub>0,05</sub>. Brettschichtholz ist hier klar im Vorteil.</p>
+
+  <h3>Fundament: Holz gehört nicht in Beton</h3>
+  <figure class="st-fig st-fig-s">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Einbetonierter Pfosten mit Fäulniszone im Vergleich zu Pfostenträger mit Abstand">
+      <rect x="40" y="130" width="200" height="100" class="st-conc"/><rect x="120" y="20" width="40" height="190" class="st-wood"/>
+      <rect x="116" y="118" width="48" height="30" class="st-rot"/><line x1="20" y1="130" x2="260" y2="130" class="st-gnd"/>
+      <rect x="360" y="150" width="200" height="80" class="st-conc"/><rect x="440" y="20" width="40" height="100" class="st-wood"/>
+      <path d="M432 120 h56 v8 h-24 v24 h-8 v-24 h-24z" class="st-steel"/><line x1="340" y1="150" x2="580" y2="150" class="st-gnd"/>
+      <g font-size="13" class="st-lab"><text x="40" y="246">einbetoniert</text><text x="360" y="246">Pfostenträger</text></g>
+      <g font-size="12" class="st-tick"><text x="172" y="108">Fäulniszone</text><text x="500" y="128">Hirnholz frei,</text><text x="500" y="144">Wasser läuft ab</text></g>
+    </svg>
+    <figcaption>Hirnholz saugt Wasser kapillar auf. Durch Schwinden öffnet sich ein Spalt zwischen Holz und Beton, in dem Wasser steht. Feuchte über 20 % und Luft treffen genau dort zusammen, wo der Pfosten das größte Moment trägt <span class="q q-n">DIN 68800-2</span>.</figcaption>
+  </figure>
+  <p>Holz sollte 30 cm über dem Gelände enden, mit Kiesstreifen oder Gefälle genügen 15 cm <span class="q q-n">DIN 68800-2</span>. Den Abstand zwischen Pfosten und Fundament bei Pfostenträgern klein halten, höchstens rund 5 cm, sonst wird der Stahl zum Hebel <span class="q q-f">Fachempfehlung</span>. Punktfundamente frostfrei gründen, in Deutschland meist 80 cm tief.</p>
+
+  <h2 id="verbindungen">Verbindungen: das schwächste Glied</h2>
+  <p>Fast jede Last muss irgendwann von einem Holz ins nächste. Dort wird es eng: Schrauben und Nägel drücken auf eine kleine Fläche, Holz spaltet zwischen eng gesetzten Stiften, und Hebelarme vervielfachen Kräfte.</p>
+  <figure class="st-fig st-fig-s">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Hebelwirkung an einem Geländerpfosten: 0,9 Kilonewton oben erzeugen 9 Kilonewton an den Schrauben">
+      <rect x="120" y="30" width="30" height="190" class="st-wood"/><rect x="150" y="150" width="200" height="40" class="st-wood2"/>
+      <circle cx="135" cy="160" r="5" class="st-bolt"/><circle cx="135" cy="180" r="5" class="st-bolt"/>
+      <line x1="40" y1="40" x2="112" y2="40" class="st-force"/><path d="M118 40 l-12 -6 v12z" class="st-forceh"/>
+      <g font-size="13" class="st-lab"><text x="30" y="28">0,9 kN</text></g>
+      <path d="M170 160 h60" class="st-force"/><path d="M236 160 l-12 -6 v12z" class="st-forceh"/>
+      <path d="M230 180 h-60" class="st-force"/><path d="M164 180 l12 -6 v12z" class="st-forceh"/>
+      <g font-size="13" class="st-lab"><text x="242" y="165">9 kN</text><text x="242" y="185">9 kN</text></g>
+      <g font-size="12" class="st-tick"><text x="380" y="60">Hebel: 1,0 m Pfostenhöhe</text><text x="380" y="78">gegen 10 cm Schraubenabstand</text><text x="380" y="96">= 10-fache Kraft am Fuß</text></g>
+    </svg>
+    <figcaption>Geländerpfosten, 1,2 m Pfostenabstand, Holmlast 0,5 kN/m <span class="q q-n">DIN EN 1991-1-1/NA</span>, also 0,6 kN je Pfosten, mit Sicherheitsbeiwert 1,5 rund 0,9 kN: Die beiden Schrauben am Fuß müssen ein Kräftepaar von rund 9 kN aufnehmen <span class="q q-r">gerechnet</span>. Der Pfosten 7 × 7 cm hält knapp nicht, 9 × 9 cm hält. Die Schwachstelle bleibt der Anschluss.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Holzverbinder</strong> wie Balkenschuhe tragen nur mit dem vorgeschriebenen Nagelbild. Ein Balkenschuh SBG 60/160 erreicht charakteristisch 24,4 kN, aber nur voll ausgenagelt mit Kammnägeln 4,0 mm oder Verbinderschrauben 5,0 mm <span class="q q-h">ETA-06/0270</span>. Spanplattenschrauben sind dafür nicht zugelassen: Sie sind spröde und reißen am Kopf ab.</li>
+    <li><strong>Randabstände</strong> verhindern das Aufspalten. Für Nägel ohne Vorbohren gilt parallel zur Faser untereinander 10 d, zum beanspruchten Hirnholz 15 d <span class="q q-n">DIN EN 1995-1-1, 8.3</span>. Bei einem 4-mm-Nagel sind das 6 cm Abstand zum Balkenende.</li>
+    <li><strong>Mehr Schrauben bringen nicht linear mehr:</strong> Stehen 20 Stabdübel mit 5 d Abstand in einer Reihe hintereinander, wirken rechnerisch nur 11,7 <span class="q q-n">DIN EN 1995-1-1, 8.5.1</span>. Der Grund ist das Aufspalten zwischen den Stiften.</li>
+    <li><strong>Teilgewinde oder Vollgewinde:</strong> Teilgewindeschrauben ziehen Bauteile zusammen. Vollgewindeschrauben übertragen Kräfte längs der Schraube und eignen sich als Verstärkung gegen Querzug. Für tragende Anschlüsse nur Holzbauschrauben mit ETA.</li>
+    <li><strong>Zimmermannsverbindungen</strong> wie Versatz und Zapfen sind stark auf Druck und schwach auf Zug. Abhebende Kräfte aus Windsog brauchen zusätzlich Stahlteile.</li>
+  </ul>
+
+  <h2 id="fehler">Was statisch keinen Sinn macht</h2>
+  <div class="pricebox st-errtable"><table>
+    <thead><tr><th>Fehler</th><th>Was passiert</th><th>Richtig</th></tr></thead>
+    <tbody>
+      <tr><td>Balken flach verlegt</td><td>45 × 70: 36 % weniger Tragfähigkeit, 59 % weniger Steifigkeit</td><td>immer hochkant</td></tr>
+      <tr><td>Stoß mitten im Feld</td><td>Der Stoß überträgt kaum Moment und wird zum Gelenk</td><td>Stoß über dem Auflager oder am Momentennullpunkt</td></tr>
+      <tr><td>Keine Aussteifung</td><td>Tragwerk ist ein Mechanismus, klappt unter Wind weg</td><td>Kopfbänder oder Windrispen in beiden Richtungen, Wandanschluss</td></tr>
+      <tr><td>Pfosten einbetoniert</td><td>Fäulnis von innen, genau am höchstbeanspruchten Querschnitt</td><td>Pfostenträger mit Abstand zum Beton</td></tr>
+      <tr><td>Ausklinkung unten am Auflager</td><td>Spröder Querzugbruch, Tragfähigkeit bis auf rund 45 %</td><td>Ausklinkung oben, auslaufend oder verstärkt</td></tr>
+      <tr><td>Spanplattenschrauben im Balkenschuh</td><td>Nicht zugelassen, Kopfabriss, Abscheren</td><td>Kammnägel oder Verbinderschrauben, voll ausgenagelt</td></tr>
+      <tr><td>Keine Sicherung gegen Abheben</td><td>Leichte Dächer heben bei Sturm ab</td><td>Sparrenpfettenanker, Zuganker, Fundamentgewicht</td></tr>
+      <tr><td>Schneesack vergessen</td><td>Lokal ein Mehrfaches der Regelschneelast</td><td>Verwehung und abrutschenden Schnee ansetzen</td></tr>
+      <tr><td>Flaches Dach ohne Gefälle</td><td>Wasser sammelt sich in der Durchbiegung, wird schwerer, biegt weiter (Ponding)</td><td>Mindestgefälle, Durchbiegung mit Kriechen prüfen</td></tr>
+      <tr><td>Bewittertes Holz wie Innenholz gerechnet</td><td>17 % weniger Festigkeit, 2,5-faches Kriechen</td><td>Nutzungsklasse 3 ansetzen</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="sparen">Wo du Holz sparen kannst und wo nicht</h2>
+  <div class="st-two">
+    <div class="st-yes">
+      <h3>Hier lohnt es sich</h3>
+      <ul>
+        <li><strong>Hochkant statt flach:</strong> 50 bis 150 % mehr, ohne Mehrkosten.</li>
+        <li><strong>Durchlaufträger:</strong> Balken über drei Auflager durchlaufen lassen, rund 58 % weniger Durchbiegung.</li>
+        <li><strong>Achsabstände anpassen:</strong> Die Last je Sparren wächst linear mit dem Abstand. Mehr schlanke Sparren sind oft günstiger als wenige dicke.</li>
+        <li><strong>Kopfbänder:</strong> 25 % kürzere freie Spannweite bedeutet rund 68 % weniger Durchbiegung.</li>
+        <li><strong>KVH oder BSH statt ungeprüftem Bauholz:</strong> trocken, maßhaltig, sicher sortiert.</li>
+        <li><strong>Fachwerk und Stegträger:</strong> Holz sitzt oben und unten, wo die Spannungen am größten sind.</li>
+        <li><strong>Scheiben im Möbelbau:</strong> Eine verleimte Rückwand ersetzt dicke Rahmen.</li>
+      </ul>
+    </div>
+    <div class="st-no">
+      <h3>Hier auf keinen Fall</h3>
+      <ul>
+        <li><strong>Verbindungen und Auflager:</strong> Nagelbild, Randabstände, zugelassene Verbindungsmittel.</li>
+        <li><strong>Aussteifung:</strong> Ohne sie steht das Tragwerk nicht.</li>
+        <li><strong>Fundamente:</strong> frostfrei und schwer genug gegen Abheben.</li>
+        <li><strong>Kragarme:</strong> viermal so großes Moment, doppelt strenge Durchbiegung.</li>
+        <li><strong>Bewittertes Holz:</strong> weniger Festigkeit, mehr Kriechen, Fäulnisgefahr.</li>
+        <li><strong>Geländer und Absturzsicherungen:</strong> Hier geht es um Menschen.</li>
+        <li><strong>Querschnitte mit Ausklinkung oder Bohrung:</strong> Es zählt der Rest.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 id="feuchte">Feuchte und Zeit: die stillen Gegner</h2>
+  <figure class="st-fig">
+    <svg viewBox="0 0 720 250" role="img" aria-label="Treppe der Modifikationsbeiwerte kmod über der Lastdauer, von sehr kurz 1,1 bis ständig 0,6">
+      <g class="st-ax"><line x1="70" y1="210" x2="690" y2="210"/><line x1="70" y1="20" x2="70" y2="210"/></g>
+      <g font-size="12" class="st-tick"><text x="62" y="214" text-anchor="end">0</text><text x="62" y="130" text-anchor="end">0,5</text><text x="62" y="46" text-anchor="end">1,0</text><text x="62" y="16" text-anchor="end">k<tspan baseline-shift="sub" font-size="75%">mod</tspan></text></g>
+      <path d="M70 25.2 H190 V58.8 H310 V75.6 H430 V92.4 H550 V109.2 H690" class="st-step"/>
+      <g font-size="12" text-anchor="middle" class="st-lab"><text x="130" y="18">1,1</text><text x="250" y="52">0,9</text><text x="370" y="69">0,8</text><text x="490" y="86">0,7</text><text x="620" y="102">0,6</text></g>
+      <g font-size="12" text-anchor="middle" class="st-tick"><text x="130" y="228">Böe</text><text x="250" y="228">Schnee</text><text x="370" y="228">Nutzlast</text><text x="490" y="228">Lagergut</text><text x="620" y="228">Eigengewicht</text><text x="130" y="244">Sekunden</text><text x="250" y="244">Tage</text><text x="370" y="244">Wochen bis Monate</text><text x="490" y="244">Monate bis Jahre</text><text x="620" y="244">über 10 Jahre</text></g>
+    </svg>
+    <figcaption>k<sub>mod</sub> für Nutzungsklasse 1 und 2 <span class="q q-n">DIN EN 1995-1-1</span>. Die Staffelung geht auf Dauerstandversuche am US Forest Products Laboratory in Madison zurück: Unter jahrelanger Last versagt Holz bei rund 60 % seiner Kurzzeitfestigkeit <span class="q q-f">Madison-Kurve, Wood 1951</span>.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Kriechen:</strong> Holz verformt sich unter Dauerlast weiter. Der Beiwert k<sub>def</sub> beträgt 0,6 innen, 0,8 überdacht und 2,0 bewittert <span class="q q-n">DIN EN 1995-1-1</span>. Ein bewitterter Balken hängt nach Jahren also rund 2,5-mal so weit nach wie ein überdachter.</li>
+    <li><strong>Feuchte senkt die Festigkeit:</strong> Je Prozent Holzfeuchte verliert fehlerfreies Holz rund 4 % Biegefestigkeit und 2 % Steifigkeit <span class="q q-f">USDA Wood Handbook</span>. Bei Bauholz mit Ästen ist der Effekt kleiner.</li>
+    <li><strong>Fäulnis:</strong> Ab dauerhaft über 20 % Holzfeuchte können Pilze das Holz abbauen. Das ist im Außenbereich der eigentliche Festigkeitsverlust, und er beginnt innen. Konstruktiver Holzschutz hat Vorrang vor Chemie: Wasser ableiten, Hirnholz abdecken, Abstand zum Boden, Luft an alle Flächen <span class="q q-n">DIN 68800-2</span>.</li>
+    <li><strong>Schwinden quer zur Faser:</strong> rund 0,24 % je Prozent Feuchteänderung, längs nur 0,01 % <span class="q q-h">Herstellerangabe BSH</span>. Eine Blockwand setzt sich beim Trocknen von 20 auf 12 % um fast 2 cm je Meter Höhe <span class="q q-r">gerechnet</span>.</li>
+  </ul>
+  <p><strong>Das Beispiel Bad Reichenhall:</strong> Am 2. Januar 2006 stürzte das Dach der Eissporthalle unter Schnee ein, 15 Menschen starben. Die Gutachter fanden als Ursachen einen feuchteempfindlichen Leim, Konstruktionsabweichungen von der zugelassenen Bauweise und über Jahre eindringendes Wasser. Der Schnee war der Auslöser, nicht die Ursache. Feuchte, eine schwache Verbindung und fehlende Kontrolle wirkten zusammen, bis der erste starke Winter kam.</p>
+
+  <h2 id="recht">Wann du einen Statiker brauchst</h2>
+  <p><strong>Deutschland:</strong> Carports bis 50 m² und Terrassenüberdachungen bis 30 m² Fläche und 3 m Tiefe sind nach der Musterbauordnung verfahrensfrei. Die Länder weichen davon ab. Verfahrensfrei heißt aber nicht statikfrei: Die Standsicherheit muss trotzdem gegeben sein, die Verantwortung trägt der Bauherr (§ 12 MBO). Im Schadensfall wird nach den anerkannten Regeln der Technik beurteilt, also nach den Eurocodes.</p>
+  <p><strong>Österreich:</strong> Jedes Bundesland hat eine eigene Bauordnung. In der Steiermark sind Schutzdächer bis 40 m² meldepflichtig, in Tirol Flugdächer bis 15 m² anzeigepflichtig, in Oberösterreich Schutzdächer bis 50 m². Für bewilligungspflichtige Vorhaben verlangen die Behörden in der Regel einen Statiknachweis von einem Ziviltechniker oder befugten Baumeister. Grenzen für alle Bundesländer stehen im Ratgeber <a href="/baugenehmigung/">Baugenehmigung</a>.</p>
+  <div class="st-callout"><strong>Lass rechnen, wenn eines davon zutrifft:</strong> Anbau an die Hauswand unter einem höheren Dach, Bodenschneelast über 1,5 kN/m², Spannweiten über 5 m, Kragarme über 1 m, Glas- oder Gründach, Absturzhöhe über 1 m, erhöhte Terrasse. Eine Einzelstatik für einen einfachen Carport kostet laut Anbietern rund 300 bis 900 € <span class="q q-h">Anbieterangaben</span>. Eine Typenstatik eines Bausatzes gilt nur für genau diese Konfiguration, Schnee- und Windzone.</div>
+
+  <h2>Rechenbeispiele zum Nachvollziehen</h2>
+  <details class="st-calc"><summary>Sparren einer Terrassenüberdachung, 3,5 m</summary><div>
+    <p>Schneelastzone 2, 300 m: s<sub>k</sub> = 0,89 kN/m², auf dem Dach 0,71 kN/m². Sparrenabstand 0,8 m, Eigengewicht 0,25 kN/m², C24, NKL 2.</p>
+    <ol>
+      <li>Last je Meter Sparren: g = 0,20 kN/m, s = 0,57 kN/m.</li>
+      <li>Bemessungslast: q<sub>d</sub> = 1,35 · 0,20 + 1,5 · 0,57 = 1,13 kN/m.</li>
+      <li>Moment: M<sub>d</sub> = 1,13 · 3,5² / 8 = 1,72 kNm.</li>
+      <li>Querschnitt 60 × 160: W = 60 · 160² / 6 = 256.000 mm³, σ = 6,7 N/mm².</li>
+      <li>Aufnehmbar: f<sub>m,d</sub> = 0,9 · 24 / 1,3 = 16,6 N/mm². Ausnutzung rund 40 %.</li>
+      <li>Durchbiegung charakteristisch rund 6,7 mm, Grenze l/300 = 11,7 mm.</li>
+    </ol>
+    <p>Der Sparren selbst ist unkritisch. Maßgebend werden Schneesack, Wandanschluss, Auflager und die Sicherung gegen Abheben. In München (s<sub>k</sub> = 1,69 kN/m²) oder mit Schneesack kehrt sich das Bild schnell um <span class="q q-r">gerechnet</span>. <a href="#labor">Im Trägerlabor nachrechnen</a>.</p>
+  </div></details>
+  <details class="st-calc"><summary>Regalboden, der sich mit der Zeit durchbiegt</summary><div>
+    <p>Fichte-Leimholz 18 × 300 mm, E ≈ 10.000 N/mm², 80 cm Spannweite, Bücher 1 kN/m (rund 100 kg pro Meter).</p>
+    <ol><li>Sofortige Durchbiegung rund 3,7 mm.</li><li>Mit Kriechen (k<sub>def</sub> 0,6, Dauerlast) rund 5,9 mm, also l/136: sichtbar durchgebogen.</li><li>Bei 100 cm Spannweite schon 8,9 mm sofort.</li></ol>
+    <p>Abhilfe: eine hochkant aufgeleimte Leiste 18 × 40 an der Vorderkante. Sie vervielfacht das Trägheitsmoment <span class="q q-r">gerechnet</span>.</p>
+  </div></details>
+  <details class="st-calc"><summary>Wandklapptisch: Wie stark ziehen die Dübel?</summary><div>
+    <p>Eine Person stützt sich mit 1 kN auf die Vorderkante eines 60 cm tiefen Klapptischs. Am Wandanschluss entsteht ein Moment von 0,6 kNm. Liegen obere und untere Befestigung 30 cm auseinander, ziehen die oberen Dübel mit rund 2 kN aus der Wand, also mit dem Doppelten der Last <span class="q q-r">gerechnet</span>. Deshalb gehört eine Klappkonsole in tragfähigen Untergrund, nicht in Gipskarton ohne Ständer. Mehr dazu im <a href="/wandklapptisch-rechner/">Wandklapptisch-Rechner</a>.</p>
+  </div></details>
+</div>
+
+<details class="faq"><summary>Kann ich die Statik für meinen Carport selbst rechnen?</summary><div>Einzelne Bauteile wie Sparren und Pfetten lassen sich mit den Formeln auf dieser Seite nachvollziehen. Ein Standsicherheitsnachweis umfasst aber das ganze Tragwerk: Lasten, Aussteifung, Verbindungen, Verankerung und Fundament. Für die Baubehörde und im Schadensfall zählt der Nachweis einer fachkundigen Person.</div></details>
+<details class="faq"><summary>Welche Schneelast muss ich ansetzen?</summary><div>In Deutschland ergibt sie sich aus Schneelastzone und Geländehöhe nach DIN EN 1991-1-3 mit Nationalem Anhang. Die Zone deiner Gemeinde steht in der Liste des DIBt. In Österreich wird der Wert standortgenau über HORA abgefragt. Auf dem Dach wirken bis 30° Neigung 80 % der Bodenschneelast, an höheren Wänden kommt der Schneesack dazu.</div></details>
+<details class="faq"><summary>Ist Lärche stärker als Fichte?</summary><div>Rechnerisch nicht. Lärche und Douglasie werden nach denselben Regeln sortiert wie Fichte, Sortierklasse S10 entspricht C24. Die höhere Dichte macht sie im Außenbereich dauerhafter und verbessert die Lochleibung bei Verbindungen.</div></details>
+<details class="faq"><summary>Warum biegt sich mein Balken mit der Zeit immer weiter durch?</summary><div>Holz kriecht unter Dauerlast. Die Endverformung ist bei Innenbauteilen um 60 %, bei überdachten um 80 % und bei bewitterten um 200 % größer als die Sofortverformung, jeweils für den ständigen Lastanteil. Bei wechselnder Feuchte ist das Kriechen stärker.</div></details>
+<details class="faq"><summary>Reichen Pfostenträger als Einspannung für Carport-Pfosten?</summary><div>Nein. H-Anker und U-Pfostenträger sind statisch Gelenke. Ein Carport auf Pfostenträgern braucht Kopfbänder, Diagonalen oder einen Wandanschluss in Längs- und Querrichtung.</div></details>
+<details class="faq"><summary>Gilt das auch nach dem neuen Eurocode?</summary><div>Die zweite Generation des Eurocode 5 (EN 1995-1-1:2025) ist erschienen. Die nationalen Ausgaben werden bis 2027 eingeführt, die bisherige Fassung soll bis 2028 zurückgezogen werden. Die Grundprinzipien auf dieser Seite bleiben gleich, einzelne Regeln, vor allem für Verbindungen, ändern sich.</div></details>
+
+<div class="prose">
+  <h2>Quellen</h2>
+  <ul class="st-sources">
+    <li>DIN EN 1995-1-1 mit DIN EN 1995-1-1/NA; ÖNORM B 1995-1-1. Bemessungshilfen: <a href="https://www.hsbi.de/media/fachbereiche/campus-minden/ueber-uns/labore-lehrgebiete/labore/labor-konstruktiver-ingenieurbau/leporello/leporello-1-bemessung-von-bauteilen-nach-ec5-2020-05-04.pdf" rel="noopener">HS Bielefeld, Leporello Bemessung nach EC 5</a></li>
+    <li>DIN EN 338, Festigkeitsklassen: <a href="https://informationsdienst-holz.de/fileadmin/Publikationen/2_Holzbau_Handbuch/R04_T01_F01_Holz-als-konstruktiver-Baustoff_2008-12.pdf" rel="noopener">Informationsdienst Holz, Holz als konstruktiver Baustoff</a></li>
+    <li><a href="https://informationsdienst-holz.de/fileadmin/redaktion/Bilder/2026/Div._Dateien/2026-05-01_Vereinbarung_KVH.pdf" rel="noopener">Vereinbarung über Konstruktionsvollholz (KVH)</a></li>
+    <li>Brettsperrholz und österreichische Teilsicherheitsbeiwerte: <a href="https://www.mm-holz.com/wp-content/uploads/2026/06/Brettsperrholz_Bemessung_de__proHolz_Austria_.pdf" rel="noopener">proHolz Austria, Brettsperrholz Bemessung</a></li>
+    <li>Schneelast Österreich, ÖNORM B 1991-1-3:2022 und HORA: <a href="https://schneelastnachplz.at/" rel="noopener">Schneelast nach Standort</a></li>
+    <li>Windlast freistehender Dächer: <a href="https://www.din.de/resource/blob/324754/77a4e3afcb9d094704928a562eedebba/auslegung-zu-1991-1-4-data.pdf" rel="noopener">DIN, Auslegungen zu DIN EN 1991-1-4</a></li>
+    <li>Durchbiegungsgrenzen: <a href="https://www.vpi-nrw.de/wp-content/uploads_vpi/2024/06/Rev_SG-06-02-Durchbiegungsbegrenzung-Jan-2024.pdf" rel="noopener">Prüfingenieure NRW, Merkblatt Durchbiegungsbegrenzung</a> und <a href="https://www.holzbau-deutschland.de/fileadmin/user_upload/eingebundene_Downloads/2018-02-Information_Qualit%C3%A4tsklassen_Verformungen.pdf" rel="noopener">holzbau deutschland, Qualitätsklassen für Verformungen</a></li>
+    <li>Ausklinkungen: <a href="https://www.ernst-und-sohn.de/sites/default/files/uploads/produkte/buecher/probekapitel/leseprobe_end_eurocode5_fuer_deutschland.pdf" rel="noopener">Ernst &amp; Sohn, Eurocode 5 für Deutschland (Leseprobe)</a>, <a href="https://www.irbnet.de/daten/rswb/78119040050.pdf" rel="noopener">IRB, Versuche an ausgeklinkten Trägern</a></li>
+    <li>Balkenschuh-Tragwerte: <a href="https://www.strongtie.de/de-DE/produkte/balkenschuh-sbg" rel="noopener">Simpson Strong-Tie, Balkenschuh SBG (ETA-06/0270)</a></li>
+    <li>Verbindungsmittel und wirksame Anzahl: <a href="https://opus4.kobv.de/opus4-hs-rosenheim/frontdoor/deliver/index/docId/6104/file/Kreutzenberger.pdf" rel="noopener">TH Rosenheim, Abschlussarbeit zu Verbindungen</a>, <a href="https://www.bubiza.de/fileadmin/user_upload/Bubiza/Bilder/Inhalt/Kompetenzzentrum/KomZet2012/Normungswesen/TP_II-3_Nagelverbindungen.pdf" rel="noopener">Bubiza, Nagelverbindungen</a></li>
+    <li>Konstruktiver Holzschutz, DIN 68800-2: <a href="https://holzbau3d.app/ratgeber/holzschutz-grundlagen" rel="noopener">Holzschutz-Grundlagen</a></li>
+    <li>Holzfeuchte und Festigkeit: USDA Forest Products Laboratory, Wood Handbook, Kapitel 5</li>
+    <li>Statikkosten: Anbieterangaben vtm-statik.de und statik-online-planer.de</li>
+  </ul>
+</div>
+
+<script src="/assets/statik.js?v=3ec7e45ba7" defer></script>
+
+<section class="passt" aria-labelledby="passt-h">
+  <h2 id="passt-h">Passt dazu</h2>
+  <ul class="passt-list">
+    <li><a href="/terrassenueberdachung-rechner/" data-umami-event="passt-dazu" data-umami-event-ziel="terrassenueberdachung-rechner"><img src="/assets/bilder/karten/terrassenueberdachung-rechner.webp" width="480" height="252" alt="" loading="lazy" decoding="async"><strong>Terrassenüberdachung</strong><span>Wandbalken, Pfette, Sparren und Pfosten für ein Terrassendach am Haus</span></a></li>
+    <li><a href="/carport-rechner/" data-umami-event="passt-dazu" data-umami-event-ziel="carport-rechner"><img src="/assets/bilder/karten/carport-rechner.webp" width="480" height="252" alt="" loading="lazy" decoding="async"><strong>Carport</strong><span>Pfosten, Pfetten, Sparren und Kopfbänder für ein Flachdach-Carport</span></a></li>
+    <li><a href="/baugenehmigung/" data-umami-event="passt-dazu" data-umami-event-ziel="baugenehmigung"><span class="passt-ohne" aria-hidden="true"></span><strong>Baugenehmigung</strong><span>Bauordnungen in Deutschland und Österreich: wann Carport und Überdachung genehmigungsfrei sind</span></a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Alle Querschnitte sind unverbindliche Richtwerte und ersetzen keine statische Berechnung. Für Carports und Überdachungen sind je nach Region eine Statik und eine Baubewilligung nötig.</p>
+    <p class="fb-hinweis">Anzeige: Lehmputz und Betonbeschichtung vom Meisterbetrieb <a href="http://formbau-lippe.de" rel="noopener" data-umami-event="formbau-fusszeile">Formbau | Bauen &amp; Sanieren</a> aus Lippe.</p>
+    <p class="affiliate-note">Mit „Anzeige“ gekennzeichnete Links sind Affiliate-Links. Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
+    <p class="install" hidden><span class="install-text">Holzbaurechner als App: liegt auf dem Startbildschirm und rechnet auch ohne Netz.</span> <button class="btn ghost install-btn" type="button" hidden>App installieren</button></p>
+    <p><a href="/baugenehmigung/">Baugenehmigung nach Bundesland</a> <a href="/ueber/">Über</a> <a href="/kontakt/">Kontakt</a> <a href="/werben/">Werben</a> <a href="/impressum/">Impressum</a> <a href="/datenschutz/">Datenschutz</a> <a href="#cookie-einstellungen" class="cookie-settings" hidden>Cookie-Einstellungen</a> <span>© 2026 Holzbaurechner</span></p>
+  </div>
+</footer>
+<script>window.HOLZPREISE = {"stand":"Dezember 2026","hinweis":"Beispielwerte für den Holzhandel in Deutschland und Österreich, pro m³ inkl. MwSt., im Dezember 2026 mit Händler- und Sägewerkspreisen abgeglichen.","hoelzer":{"kvh":{"label":"KVH Fichte (Konstruktionsvollholz)","preis":750,"einsatz":"Pfosten, Balken, Sparren"},"bsh":{"label":"BSH Fichte (Brettschichtholz, Leimbinder)","preis":950,"einsatz":"Pfetten, große Spannweiten"},"laerche":{"label":"Lärche","preis":1250,"einsatz":"Außenbereich ohne Holzschutzmittel"},"douglasie":{"label":"Douglasie","preis":1050,"einsatz":"Außenbereich, Hochbeete, Überdachungen"},"kdi":{"label":"Fichte kesseldruckimprägniert","preis":800,"einsatz":"Gartenbau, Zäune, Hochbeete"},"fichte":{"label":"Fichte gehobelt (Bretter)","preis":800,"einsatz":"Möbel, Innenausbau"},"eiche":{"label":"Eiche (Bretter)","preis":2600,"einsatz":"Tische, hochwertige Möbel"}}}; window.ANSICHT3D = "/assets/ansicht3d.js?v=495c7acbf2"; window.GARTENPLANER = "/assets/gartenplaner.js?v=8b3c06b055";</script>
+<script src="/assets/rechner.js?v=4fb5c6b46d" defer></script>
+<script src="/assets/app.js?v=60338edf56" defer></script>
+<script id="cookie-settings-js">
+(function(){
+  var l=document.querySelector('.cookie-settings'); if(!l) return;
+  l.addEventListener('click',function(e){
+    e.preventDefault();
+    window.googlefc=window.googlefc||{}; googlefc.callbackQueue=googlefc.callbackQueue||[];
+    googlefc.callbackQueue.push(function(){ googlefc.showRevocationMessage(); });
+  });
+  window.addEventListener('load',function(){
+    var n=0, t=setInterval(function(){
+      if(window.googlefc && typeof googlefc.showRevocationMessage==='function'){ l.hidden=false; clearInterval(t); }
+      else if(++n>20) clearInterval(t);
+    },500);
+  });
+})();
+</script>
+</body>
+</html>

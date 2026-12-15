@@ -1,7 +1,7 @@
 /* Service Worker für die Holzbaurechner-App.
    build.js setzt Version und Dateiliste ein und legt die Datei als /sw.js ab.
    Seiten: erst Netz (max. 3 s), sonst gespeicherte Fassung. Dateien unter /assets/: aus dem Speicher. */
-const VERSION = '7958f7000e';
+const VERSION = '0790bf12a2';
 const PRECACHE = [
   "/",
   "/adventskalender-rechner/",
@@ -49,6 +49,7 @@ const PRECACHE = [
   "/lohnt-sich-lehmputz/",
   "/palettenbett-rechner/",
   "/schrankbett-rechner/",
+  "/statik/",
   "/terrassenueberdachung-rechner/",
   "/tisch-rechner/",
   "/ueber/",
@@ -75,9 +76,9 @@ const PRECACHE = [
   "/manifest.webmanifest",
   "/en/manifest.webmanifest",
   "/us/manifest.webmanifest",
-  "/assets/ansicht3d.en.js?v=886bd912e5",
-  "/assets/ansicht3d.js?v=66efe55f95",
-  "/assets/ansicht3d.us.js?v=2be1b06228",
+  "/assets/ansicht3d.en.js?v=31d15c6b05",
+  "/assets/ansicht3d.js?v=495c7acbf2",
+  "/assets/ansicht3d.us.js?v=0cbfa3ca97",
   "/assets/app.en.js?v=a42e7175ec",
   "/assets/app.js?v=60338edf56",
   "/assets/baugenehmigung.js?v=0fdd6b17fd",
@@ -90,7 +91,8 @@ const PRECACHE = [
   "/assets/rechner.js?v=4fb5c6b46d",
   "/assets/rechner.us.js?v=4e13f40468",
   "/assets/solarcheck.js?v=54f6074990",
-  "/assets/style.css?v=d3cb1fe51d",
+  "/assets/statik.js?v=3ec7e45ba7",
+  "/assets/style.css?v=0ad0f4d584",
   "/assets/umrechner.js?v=e76a54c311",
   "/assets/fonts/barlow-300.woff2",
   "/assets/fonts/barlow-400.woff2",
