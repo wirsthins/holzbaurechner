@@ -525,3 +525,30 @@ body.fb .fb-logo-kopf{background:var(--on-deep)}
   .hl-stange{grid-template-columns:2.2rem 1fr 4.6rem}
 }
 @media print{.hl-knoepfe,.hl-aktionen,.hl-meldung,.hl-weg,.hl-handel{display:none!important}}
+
+/* Klappmöbel-Rechner */
+.mb-tool .field[hidden]{display:none}
+.mb-h{margin-top:2rem}
+.mb-h3{font:600 1.15rem/1.2 var(--cond);margin:1.6rem 0 .5rem}
+.mb-checks{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.95rem}
+.mb-checks li{display:grid;grid-template-columns:1.5rem 1fr;align-items:start}
+.mb-checks li span{display:inline-flex;align-items:center;justify-content:center;width:1.15rem;height:1.15rem;border-radius:50%;font:700 .75rem/1 var(--sans);margin-top:.15rem}
+.mb-checks li.ok span{background:var(--plan);color:var(--bg)}
+.mb-checks li.warn span{background:var(--accent-strong);color:var(--bg)}
+.mb-checks li.warn{font-weight:600}
+.mb-draws{display:grid;gap:1.4rem;margin-top:1.6rem}
+.mb-draw{margin:0}
+.mb-draw svg{display:block;width:100%;height:auto;max-height:420px}
+.mb-draw figcaption,.mb-sheet figcaption{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+.mb-cut td small,.mb-hw td small{display:block;font-size:.8rem;color:var(--muted);font-weight:400;margin-top:.1rem}
+.mb-cut{min-width:520px}
+.mb-hw{min-width:0!important}
+.mb-unit{font-size:.85rem;color:var(--muted);margin:.4rem 0 0}
+.mb-sheetgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:.6rem}
+.mb-sheet{margin:0}
+.mb-sheet svg{display:block;width:100%;height:auto}
+.mb-montage{padding-left:1.2rem;margin:.3rem 0 0;display:grid;gap:.45rem;font-size:.95rem}
+.mb-klapp{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:0 0 .8rem}
+.mb-range{display:flex;align-items:center;gap:.6rem;font-size:.9rem;color:var(--muted);flex:1 1 16rem}
+.mb-range input{flex:1;accent-color:var(--accent-strong)}
+@media print{.mb-klapp,.v3d{display:none}}
