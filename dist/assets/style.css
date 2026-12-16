@@ -643,3 +643,16 @@ body.fb .fb-logo-kopf{background:var(--on-deep)}
 .st-3dnote{font-size:.95rem;margin:.7rem 0 0;max-width:46rem}
 .st-fig{overflow-x:auto}
 @media (max-width:600px){.st-fig svg{min-width:560px}.st-fig-s svg{min-width:520px}}
+
+/* Formbau-Seiten: grüne Spachtelwand wie formbau-lippe.de, Inhalt auf hellem Blatt */
+body.fb{background:#012A12}
+body.fb::before{content:"";position:fixed;inset:0;z-index:-1;background:#01451E url(/assets/bilder/formbau-wand.webp) center/cover no-repeat}
+body.fb .site-header{background:rgba(1,34,14,.86);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);border-bottom:1px solid rgba(255,255,255,.08)}
+body.fb main.wrap{background:var(--bg) var(--putz-hell);max-width:1120px;margin:clamp(1.5rem,4vw,3.5rem) auto 0;padding:clamp(1.5rem,4.5vw,4rem) clamp(1.25rem,5vw,4.5rem) clamp(2rem,5vw,4.5rem);box-shadow:0 2px 0 rgba(0,0,0,.08),0 30px 80px -20px rgba(0,0,0,.55)}
+body.fb .site-footer{background:transparent;margin-top:0;padding-top:3.5rem}
+body.fb .crumbs{margin-top:0}
+@media (max-width:640px){body.fb main.wrap{margin-top:.75rem;width:calc(100% - 1.5rem)}}
+:root{--putz-hell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E")}
+/* Formbau-Kasten auf anderen Seiten: dieselbe Wand */
+.formbau{background:#01451E url(/assets/bilder/formbau-wand.webp) 70% 30%/cover no-repeat}
+@media print{body.fb::before{display:none}body.fb main.wrap{box-shadow:none;padding:0}}
