@@ -666,3 +666,17 @@ body.fb .crumbs{margin-top:0}
 .formbau-tipps li+li{margin-top:.2rem}
 .formbau-hinweis{font-size:.82rem;color:var(--muted);margin:0!important}
 @media (max-width:760px){.formbau-fern{grid-template-columns:1fr}}
+
+/* Kaufbox Baupläne */
+.kaufbox{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:1.5rem;align-items:center;margin:1.5rem 0 2.5rem;padding:1.25rem;background:var(--surface);border:1px solid var(--rule);border-left:6px solid var(--accent);border-radius:8px}
+.kaufbox img{display:block;width:100%;height:auto;border-radius:4px;background:#EFEBE3}
+.kauf-kick{margin:0;font:700 .85rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-strong)}
+.kaufbox h2{font:700 1.75rem/1.1 var(--cond);margin:.35rem 0 .6rem}
+.kaufbox ul{margin:0 0 1rem;padding-left:1.15rem}
+.kaufbox li{margin:.15rem 0}
+.kauf-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;margin:0}
+.kauf-cta .btn{font-size:1.05rem}
+.kauf-alle{color:var(--accent-strong);font-weight:600}
+.kauf-note{margin:.75rem 0 0;font-size:.9rem;color:var(--muted)}
+@media (max-width:640px){.kaufbox{grid-template-columns:1fr;gap:1rem;padding:1rem}.kaufbox img{max-width:360px}}
+@media print{.kaufbox{display:none!important}}
