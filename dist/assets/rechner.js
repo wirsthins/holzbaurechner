@@ -398,9 +398,9 @@ const PROJECTS={
       it.push({k:'post',x:c-sw/2,z:fh,w:sw,h:v.H-fh});
       lens.forEach((l,i)=>it.push({k:'board',x:c-l/2,z:zs[i],w:l,h:lb}));
       return {pieces,hw:n*2*.08+(wand?4:12),hwLabel:wand?'Schrauben, Aufhänger':'Schrauben, Winkel für den Fuß',
-        notes:[`${n} ${n===1?'Querlatte':'Querlatten'}${v.S?` mit ${cm(v.S)} cm Abstand`:' ohne Abstand'}. Zuschnitt von unten nach oben in cm: ${lens.map(l=>cm(l*100)).join(' / ')}.`,
+        notes:[`${n} ${n===1?'Querlatte':'Querlatten'}${v.S?` mit ${cm(v.S)} cm Abstand`:' ohne Abstand'}. Zuschnitt von unten nach oben in cm: ${lens.map(l=>cm(l*100)).join(' / ')}.${v.S?` Ein ${cm(v.S)}-cm-Klotz zwischen den Latten hält den Abstand beim Verschrauben gleich.`:''}`,
           `Zusammen ${fmt(lm,1)} Laufmeter Latte, das ${bars.n===1?'ist 1 Latte':`sind ${bars.n} Latten`} à ${cm(bars.L)} m.`,
-          wand?'Der Stamm wird mit zwei Aufhängern an der Wand befestigt.':`Der Fuß ist ein Kreuz aus zwei Hölzern à ${cm(F*100)} cm, in der Mitte überblattet.${v.H>2?' Bei dieser Höhe den Fuß beschweren oder den Baum zusätzlich an der Wand sichern.':''}`,
+          wand?'Der Stamm wird mit zwei Aufhängern an der Wand befestigt.':`Der Fuß ist ein Kreuz aus zwei Hölzern à ${cm(F*100)} cm, in der Mitte überblattet und verleimt. Den Stamm von unten durch die Kreuzung verschrauben und rundum mit 4 Stuhlwinkeln sichern.${v.H>2?' Bei dieser Höhe den Fuß beschweren oder den Baum zusätzlich an der Wand sichern.':''}`,
           `Für Lichter entlang jeder Latte brauchst du rund ${Math.ceil(lm)} m Lichterkette. Lichter und Deko sind nicht enthalten.`],
         side:{title:'Ansicht',w:2*c,zTop:v.H,items:it,noGround:wand}};
     }
@@ -514,13 +514,18 @@ const PROJECTS={
     calc(v,heu){
       const b=v.B/100, T=v.T/100, h=v.H/100, a=Math.tan(v.N*DEG), co=Math.cos(v.N*DEG);
       const q=.03, t=.012, f=.018, ue=.04, bw=.1;
-      const rows=Math.ceil(h/bw-1e-9), slope=(b/2+ue)/co, rd=Math.ceil(slope/(bw-.02)-1e-9);
+      let rows=Math.ceil(h/bw-1e-9); const slope=(b/2+ue)/co, rd=Math.ceil(slope/(bw-.02)-1e-9);
+      /* oberstes Wandbrett so schmal, dass der Sparren hinten darüber Platz hat */
+      let topw=Math.floor((h-(rows-1)*bw-a*t)*200)/200;
+      if(topw<.02&&rows>1){rows--; topw=Math.floor((h-(rows-1)*bw-a*t)*200)/200;}
+      topw=Math.min(bw,topw); const hw=(rows-1)*bw+topw;
+      const dstep=rd>1?Math.floor((slope-bw)/(rd-1)*1000)/10:0;
       const nr=Math.ceil(b/bw-1e-9), rw=[];
       for(let i=0;i<nr;i++){const x=Math.min(b,(i+.5)*b/nr); rw.push(Math.round((h+(b/2-Math.abs(x-b/2))*a)*200)/200);}
       const pieces=[
         piece('Bodenplatte (Bretter)',1.8,12,b+.06,Math.ceil((T+.06)/.12-1e-9)),
         piece('Eckpfosten',3,3,h-q,4),
-        piece('Rähm und First',3,3,T+.05,3),
+        piece('Rähm und First',3,3,T,3),
         piece('Giebelbalken vorne',3,4,b,1),
         piece('Sparren',2,4,(b/2+ue)/co,4),
         piece('Bretter Seitenwände',1.2,10,T,2*rows),
@@ -528,26 +533,29 @@ const PROJECTS={
         piece('Dachbretter',1.2,10,T+.06,2*rd)
       ];
       const zh=f+h*.62;
-      if(heu) pieces.push(piece('Heuboden',1.2,10,b-2*t,Math.ceil(T*.5/bw-1e-9)),piece('Auflageleisten',2,2,T*.5,2));
+      if(heu) pieces.push(piece('Heuboden',1.2,10,b-.005,Math.ceil(T*.5/bw-1e-9)),piece('Auflageleisten',2,2,T*.5,2));
       const first=f+h+a*b/2, sv=.04/co+t;
       /* Ansicht von vorne */
       const s2=[{k:'board',x:-.03,z:0,w:b+.06,h:f},
         {k:'board',pts:[[0,f],[b,f],[b,f+h],[b/2,f+h+a*b/2],[0,f+h]]}];
-      if(heu) s2.push({k:'board',x:t,z:zh,w:b-2*t,h:t});
+      s2.push({k:'board',x:-t,z:f,w:t,h:hw},{k:'board',x:b,z:f,w:t,h:hw});
+      if(heu) s2.push({k:'board',x:0,z:zh,w:b,h:t});
       s2.push({k:'post',x:0,z:f,w:q,h:h-q},{k:'post',x:b-q,z:f,w:q,h:h-q},{k:'beam',x:0,z:f+h-.04,w:b,h:.04},
         {k:'beam',pts:[[-ue,f+h-a*ue],[b/2,f+h+a*b/2],[b/2,f+h+a*b/2+sv],[-ue,f+h-a*ue+sv]]},
         {k:'beam',pts:[[b+ue,f+h-a*ue],[b/2,f+h+a*b/2],[b/2,f+h+a*b/2+sv],[b+ue,f+h-a*ue+sv]]});
       /* Draufsicht: offene Seite unten */
-      const it=[{k:'outline',x:-.03,y:0,w:b+.06,h:T+.03},{k:'board',x:0,y:0,w:b,h:t},{k:'board',x:0,y:t,w:t,h:T-t},{k:'board',x:b-t,y:t,w:t,h:T-t}];
-      if(heu) it.push({k:'hidden',x:t,y:t,w:b-2*t,h:T*.5});
-      [[0,0],[b-q,0],[0,T-q],[b-q,T-q]].forEach(([x,y])=>it.push({k:'post',x,y,w:q,h:q}));
+      /* Wände außen an den Pfosten, Rückwand dazwischen, Giebelbalken vor den vorderen Pfosten */
+      const it=[{k:'outline',x:-.03,y:0,w:b+.06,h:T+.06},{k:'board',x:0,y:0,w:b,h:t},{k:'board',x:-t,y:0,w:t,h:T},{k:'board',x:b,y:0,w:t,h:T},{k:'board',x:0,y:t+T,w:b,h:.03}];
+      if(heu) it.push({k:'hidden',x:0,y:t+q,w:b,h:T*.5});
+      [[0,t],[b-q,t],[0,t+T-q],[b-q,t+T-q]].forEach(([x,y])=>it.push({k:'post',x,y,w:q,h:q}));
       const fig1=Math.round(v.H/2), fig2=Math.round(v.H/1.5);
       return {pieces,hw:6+(heu?1:0),hwLabel:'Holzleim, Nägel, Schrauben',
-        notes:[`Gesamthöhe ${cm(Math.round((first+sv)*100))} cm mit Bodenplatte und Dach. Rückwand aus ${nr} senkrechten Brettern, Seitenwände aus je ${rows} waagrechten Brettern, Dach mit je ${rd} Brettern pro Seite (2 cm überlappend).`,
+        notes:[`Gesamthöhe ${cm(Math.round((first+sv)*100))} cm mit Bodenplatte und Dach. Rückwand aus ${nr} senkrechten Brettern zwischen den Seitenwänden, Seitenwände aus je ${rows} waagrechten Brettern außen an den Pfosten${topw<bw-1e-9?`, das oberste davon auf ${cm(topw*100)} cm Breite gesägt, damit der Sparren darüber Platz hat`:''}.`,
+          `Der Giebelbalken sitzt vor den vorderen Pfosten, oben bündig mit dem Rähm. Die Sparren liegen hinten auf der Rückwand und vorne auf dem Giebelbalken, der First zwischen den Sparrenpaaren. Dach mit je ${rd} Brettern pro Seite wie Schindeln: Unterkanten alle ${cm(dstep)} cm anzeichnen, dann endet das oberste Brett genau am First.`,
           `Faustregel: Die Wandhöhe ist etwa das 1,5- bis 2-Fache der stehenden Figuren. Dieser Stall passt zu Figuren von rund ${fig1} bis ${fig2} cm.`,
           heu?`Der Heuboden liegt auf ${cm(Math.round(h*62))} cm Höhe über der hinteren Hälfte.`:'Mit der Option Heuboden kommt ein Zwischenboden über der hinteren Hälfte dazu.',
           'Für den Altholz-Look die Bretter mit einer Drahtbürste ausbürsten und dunkel beizen. Moos, Rinde, Beleuchtung und Figuren sind nicht enthalten.'],
-        plan:{w:b,h:T,x0:-.03,bottom:T+.03,items:it,unit:'cm',maxH:150},
+        plan:{w:b,h:T,x0:-.03,bottom:T+.06,items:it,unit:'cm',maxH:150},
         side:{title:'Ansicht von vorne',x0:-ue-.03,w:b+ue+.03,dimW:b,zTop:first+sv,items:s2,unit:'cm'}};
     }
   },
@@ -582,7 +590,7 @@ const PROJECTS={
           l.poly=[t1,t2,u2,u1]; l.L=len(sub(t1,t2));});
         lines.forEach(l=>it.push({k:'board',pts:l.poly}));
         L=Math.ceil(lines[0].L*200)/200; nl=5; lm=5*R*2*Math.sin(72*DEG);
-        schnitt='Die Enden im Winkel von 36° zur Längsachse ablängen (an der Kappsäge 54° einstellen), dann liegen die Spitzen bündig aufeinander. Die Latten an den 10 Kreuzungen miteinander verschrauben.';
+        schnitt=`Die Enden im Winkel von 36° zur Längsachse ablängen (an der Kappsäge 54° einstellen). Gerade Latten können nicht abwechselnd über- und untereinander liegen, deshalb wird jede der 10 Kreuzungen überblattet: beide Latten ${cm(v.LT/2)} cm tief ausklinken, an den Spitzen parallel zum Schrägschnitt, innen im Winkel von 72° (Kappsäge 18°). Die Latten der Reihe nach von oben einlegen, verleimen und von hinten verschrauben. So liegt der Stern flach und ist nur ${cm(v.LT)} cm dick.`;
       } else {
         const r=R*Math.sin(18*DEG)/Math.sin(126*DEG), V=[];
         for(let k=0;k<5;k++){V.push(pt(R,k),pt(r,k,36));}
@@ -597,7 +605,7 @@ const PROJECTS={
       const all=Array(nl*v.N).fill(L), bars=stangen(all);
       const H=Rr*(1+Math.cos(36*DEG));
       return {pieces:[piece(umriss?'Latten Umriss':'Latten',v.LT,v.LB,L,nl*v.N)],
-        hw:v.N*(umriss?8:3),hwLabel:umriss?'Flachverbinder, Leim, Aufhänger':'Schrauben, Aufhänger',
+        hw:v.N*(umriss?8:4),hwLabel:umriss?'Flachverbinder, Leim, Aufhänger':'Schrauben, Leim, Aufhänger',
         notes:[`${nl} Latten à ${cm(L*100)} cm${v.N>1?` pro Stern, zusammen ${nl*v.N} Stück`:''}. ${bars.n===1?'Das ist 1 Latte':`Das sind ${bars.n} Latten`} à ${cm(bars.L)} m aus dem Handel.`,
           schnitt,
           `Der Stern ist ${fmt(2*cx)} m breit und ${fmt(H)} m hoch. Für eine Lichterkette entlang der Latten brauchst du pro Stern rund ${fmt(Math.ceil(lm*10)/10,1)} m.`,
