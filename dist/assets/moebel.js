@@ -152,6 +152,7 @@ PROJECTS.wandklapptisch={
       if(v.nf) parts.push({pos:4,name:'Fachboden',mat:matKey,n:v.nf,l:B-2*t-2,b:ti-10,d:t,hint:'auf Bodenträgern, 10 mm hinter der Vorderkante'});
       parts.push({pos:5,name:'Rückwand',mat:'hdf6',n:1,l:Hk,b:B,d:6,hint:'aufgesetzt, alle 15 cm verschraubt'});
       parts.push({pos:6,name:'Klappe (Schreibfläche)',mat:matKey,n:1,l:B-4,b:Df-2,d:t,hint:'2 mm Luft rundum'});
+      parts.push({pos:7,name:'Hängeleiste',mat:matKey,n:1,l:B-2*t,b:80,d:t,hint:'innen unter dem Deckel an die Rückwand, trägt den Schrank an der Wand'});
     }
     /* Beschläge */
     const schr=t>=27?'4 × 25':'4 × 16';
@@ -162,7 +163,7 @@ PROJECTS.wandklapptisch={
       hw.push({name:`Klavierband (Stangenscharnier) 32 mm, ${n0(B-60)} mm lang`,n:1,spec:'mit Senkkopfschrauben 3 × 12 mm',preis:12});
       hw.push({name:'Magnetschnäpper',n:2,spec:'oben in die Seitenwände, hält die Klappe zu',preis:3});
       hw.push({name:'Möbelknopf oder Griffmulde',n:1,spec:'mittig oben an der Klappe',preis:5});
-      hw.push({name:'Schrankaufhänger mit Wandschiene',n:2,spec:'trägt den Schrank, Konsolen tragen die Klappe',preis:8});
+      hw.push({name:'Schraube 6 × 70 mm mit Dübel Ø 8 mm',n:3,spec:'durch Hängeleiste und Rückwand in die Wand',preis:.5});
       if(v.nf) hw.push({name:'Bodenträger Ø 5 mm',n:4*v.nf,spec:'',preis:.2});
       hw.push({name:'Holzdübel 8 × 35 mm + Leim',n:16,spec:'Korpusverbindungen, alternativ Spax 4 × 40',preis:.1});
       hw.push({name:'Spax 3,5 × 16 mm (Rückwand)',n:Math.ceil(2*(B+Hk)/150),spec:'',preis:.05});
@@ -175,9 +176,10 @@ PROJECTS.wandklapptisch={
       montage.push(`Schrank so hängen, dass die Oberkante des Bodens auf ${n0(H)} mm über dem Fußboden liegt. Der Schrank ist ${n0(Hk)} mm hoch, seine Oberkante liegt dann bei ${n0(H-t+Hk)} mm.`);
       montage.push(`Konsolen direkt unter dem Schrank, Oberkante ${n0(pz)} mm über dem Boden, bei ${kx.map(x=>n0(x)).join(' / ')} mm ab linker Schrankkante.`);
       montage.push(`Klavierband an der Vorderkante des Bodens anschlagen, Klappe mit 2 mm Luft zu den Seiten ausrichten.`);
+      montage.push('Schrank auf die Konsolenarme stellen, an die Wand schieben und durch Hängeleiste und Rückwand mit drei Schrauben 6 × 70 mm befestigen. Die Konsolen tragen die Klappe, die Hängeleiste hält den Schrank an der Wand.');
     }
     montage.push('Alle Konsolen mit Laser oder Schlauchwaage auf eine Höhe bringen (±1 mm). Schon 2 mm Höhenunterschied lassen die Platte beim Klappen klemmen.');
-    montage.push('Die Platte liegt hinten 3 mm vor der Wand, sonst schleift sie beim Klappen. Die Hinterkante bündig mit dem Drehpunkt der Konsolen setzen.');
+    if(!sek) montage.push('Die Platte liegt hinten 30 mm vor der Wand, sonst schleift sie beim Klappen. Die Hinterkante bündig mit dem Drehpunkt der Konsolen setzen.');
     montage.push('In Gipskarton nur in die Ständer schrauben oder vorher eine 18-mm-Montageplatte über zwei Ständer setzen. Hohlraumdübel allein reichen für einen Esstisch nicht.');
     /* 3D */
     const model=k=>{
@@ -191,6 +193,7 @@ PROJECTS.wandklapptisch={
         P.push(box('Rückwand','plate',0,0,zb,6,B,zb+Hk));
         P.push(box('Seitenwand','board',6,0,zb,Tk,t,zb+Hk)); P.push(box('Seitenwand','board',6,B-t,zb,Tk,B,zb+Hk));
         P.push(box('Boden','board',6,t,zb,Tk,B-t,zb+t)); P.push(box('Deckel','board',6,t,zb+Hk-t,Tk,B-t,zb+Hk));
+        P.push(box('Hängeleiste','board',6,t,zb+Hk-t-80,6+t,B-t,zb+Hk-t));
         for(let i=1;i<=v.nf;i++){const z=zb+t+i*(Hk-2*t)/(v.nf+1)-t/2; P.push(box('Fachboden','board',6,t+1,z,6+ti-10,B-t-1,z+t));}
         const hp=[Tk,H], pts=rectPts(Tk,H-t,Tk+Df-2,H).map(q=>rot(q,hp,(1-k)*90));
         P.push(prism('Klappe (Schreibfläche)','board',pts,2,B-2));
@@ -200,7 +203,7 @@ PROJECTS.wandklapptisch={
       kx.forEach(x=>{
         const y0=x-12, y1=x+12;
         P.push(box('Klappkonsole','metal',0,y0,pz-hv,pkx,y1,pz));
-        const arm=rectPts(0,pz-22,la,pz).map(q=>rot(q,piv,-armA));
+        const arm=rectPts(pkx,pz-22,pkx+la,pz).map(q=>rot(q,piv,-armA));
         P.push(prism('Klappkonsole','metal',arm,y0,y1));
         const a=rot([la*.55,pz-12],piv,-armA), w=[12,pz-hv+14], dx=a[0]-w[0], dz=a[1]-w[1], L=Math.hypot(dx,dz)||1, nx=-dz/L*6, nz=dx/L*6;
         P.push(prism('Klappkonsole','metal',[[w[0]+nx,w[1]+nz],[a[0]+nx,a[1]+nz],[a[0]-nx,a[1]-nz],[w[0]-nx,w[1]-nz]],y0+6,y1-6));
@@ -299,8 +302,8 @@ PROJECTS.schrankbett={
     parts.push({pos:pos++,name:'Wandleiste',mat:matKey,n:2,l:Wi,b:100,d:t,hint:'oben und unten hinten, zum Anschrauben an die Wand'});
     if(gap>30) parts.push({pos:pos++,name:'Blende oben',mat:matKey,n:1,l:Wi,b:Math.round(gap),d:t,hint:'vorne unter den Deckel, deckt den Spalt über dem Bett'});
     /* Teile Bett */
-    parts.push({pos:pos++,name:'Bettrahmen lang',mat:matKey,n:2,l:Lf,b:hr,d:t,hint:'Drehpunkt nach Beschlag'});
-    parts.push({pos:pos++,name:'Bettrahmen Kopf/Fuß',mat:matKey,n:2,l:Bf-2*t,b:hr,d:t,hint:'zwischen die langen Rahmen'});
+    parts.push({pos:pos++,name:'Bettrahmen lang',mat:matKey,n:2,l:Lf,b:hr-t,d:t,hint:'steht auf dem Bettboden, Drehpunkt nach Beschlag'});
+    parts.push({pos:pos++,name:'Bettrahmen Kopf/Fuß',mat:matKey,n:2,l:Bf-2*t,b:hr-t,d:t,hint:'zwischen die langen Rahmen, auf dem Bettboden'});
     const fl=Math.max(Bf,Lf), fw=Math.min(Bf,Lf), nf=Math.max(1,Math.ceil(fw/(Math.min(...M.sheet)-20)-1e-9)), fb=fw/nf;
     parts.push({pos:pos++,name:'Bettboden (Front)',mat:matKey,n:nf,l:fl,b:Math.round(fb-(nf>1?1:0)),d:t,hint:nf>1?`${nf} Teile, Stoß über der Mittelleiste`:'zugeklappt die sichtbare Front'});
     const nl=Math.ceil((Lf-2*t-10+40)/(70+40));
@@ -311,7 +314,7 @@ PROJECTS.schrankbett={
     hw.push({name:'Klappfuß aus Metall',n:2,spec:'oft im Beschlagsatz enthalten',preis:12});
     hw.push({name:'Matratzenhalteband',n:2,spec:'hält die Matratze beim Hochklappen',preis:6});
     hw.push({name:'Möbelgriff oder Griffleiste',n:2,spec:'an der Front, Höhe ca. 1,20 m',preis:6});
-    hw.push({name:'Winkel 60 × 60 mm + Schraube 6 × 80 mm + Dübel Ø 10 mm',n:6,spec:'Wandleisten an die Wand, Pflicht',preis:2});
+    hw.push({name:'Schraube 6 × 80 mm mit Dübel Ø 10 mm',n:6,spec:'durch die Wandleisten in die Wand, Pflicht',preis:.6});
     hw.push({name:'Spax 4 × 50 mm',n:60,spec:'Korpus und Bettrahmen, zusätzlich verleimt',preis:.08});
     hw.push({name:'Spax 3,5 × 30 mm',n:nl*4+40,spec:'Lattenrost und Bettboden',preis:.05});
     /* Montage */
@@ -319,7 +322,7 @@ PROJECTS.schrankbett={
     montage.push(`Gegenstück in den Korpusseiten: ${n0(Px)} mm von der Wand (Hinterkante der Seite) und ${n0(Pz)} mm über dem Fußboden.`);
     montage.push(`Zwischen Bettrahmen und Korpusseite bleiben je ${gs} mm für den Beschlag. Innenmaß des Schranks: ${n0(Wi)} mm.`);
     montage.push(`Hochgeklappt steht die Bettfront 28 mm hinter der Vorderkante des Schranks, Platz für die Klappfüße.`);
-    montage.push('Schrank zuerst ohne Bett an die Wand schrauben: oben und unten je drei Winkel in die Wandleisten. Ein Schrankbett ohne Wandbefestigung kann beim Aufklappen umfallen.');
+    montage.push('Schrank zuerst ohne Bett an die Wand schrauben: oben und unten je drei Schrauben 6 × 80 mm durch die Wandleisten in die Wand. Ein Schrankbett ohne Wandbefestigung kann beim Aufklappen umfallen.');
     montage.push('Feder- oder Gasdruckkraft erst mit Matratze einstellen. Das Bett soll in jeder Stellung leicht stehen bleiben und sich mit einer Hand führen lassen.');
     /* 3D */
     const yOf=w=>t+gs+w;
@@ -331,12 +334,12 @@ PROJECTS.schrankbett={
       /* Bettboden */
       add('Bettboden (Front)','plate',0,S,0,tw,0,t);
       /* Rahmen: lange Seiten entlang L */
-      if(L){ add('Bettrahmen lang','board',0,S,0,t,0,hr); add('Bettrahmen lang','board',0,S,tw-t,tw,0,hr);
-             add('Bettrahmen Kopf/Fuß','board',0,t,t,tw-t,0,hr); add('Bettrahmen Kopf/Fuß','board',S-t,S,t,tw-t,0,hr);
+      if(L){ add('Bettrahmen lang','board',0,S,0,t,t,hr); add('Bettrahmen lang','board',0,S,tw-t,tw,t,hr);
+             add('Bettrahmen Kopf/Fuß','board',0,t,t,tw-t,t,hr); add('Bettrahmen Kopf/Fuß','board',S-t,S,t,tw-t,t,hr);
              for(let i=0;i<nl;i++){const u=t+5+i*(S-2*t-10-70)/(nl-1); add('Querlatte Fichte','brace',u,u+70,t+2,tw-t-2,t+leiste,zl);}
              add('Matratze','mattress',t+5,S-t-5,t+5,tw-t-5,zl,zl+mh);
-      } else { add('Bettrahmen lang','board',0,t,0,tw,0,hr); add('Bettrahmen lang','board',S-t,S,0,tw,0,hr);
-             add('Bettrahmen Kopf/Fuß','board',t,S-t,0,t,0,hr); add('Bettrahmen Kopf/Fuß','board',t,S-t,tw-t,tw,0,hr);
+      } else { add('Bettrahmen lang','board',0,t,0,tw,t,hr); add('Bettrahmen lang','board',S-t,S,0,tw,t,hr);
+             add('Bettrahmen Kopf/Fuß','board',t,S-t,0,t,t,hr); add('Bettrahmen Kopf/Fuß','board',t,S-t,tw-t,tw,t,hr);
              for(let i=0;i<nl;i++){const w=t+5+i*(tw-2*t-10-70)/(nl-1); add('Querlatte Fichte','brace',t+2,S-t-2,w,w+70,t+leiste,zl);}
              add('Matratze','mattress',t+5,S-t-5,t+5,tw-t-5,zl,zl+mh); }
       return B;
@@ -353,7 +356,7 @@ PROJECTS.schrankbett={
       /* Klappfüße: am Fußende, klappen beim Hochklappen an die Front */
       const legA=k>.85?0:90, foot=[S-60,0];
       [[60,100],[W-100,W-60]].forEach(([w0,w1])=>{
-        const pts=rectPts(foot[0]-25,-zb,foot[0],0).map(q=>rot(q,foot,-legA)).map(map);
+        const pts=(legA?rectPts(foot[0]-zb,-25,foot[0],0):rectPts(foot[0]-25,-zb,foot[0],0)).map(map);   // eingeklappt flach vor der Bettfront
         P.push(prism('Klappfuß aus Metall','metal',pts,yOf(w0),yOf(w1)));});
       return {parts:P,person:[.75,-.5],bounds:[-.05,-.1,0,(Math.max(tiefeOffen,Dk)+150)/1e3,(Wk+100)/1e3,(Hk+100)/1e3]};
     };
@@ -413,6 +416,7 @@ PROJECTS.klappbank={
     const {sP,e,d}=sol, Px=xt0+sP, Pz=ht-e;
     const Ah=[95,115,145].find(h=>h>=d+45)||145;
     const postW=145, postX0=Px-postW/2, postTop=Pz+60, legX0=30, legW=95;
+    const lx=Math.max(legX0+legW+15,Math.min(175,postX0-60));   // Längsriegel unter dem Sitz, zwischen Bein und Pfosten
     /* Steckbolzen: Loch im Arm, das in beiden Stellungen in den Pfosten trifft */
     let lock=null;
     for(let u=-50;u<=50;u+=1) for(let vv=-(Ah-d)+25;vv<=d-25;vv+=1){
@@ -447,7 +451,7 @@ PROJECTS.klappbank={
     P(5,'Vorderbein',legW,45,hs-t,2,'');
     P(6,'Sitzträger',95,45,Math.round(postX0+postW-legX0),2,'innen an Bein und Pfosten');
     P(7,'Fußriegel',70,45,Math.round(postX0+postW-legX0),2,'150 mm über dem Boden');
-    P(8,'Längsriegel',95,45,L-180,1,'zwischen den Pfosten, unten');
+    P(8,'Längsriegel',95,45,L-180,1,`unter dem Sitz zwischen den Fußriegeln, ${n0(lx)} mm hinter der Sitzvorderkante`);
     /* Beschläge */
     hw.push({name:'Schlossschraube M12 × 120 mm, Mutter, 2 Scheiben',n:2*nb,spec:'Drehpunkt, Edelstahl oder feuerverzinkt',preis:3});
     hw.push({name:'Steckbolzen Ø 12 × 120 mm mit Federstecker',n:2*nb,spec:'mit Kette am Pfosten sichern',preis:5});
@@ -478,7 +482,7 @@ PROJECTS.klappbank={
         Bp.push(prism('Arm','rafter',arm,yi,yi+45));
         Bp.push(prism('Drehbolzen','metal',rectPts(X(Px)-8,Pz-8,X(Px)+8,Pz+8),y===0?-8:L-90,y===0?90:L+8));
       });
-      bx('Längsriegel','purlin',postX0+postW/2-22,90,120,postX0+postW/2+23,L-90,215);
+      bx('Längsriegel','purlin',lx,90,150,lx+45,L-90,245);
       for(let i=0;i<nt;i++){const x=xt0+i*(bw+gap); const pts=rectPts(x,ht-t,x+bw,ht).map(q=>[X(q[0]),q[1]]).map(q=>rot(q,piv,ang)); Bp.push(prism('Tischbrett (Lehne)','board',pts,47,L-47));}
       return Bp;
     };
