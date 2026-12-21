@@ -1,7 +1,7 @@
 /* Service Worker für die Holzbaurechner-App.
    build.js setzt Version und Dateiliste ein und legt die Datei als /sw.js ab.
    Seiten: erst Netz (max. 3 s), sonst gespeicherte Fassung. Dateien unter /assets/: aus dem Speicher. */
-const VERSION = '53ca71a9fe';
+const VERSION = 'dec33e8c40';
 const PRECACHE = [
   "/",
   "/adventskalender-rechner/",
