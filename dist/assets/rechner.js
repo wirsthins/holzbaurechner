@@ -31,6 +31,17 @@ function strip(x1,y1,x2,y2,w){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy
 /* Richtwert-Tabellen [max. Spannweite in m, [Breite, Höhe] in cm]. Fachlich prüfen lassen! */
 const T_PFETTE=[[2.5,[12,16]],[3.2,[12,20]],[4,[12,24]],[99,[14,28]]];
 const T_SPARREN=[[2.4,[8,16]],[3,[8,18]],[3.6,[8,20]],[4.4,[8,24]],[99,[10,24]]];
+/* Hinweis zur Option Schneelast: nennt nur, was gegenüber der Rechnung ohne Option größer wird.
+   a = Pfostenabstand, span = Sparrenspannweite (m), pf/sp = gewählte Querschnitte mit Option */
+function schneeHinweis(a,span,pf,sp){
+  const pf0=pick(T_PFETTE,a), sp0=pick(T_SPARREN,span), mehr=(x,y)=>x[0]*x[1]>y[0]*y[1];
+  const p=mehr(pf,pf0), s=mehr(sp,sp0), ende=sp0===T_SPARREN[T_SPARREN.length-1][1];
+  const t=p&&s?'Größere Querschnitte für hohe Schneelast: Pfosten, Pfette und Sparren.'
+    :p?'Größere Querschnitte für hohe Schneelast: Pfosten und Pfette. Die Sparren bleiben gleich.'
+    :s?'Größere Querschnitte für hohe Schneelast: Pfosten und Sparren. Die Pfette bleibt gleich.'
+    :'Größere Querschnitte für hohe Schneelast: nur die Pfosten. Pfette und Sparren bleiben gleich.';
+  return t+(ende?' Bei dieser Sparrenspannweite muss ein Statiker die Querschnitte festlegen.':' Ob das reicht, muss ein Statiker prüfen.');
+}
 
 const PROJECTS={
   carport:{
@@ -63,7 +74,7 @@ const PROJECTS={
       const durchH=v.H+pf[1]/100, durchB=span-pp;
       return {pieces,summary:[[`${fmt(v.L*v.B,1)} m²`,'Dachfläche'],[`${fmt(durchB)} m`,'Durchfahrtsbreite'],[`${fmt(durchH)} m`,'Lichte Höhe'],[String(2*n),'Pfosten']],hw:2*n*30+ns*2*5+nk*3+60,hwLabel:'H-Anker, Sparrenpfettenanker, Schrauben',
         notes:[`${2*n} Pfosten mit ${fmt(a)} m Achsabstand, ${ns} Sparren mit rund ${Math.round(sGap*100)} cm Abstand.`,
-          snow?'Querschnitte für hohe Schneelast eine Stufe stärker gewählt.':'Im Alpenraum und in höheren Lagen die Option für hohe Schneelast aktivieren.',
+          snow?schneeHinweis(a,span,pf,sp):'Im Alpenraum und in höheren Lagen die Option für hohe Schneelast aktivieren.',
           'Dacheindeckung, Fundamente und Regenrinne sind nicht enthalten.'],
         plan:{w:v.L,h:v.B,items:it},
         side:(()=>{
@@ -127,7 +138,7 @@ const PROJECTS={
       return {pieces,summary:[[`${fmt(v.W*v.D,1)} m²`,'Dachfläche'],['ca. 8°','Dachneigung'],[`${fmt(wandH)} m`,'Oberkante Wandbalken'],[String(n),'Pfosten']],hw:n*30+ns*2*5+nk*3+anker*8+60,hwLabel:'Pfostenträger, Wandanker, Sparrenpfettenanker, Schrauben',
         notes:[`${n} Pfosten mit ${fmt(a)} m Achsabstand, ${ns} Sparren mit rund ${Math.round(sGap*100)} cm Abstand.`,
           'Sparrenlänge mit etwa 8° Dachneigung gerechnet.',
-          snow?'Querschnitte für hohe Schneelast eine Stufe stärker gewählt.':'Im Alpenraum und in höheren Lagen die Option für hohe Schneelast aktivieren.',
+          snow?schneeHinweis(a,span,pf,sp):'Im Alpenraum und in höheren Lagen die Option für hohe Schneelast aktivieren.',
           'Die Befestigung an der Hauswand hängt vom Mauerwerk ab. Eindeckung und Fundamente sind nicht enthalten.'],
         plan:{w:v.W,h:v.D,items:it,top:-.12},
         side:(()=>{

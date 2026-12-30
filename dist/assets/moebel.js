@@ -318,7 +318,7 @@ PROJECTS.schrankbett={
     hw.push({name:'Spax 4 × 50 mm',n:60,spec:'Korpus und Bettrahmen, zusätzlich verleimt',preis:.08});
     hw.push({name:'Spax 3,5 × 30 mm',n:nl*4+40,spec:'Lattenrost und Bettboden',preis:.05});
     /* Montage */
-    montage.push(`Drehpunkt des Bettes: ${n0(a)} mm vom ${v.dir===1?'Kopfende':'unteren Bettrand'} und ${n0(c)} mm über der Rahmenunterkante, ${v.dir===1?'in beiden langen Rahmen':'im Kopf- und im Fußbrett'} auf gleicher Höhe.`);
+    montage.push(`Drehpunkt des Bettes: ${n0(a)} mm vom ${v.dir===1?'Kopfende':'unteren Bettrand'} und ${n0(c)} mm über der Unterkante des Bettbodens (am Rahmenbrett gemessen ${n0(c-t)} mm von unten), ${v.dir===1?'in beiden langen Rahmen':'im Kopf- und im Fußbrett'} auf gleicher Höhe.`);
     montage.push(`Gegenstück in den Korpusseiten: ${n0(Px)} mm von der Wand (Hinterkante der Seite) und ${n0(Pz)} mm über dem Fußboden.`);
     montage.push(`Zwischen Bettrahmen und Korpusseite bleiben je ${gs} mm für den Beschlag. Innenmaß des Schranks: ${n0(Wi)} mm.`);
     montage.push(`Hochgeklappt steht die Bettfront 28 mm hinter der Vorderkante des Schranks, Platz für die Klappfüße.`);

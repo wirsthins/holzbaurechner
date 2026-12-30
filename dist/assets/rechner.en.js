@@ -33,6 +33,17 @@ function strip(x1,y1,x2,y2,w){const dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),nx=-dy
 /* Richtwert-Tabellen [max. Spannweite in m, [Breite, Höhe] in cm]. Fachlich prüfen lassen! */
 const T_PFETTE=[[2.5,[12,16]],[3.2,[12,20]],[4,[12,24]],[99,[14,28]]];
 const T_SPARREN=[[2.4,[8,16]],[3,[8,18]],[3.6,[8,20]],[4.4,[8,24]],[99,[10,24]]];
+/* Hinweis zur Option Schneelast: nennt nur, was gegenüber der Rechnung ohne Option größer wird.
+   a = Pfostenabstand, span = Sparrenspannweite (m), pf/sp = gewählte Querschnitte mit Option */
+function schneeHinweis(a,span,pf,sp){
+  const pf0=pick(T_PFETTE,a), sp0=pick(T_SPARREN,span), mehr=(x,y)=>x[0]*x[1]>y[0]*y[1];
+  const p=mehr(pf,pf0), s=mehr(sp,sp0), ende=sp0===T_SPARREN[T_SPARREN.length-1][1];
+  const t=p&&s?'Larger post, beam and rafter sections chosen for high snow load.'
+    :p?'Larger post and beam sections chosen for high snow load. The rafter section is unchanged.'
+    :s?'Larger post and rafter sections chosen for high snow load. The beam section is unchanged.'
+    :'Only the post section is larger for high snow load. The beam and rafter sections are unchanged.';
+  return t+(ende?' At this rafter span, a structural engineer must specify the sections.':' A structural engineer must check whether this is enough.');
+}
 
 const PROJECTS={
   carport:{
@@ -65,7 +76,7 @@ const PROJECTS={
       const durchH=v.H+pf[1]/100, durchB=span-pp;
       return {pieces,summary:[[`${fmt(v.L*v.B,1)} m²`,'Roof area'],[`${fmt(durchB)} m`,'Clear width'],[`${fmt(durchH)} m`,'Clear height'],[String(2*n),'Posts']],hw:2*n*30+ns*2*5+nk*3+60,hwLabel:'Post anchors, rafter ties, screws',
         notes:[`${2*n} posts at ${fmt(a)} m centres, ${ns} rafters at about ${Math.round(sGap*1000)} mm centres.`,
-          snow?'Sections chosen one size larger for high snow load.':'In upland areas and places with heavy snowfall, tick the high snow load option.',
+          snow?schneeHinweis(a,span,pf,sp):'In upland areas and places with heavy snowfall, tick the high snow load option.',
           'Roof covering, footings and guttering are not included.'],
         plan:{w:v.L,h:v.B,items:it},
         side:(()=>{
@@ -129,7 +140,7 @@ const PROJECTS={
       return {pieces,summary:[[`${fmt(v.W*v.D,1)} m²`,'Roof area'],['approx. 8°','Roof pitch'],[`${fmt(wandH)} m`,'Top of wall beam'],[String(n),'Posts']],hw:n*30+ns*2*5+nk*3+anker*8+60,hwLabel:'Post bases, wall anchors, rafter ties, screws',
         notes:[`${n} posts at ${fmt(a)} m centres, ${ns} rafters at about ${Math.round(sGap*1000)} mm centres.`,
           'Rafter length based on a roof pitch of about 8°.',
-          snow?'Sections chosen one size larger for high snow load.':'In upland areas and places with heavy snowfall, tick the high snow load option.',
+          snow?schneeHinweis(a,span,pf,sp):'In upland areas and places with heavy snowfall, tick the high snow load option.',
           'How the wall plate is fixed depends on the masonry. Roof covering and footings are not included.'],
         plan:{w:v.W,h:v.D,items:it,top:-.12},
         side:(()=>{
