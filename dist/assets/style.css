@@ -707,3 +707,61 @@ body.fb .fb-kopf-anzeige{color:var(--on-deep)}
 .prose .groessen-fuss{font-size:.88rem;color:var(--muted);margin-top:.5rem}
 @media (max-width:560px){.groessen th,.groessen td{font-size:.82rem;padding-right:.4rem;hyphens:auto;overflow-wrap:break-word}.groessen thead th{font-size:.76rem;overflow-wrap:anywhere}.groessen td:last-child,.groessen tbody th{white-space:normal}}
 .prose .groessen+p:not(.groessen-fuss){margin-top:1rem}
+
+/* Wandmesser: Wandfläche mit der Kamera messen (wandmesser.js) */
+.wm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:2rem 3rem;align-items:start}
+.wm:has(.wm-ergebnis[hidden]){grid-template-columns:minmax(0,38rem)}
+.wm h2{margin-top:1rem}
+.wm-hilfe{font-size:.92rem;color:var(--muted);margin:.8rem 0}
+.wm-meldung{color:var(--accent-strong);font-weight:500;margin:.8rem 0}.wm-meldung:empty{display:none}
+.wm .actions,.wm-mehr{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.wm-datei{position:relative}.wm-datei input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer;font-size:0}
+.wm-datei:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.wm-liste{border-top:2px solid var(--ink)}
+.wm-zeile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto 2.75rem;gap:.3rem .6rem;align-items:end;padding:.7rem 0;border-bottom:1px solid var(--rule)}
+.wm-zeile>strong{grid-column:1/-1;font:600 1.15rem/1 var(--cond)}
+.wm-zeile label{font-size:.85rem;color:var(--muted)}
+.wm-zeile output{font-weight:600;font-variant-numeric:tabular-nums;padding-bottom:.65rem;white-space:nowrap}
+.wm-raus{height:2.75rem;background:none;border:0;color:var(--muted);font-size:1.5rem;line-height:1;cursor:pointer}.wm-raus:hover{color:var(--ink)}
+.wm-angebot{background:var(--accent-soft);padding:1.1rem 1.25rem .6rem;margin-top:1.5rem}
+.wm-angebot h3{margin:0 0 .8rem}.wm-angebot .formbau-eigen{color:var(--ink);margin-bottom:.3rem}
+.wm-angebot .btn:not(.ghost){background:var(--accent);border-color:var(--accent)}
+@media (max-width:860px){.wm{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.wm-zeile{grid-template-columns:repeat(2,minmax(0,1fr)) 2.75rem}.wm-zeile label:nth-of-type(3){grid-column:1}.wm-zeile output{grid-column:2}.wm-raus{grid-column:3}}
+.wm-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0B120E;color:#F2F5F3;overflow:hidden}
+.wm-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wm-dialog,.wm-ar-ui{--ink:#F2F5F3;--bg:#01351A;--accent:#A9E3BD;--focus:#A9E3BD}
+.wm-kopf{display:flex;gap:.75rem;align-items:flex-start;padding:calc(.8rem + env(safe-area-inset-top,0px)) 1rem .6rem}
+.wm-tipp{flex:1;margin:0;font-weight:500;line-height:1.35;min-height:2.7em}
+.wm-zu{flex:none;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.wm-buehne{position:relative;display:grid;place-items:center;min-height:0;overflow:hidden}
+.wm-bild{position:relative}
+.wm-bild video,.wm-bild canvas,.wm-bild svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wm-bild svg{overflow:visible}
+.wm-dialog.live .wm-bild canvas,.wm-dialog:not(.live) .wm-bild video{display:none}
+.wm-wand,.wm-loch{fill:rgba(51,199,107,.24);stroke:#BFFFD4;stroke-width:3;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.wm-loch{fill:rgba(255,158,64,.34);stroke:#FFC58A}
+.wm-griff{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;touch-action:none;cursor:grab}
+.wm-griff::before{content:"";position:absolute;inset:11px;border:3px solid #fff;border-radius:50%;background:rgba(0,95,45,.55);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.wm-griff.loch::before{background:rgba(200,100,10,.6)}
+.wm-griff:active::before{background:none}
+.wm-weg{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;padding:0;border:0;border-radius:50%;background:rgba(20,20,20,.75);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer}
+.wm-lupe{position:absolute;top:.5rem;left:.75rem;width:132px;height:132px;border-radius:50%;border:3px solid #fff;pointer-events:none}.wm-lupe[hidden]{display:none}
+.wm-lupe.rechts{left:auto;right:.75rem}
+.wm-fuss{padding:.6rem 1rem calc(.9rem + env(safe-area-inset-bottom,0px))}
+.wm-wert{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .8rem;margin:0 0 .6rem;min-height:2.6rem}
+.wm-wert strong{font:700 2.4rem/1.05 var(--cond);font-variant-numeric:tabular-nums}
+.wm-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem}.wm-knoepfe .btn[hidden]{display:none}.wm-knoepfe .btn:disabled{opacity:.45}
+.wm-ar-ui{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;justify-content:space-between;color:#fff;pointer-events:none}
+.wm-ar-ui button{pointer-events:auto}
+.wm-ar-ui .wm-kopf,.wm-ar-ui .wm-fuss{background:rgba(6,18,11,.72)}
+.wm-kreuz{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat;filter:drop-shadow(0 0 1px #000)}
+@media (orientation:landscape) and (max-height:500px){.wm-tipp{min-height:0}.wm-fuss{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.3rem}.wm-wert{margin:0;min-height:0}.wm-wert strong{font-size:1.8rem}.wm-kopf{padding-top:.4rem}}
+@media print{.wm-start,.wm-mehr,.wm-angebot{display:none}}
+
+/* Knopf „Wandfläche messen“ im Formbau-Kasten */
+.formbau-messen{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;background:var(--accent-soft);padding:1rem 1.15rem}
+.formbau .formbau-messen p{margin:0;max-width:34rem}
+.wm-dialog .btn,.wm-ar-ui .btn{background:#BFF0CF;border-color:#BFF0CF;color:#01351A}
+.wm-dialog .btn.ghost,.wm-ar-ui .btn.ghost{background:rgba(0,0,0,.25);border-color:rgba(255,255,255,.6);color:#fff}
+.wm-griff,.wm-weg{border-radius:50%}
