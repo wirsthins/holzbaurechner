@@ -183,7 +183,7 @@ function deckCore(v,o){
     if(o.free) P.push({n:'Rim joists',c:'plate',box:[0,0,zjb,Wm,jw,zj]}); else P.push({n:'Ledger board',c:'plate',box:[0,-jw,zjb,Wm,0,zj]});
     if(o.deck){const t=M(deckT), bm=M(bw), g=M(gap); for(let i=0;i<nd;i++){const y0=i*(bm+g); if(y0>=Dm) break;
       P.push({n:'Deck boards',c:'board',hull:1,box:[0,y0,zj,Wm,Math.min(Dm,y0+bm),zj+t]});}}
-    return {parts:P,hull:o.deck?'Show deck boards':undefined,person:[Wm*.6,Math.min(Dm*.5,1.5)],front:'x'};
+    return {parts:P,hull:o.deck?'Show deck boards':undefined,person:o.deck?[Wm*.6,Math.min(Dm*.5,1.5),ztop]:[Wm+.8,Dm*.5],front:'x'};
   };
   return {sp,k,z,span,c,s,nJ,nd,rows,postH,usePosts,nPosts,parts,hws,jl,
     plan:{w:Wm,h:Dm,items:it,top:o.free?0:-.12,unit:'ftin',title:'Framing plan'},side,model};

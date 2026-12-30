@@ -32,7 +32,7 @@
 <meta name="apple-mobile-web-app-title" content="Holzbaurechner">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=c86dc11e33">
+<link rel="stylesheet" href="/assets/style.css?v=0cdfef1bb1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Holzbaurechner","item":"https://www.holzbaurechner.de/"},{"@type":"ListItem","position":2,"name":"Gartenplaner","item":"https://www.holzbaurechner.de/gartenplaner/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gartenplaner 3D","inLanguage":"de","url":"https://www.holzbaurechner.de/gartenplaner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Alle","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist der Gartenplaner kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Du brauchst kein Konto und musst nichts installieren. Der Planer läuft im Browser am Computer, Tablet und Handy."}},{"@type":"Question","name":"Wo wird mein Plan gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nur in deinem Browser auf deinem Gerät. Es wird nichts an einen Server geschickt. Mit „Link teilen“ steckt der ganze Plan im Link, wer ihn öffnet, sieht deinen Plan."}},{"@type":"Question","name":"Kann ich ein Eckgrundstück oder schräge Grenzen zeichnen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Jede Ecke lässt sich verschieben, und du kannst beliebig viele Ecken einfügen oder löschen. Fläche und Umfang rechnet der Planer mit."}},{"@type":"Question","name":"Ersetzt der Plan einen Lageplan für den Bauantrag?","acceptedAnswer":{"@type":"Answer","text":"Nein. Der Gartenplaner hilft beim Ausprobieren und bei der Materialplanung. Für einen Bauantrag braucht es einen amtlichen Lageplan, und die Konstruktion muss je nach Größe statisch nachgewiesen werden."}}]}</script>
@@ -110,6 +110,27 @@ document.addEventListener('DOMContentLoaded', function () {
   <h2>Was der Gartenplaner kann</h2>
   <p>Im <strong>2D-Plan</strong> siehst du das Grundstück von oben wie auf einem Lageplan, mit Seitenlängen, Maßen der Objekte und einem Raster, an dem alles auf 10 cm einrastet. In der <strong>3D-Ansicht</strong> drehst du den Garten frei und siehst, wie hoch das Carport neben dem Haus wirkt oder wie viel Schatten die Terrassenüberdachung wirft.</p>
   <p>Für alle Holzprojekte im Plan entsteht eine gemeinsame <strong>Holzliste</strong> mit Holzmenge und Kostenüberschlag. Über „Holzliste im Rechner öffnen“ kommst du mit denselben Maßen zum jeweiligen Rechner, dort stehen alle Bauteile mit Querschnitt, Länge und Stückzahl.</p>
+
+  <h2>Ein Beispielgarten mit Kosten</h2>
+  <p>So kann ein Plan für einen Garten mit rund 400 m² aussehen. Die Kosten stammen aus den einzelnen Rechnern, jeweils für Holz und Kleinteile ohne Fundamente und Dacheindeckung:</p>
+  <div class="tablebox groessen"><table>
+    <thead><tr><th scope="col">Projekt</th><th scope="col">Maß</th><th scope="col">Worauf es im Plan ankommt</th><th scope="col">Material</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Carport</th><td>5,6 × 3,4 m</td><td>Abstand zur Grenze, gerade Einfahrt</td><td>950 € bis 1.290 €</td></tr>
+      <tr><th scope="row">Holzterrasse</th><td>4 × 3 m</td><td>Direkt an der Terrassentür</td><td>700 € bis 940 €</td></tr>
+      <tr><th scope="row">Gartenzaun</th><td>20 m, 1,20 m hoch</td><td>Verlauf genau auf eigenem Grund</td><td>930 € bis 1.260 €</td></tr>
+      <tr><th scope="row">Hochbeet</th><td>2 × 0,8 m</td><td>Sonne und Wasseranschluss</td><td>240 € bis 320 €</td></tr>
+    </tbody>
+  </table></div>
+  <p>Stell zuerst das Größte in den Plan, hier das Carport, und danach die Terrasse. Zaun und Beete lassen sich leichter anpassen. Prüf in der 3D-Ansicht auch den Blick aus dem Wohnzimmer: Ein Carport, das im Grundriss gut passt, kann von dort die Aussicht verstellen.</p>
+
+  <h2>Häufige Planungsfehler</h2>
+  <ul>
+    <li><strong>Zu knappe Wege:</strong> Plan mindestens 1 m Breite für Wege, auf denen du mit der Schubkarre fährst.</li>
+    <li><strong>Hochbeet an der Wand:</strong> Wenn du nur von einer Seite herankommst, sollte es höchstens 60 bis 80 cm tief sein.</li>
+    <li><strong>Bäume vergessen:</strong> Zeichne Bäume mit der Krone ein, die sie in zehn Jahren haben. Laub auf dem Carportdach und Schatten auf dem Beet sieht man sonst erst später.</li>
+    <li><strong>Leitungen nicht geprüft:</strong> Frag vor dem Aushub für Fundamente nach Strom-, Gas- und Wasserleitungen im Grundstück.</li>
+  </ul>
 
   <h2>Grenzabstand und Genehmigung</h2>
   <p>Ob ein Carport, eine Überdachung oder eine Gartenhütte an der Grundstücksgrenze stehen darf, regelt die Bauordnung deines Bundeslandes. Der Planer zeigt dir den Abstand jedes Objekts zur Grenze, die Grenzwerte musst du selbst prüfen. Eine Übersicht findest du bei den <a href="/baugenehmigung/">Bauordnungen nach Bundesland</a>.</p>
