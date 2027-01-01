@@ -600,7 +600,7 @@ const PROJECTS={
           const t1=cut(l.e[0],prev.e[0]), u1=cut(l.e[1],prev.e[0]), t2=cut(l.e[0],next.e[0]), u2=cut(l.e[1],next.e[0]);
           l.poly=[t1,t2,u2,u1]; l.L=len(sub(t1,t2));});
         lines.forEach(l=>it.push({k:'board',pts:l.poly}));
-        L=Math.ceil(lines[0].L*200)/200; nl=5; lm=5*R*2*Math.sin(72*DEG);
+        L=Math.ceil(lines[0].L*200-1e-9)/200; nl=5; lm=5*R*2*Math.sin(72*DEG);
         schnitt=`Die Enden im Winkel von 36° zur Längsachse ablängen (an der Kappsäge 54° einstellen). Gerade Latten können nicht abwechselnd über- und untereinander liegen, deshalb wird jede der 10 Kreuzungen überblattet: beide Latten ${cm(v.LT/2)} cm tief ausklinken, an den Spitzen parallel zum Schrägschnitt, innen im Winkel von 72° (Kappsäge 18°). Die Latten der Reihe nach von oben einlegen, verleimen und von hinten verschrauben. So liegt der Stern flach und ist nur ${cm(v.LT)} cm dick.`;
       } else {
         const r=R*Math.sin(18*DEG)/Math.sin(126*DEG), V=[];
@@ -610,7 +610,7 @@ const PROJECTS={
         let mx=0;
         for(let j=0;j<10;j++){const j2=(j+1)%10; it.push({k:'board',pts:[O[j],O[j2],I[j2],I[j]]});
           mx=Math.max(mx,len(sub(O[j],O[j2])),len(sub(I[j],I[j2])));}
-        L=Math.ceil(mx*200)/200; nl=10; lm=10*len(sub(O[0],O[1]));
+        L=Math.ceil(mx*200-1e-9)/200; nl=10; lm=10*len(sub(O[0],O[1]));
         schnitt='An den Spitzen im Winkel von 18° zur Längsachse schneiden, an den Innenecken 54°. Die Spitzen am besten mit Stich- oder Handsäge, die meisten Kappsägen schaffen so spitze Winkel nicht. Die Ecken leimen und von hinten mit Flachverbindern sichern.';
       }
       const all=Array(nl*v.N).fill(L), bars=stangen(all);
